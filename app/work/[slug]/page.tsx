@@ -132,6 +132,11 @@ export default async function WorkDetailPage({
             )}
           </h1>
           {project.intro && <p className="case-intro">{project.intro}</p>}
+          {project.liveUrl && (
+            <a className="case-pdf-link" href={project.liveUrl}>
+              Try the working demo
+            </a>
+          )}
           {project.pdfUrl && (
             <a
               className="case-pdf-link"

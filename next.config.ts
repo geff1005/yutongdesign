@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/smataste",
+        destination: "/live/smataste/index.html",
+        permanent: false,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "yutongdesign.art" }],
         destination: "https://julianz.space/:path*",

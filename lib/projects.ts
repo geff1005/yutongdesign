@@ -13,6 +13,7 @@ export type Project = {
   thumbnail: string;
   videoUrl?: string;
   pdfUrl?: string;
+  liveUrl?: string;
   award?: string;
   splineEmbeds?: { url: string; caption?: string; section?: 'research' | 'strategy' | 'implementation' | 'results'; emphasis?: 'live-demo' | 'panoramic' }[];
   figmaEmbeds?: { url: string; caption?: string; viewport: 'mobile' | 'desktop'; audience?: 'diner' | 'kitchen' | 'general' }[];
@@ -174,6 +175,7 @@ export const PROJECTS: Project[] = [
     ],
     "featured": true,
     "thumbnail": "/thumbnails/smataste.jpg",
+    "liveUrl": "/live/smataste/index.html",
     "href": "/work/smataste",
     "caseStudy": {
       "role": "Service and Product Designer, UX and AI architecture, RCA and Sodexo AiD Lab",
