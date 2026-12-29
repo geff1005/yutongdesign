@@ -3,6 +3,7 @@ import { EvidenceCards } from "./EvidenceCards";
 import { SelectedWorks } from "./SelectedWorks";
 import { Journal } from "./Journal";
 import { Explorations } from "./Explorations";
+import { ArtistTeaser } from "./ArtistTeaser";
 import { Stats } from "./Stats";
 
 /**
@@ -22,6 +23,7 @@ export function Portfolio() {
       <SelectedWorks />
       <Journal />
       <Explorations />
+      <ArtistTeaser />
       <Stats />
     </>
   );

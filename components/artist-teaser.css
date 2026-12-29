@@ -1,0 +1,37 @@
+.artist-teaser {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 120px) clamp(16px, 3.4vw, 48px);
+}
+.artist-teaser-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 64px);
+  text-align: center;
+}
+.artist-teaser .section-heading {
+  margin: 0;
+}
+/* Width follows each picture's ratio, so a row shares one height.
+   The basis puts three pictures in a row, or two on a phone. */
+.artist-teaser-works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.artist-teaser-works img {
+  flex: var(--ratio) 1 calc(var(--ratio) * 20%);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: var(--ratio);
+}
+@media (max-width: 767px) {
+  .artist-teaser-works {
+    gap: 8px;
+  }
+  .artist-teaser-works img {
+    flex-basis: calc(var(--ratio) * 30%);
+  }
+}
