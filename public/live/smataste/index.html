@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SmaTaste: lunch that remembers your taste</title>
+<meta name="description" content="A working demo of a workplace lunch app that explains its picks, and the kitchen forecast it feeds.">
+<meta property="og:title" content="SmaTaste: lunch that remembers your taste">
+<meta property="og:description" content="A working demo of a workplace lunch app that explains its picks, and the kitchen forecast it feeds.">
+<meta property="og:image" content="https://julianz.space/thumbnails/smataste.jpg">
+<link rel="icon" href="mark.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start" aria-label="SmaTaste, back to top"><img src="mark.png" alt="" width="36" height="28"></a>
+  <nav aria-label="Page">
+    <a href="#system">How it works</a><a href="#diner">For diners</a><a href="#index">The index</a><a href="#kitchen">For kitchens</a><a href="#team">Team</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="start">
+    <img class="wordmark" src="logo.png" alt="Smataste" width="1168" height="206">
+    <div class="hero-row">
+      <h1>Workplace lunch that remembers your taste</h1>
+      <div>
+        <p>Tell it once how you like to eat. It picks from today's canteen menu, shows you why, and tells the kitchen what to cook more of.</p>
+        <p class="actions"><a class="btn" href="#diner">Order a lunch</a><a class="btn quiet" href="#kitchen">See the kitchen</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="salad.jpg" alt="Grilled salmon on a leaf and tomato salad" width="522" height="392">
+    <div>
+      <h2>Food as everyday care</h2>
+      <p>People do not turn down healthy food. They turn down food that feels generic. SmaTaste starts from taste, then works towards what is good for you.</p>
+    </div>
+  </section>
+
+  <section class="system" id="system" aria-labelledby="sys-h">
+    <div class="sys-head">
+      <h2 id="sys-h">From B2B to B2B2C</h2>
+      <p>A caterer sells to an employer, and the employer feeds its people. SmaTaste adds the last link: the person eating finally has a say, and the kitchen can act on it.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Compare the two models">
+      <button class="chip" data-m="before" aria-pressed="false">B2B, before</button><button class="chip" data-m="after" aria-pressed="true">B2B2C, with SmaTaste</button>
+    </div>
+    <div class="walk"><button class="btn sm" id="play">Follow one lunch</button><ol id="walk"></ol></div>
+    <p class="sys-say" id="sys-say" aria-live="polite"></p>
+    <div class="map" id="map">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="node" id="n-sup"><span class="let" aria-hidden="true">B</span><div><h3>Caterer</h3><p>Buys, cooks and plans the menu</p><p class="mods"><span data-mod="B1">AI Forecast</span><span data-mod="B2">AI Generation</span></p></div></div>
+      <div class="node" id="n-emp"><span class="let" aria-hidden="true">B</span><div><h3>Workplace</h3><p>Pays for the canteen</p><p class="mods"><span data-mod="T">Workplace Dietary Trend</span></p></div></div>
+      <div class="node" id="n-din"><span class="let" aria-hidden="true">C</span><div><h3>Diner</h3><p>Eats there most days</p><p class="mods"><span data-mod="C1">AI Memory</span><span data-mod="C2">AI Recommend</span><span data-mod="C3">AI Feedback</span></p></div></div>
+      <div class="node core" id="n-core"><img src="mark.png" alt="" width="62" height="48"><div><h3 id="core-h">Smart Taste Index</h3><p id="core-p">Matches plates to people, then adds the results up</p></div></div>
+    </div>
+  </section>
+
+  <section class="diner" id="diner" aria-labelledby="diner-h">
+    <div class="diner-copy">
+      <h2 id="diner-h">The diner app</h2>
+      <p>This is the working app, so press things. Set your taste, order a lunch, then say how it was. The next pick changes.</p>
+      <div class="jump" role="group" aria-label="Jump to a part of the app">
+        <button data-jump="spice"><b>Set your eating preference</b><span>Heat, cuisines, diet and anything to avoid</span></button>
+        <button data-jump="chat"><b>Talk and order in seconds</b><span>Type it the way you would say it</span></button>
+        <button data-jump="memory"><b>See what it remembers</b><span>Every rule it learned, with a way to remove it</span></button>
+      </div>
+      <p class="note">Sample menu and prices. The picks come from visible rules that run in your browser, and nothing you enter is sent anywhere. Do not use it for allergy decisions.</p>
+    </div>
+    <div class="phone" id="phone" role="region" aria-label="SmaTaste diner app"></div>
+  </section>
+
+  <section class="index" id="index" aria-labelledby="idx-h">
+    <h2 id="idx-h">Three ideas we had to name</h2>
+    <div class="idea-row">
+      <div class="idea-copy">
+        <h3>Smart Taste Index</h3>
+        <p class="big">One number for how well a plate fits a person today.</p>
+        <p>Each plate is described on five scales, and so is each diner. The index compares the two, then adds the health goal and the kind of day. Anything a diner cannot eat is out before scoring starts.</p>
+        <div class="scales" id="scales"></div>
+        <p class="note">These sliders are linked to the app above, so its next pick changes too. Our concept set what goes in and what comes out. The point values are this demo's own.</p>
+      </div>
+      <div class="rank" id="rank" role="region" aria-label="Today's menu by Smart Taste Index"></div>
+    </div>
+    <div class="idea-row flip">
+      <div class="fan" id="fan"></div>
+      <div class="idea-copy">
+        <h3>Dietary Trend</h3>
+        <p class="big">What meals add up to, for one person and for a workplace.</p>
+        <p>Every meal gets one of five labels. For a diner, they become a private picture of their eating. For a workplace, the same labels are added together with the names taken off.</p>
+        <div class="seg" role="group" aria-label="Whose trend"><button class="chip" data-w="me" aria-pressed="false">One diner</button><button class="chip" data-w="all" aria-pressed="true">The workplace</button></div>
+        <p id="fan-say" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="one">
+      <div class="idea-copy"><h3>1 + 1 + N</h3><p class="big">A main, a side, and as many small extras as you like.</p><p>The bet is that small swaps feel easier than a new diet. The main carries the taste, the side fixes the balance, and the extras make it yours.</p></div>
+      <div class="eq" id="eq"></div>
+    </div>
+  </section>
+
+  <section class="kitchen" id="kitchen" aria-labelledby="kitchen-h">
+    <div class="kitchen-head">
+      <h2 id="kitchen-h">The kitchen side</h2>
+      <p>The kitchen never sees a personal profile. It sees totals: what tomorrow needs, which way taste is moving, and what to do with spare stock. Your order from the app is added to tomorrow's pattern.</p>
+    </div>
+    <div class="tablet" id="tablet" role="region" aria-label="SmaTaste kitchen dashboard"></div>
+    <div class="agent" id="agent">
+      <div class="ag-copy">
+        <h3>Taste expert, the kitchen's agent</h3>
+        <p>A chef or a buyer asks in plain words. The agent shows what it reads before it answers, and nothing is ordered or put on the menu until a person says so.</p>
+        <div class="asks" id="asks"></div>
+        <form id="ag-form"><input id="ag-in" type="text" maxlength="160" autocomplete="off" aria-label="Ask Taste expert" placeholder="How much rice next week?"><button class="btn">Ask</button></form>
+      </div>
+      <div class="ag-run" id="ag-run" role="region" aria-label="Taste expert conversation"></div>
+    </div>
+    <p class="note">Sample figures for a sample canteen, not Sodexo data. The agent here follows written rules in your browser. It is not connected to a language model.</p>
+  </section>
+
+  <section class="shots" aria-label="Brand in use">
+    <img src="packaging.jpg" alt="Green SmaTaste lunch boxes with illustrated ingredients" width="836" height="687" loading="lazy">
+    <img src="billboard.jpg" alt="SmaTaste poster on the wall of an office lobby" width="976" height="640" loading="lazy">
+  </section>
+
+  <section class="thinking" id="thinking" aria-labelledby="think-h">
+    <h2 id="think-h">Why we started from taste</h2>
+    <div class="cols">
+      <div>
+        <h3>The problem for diners</h3>
+        <p>Busy workdays push health to the side. People differ in appetite, diet and what they call spicy, and one fixed menu cannot hold all of that.</p>
+      </div>
+      <div>
+        <h3>The problem for the caterer</h3>
+        <p>Needs vary from one workplace to the next. Buying without a taste signal leaves the wrong ingredients on the shelf.</p>
+      </div>
+      <div>
+        <h3>What changed our minds</h3>
+        <p>"Spicy" turned out to mean different things in different cultures. So taste became personal and adjustable, instead of a label on a menu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="team" aria-labelledby="team-h">
+    <h2 id="team-h">Who made it</h2>
+    <div class="team-row">
+      <p class="names"><span>Zixiang Feng</span> <span>Wenjinhan Chen</span> <span>Yutong Zhu</span> <span>Fangzhou Wu</span></p>
+      <div>
+        <p>A Royal College of Art project with Sodexo. The team ran 15 interviews and three rounds of prototypes, and took third prize in the RCA and Sodexo Innovative Eats and Algorithms challenge.</p>
+        <p>This site is a working demo of the concept, rebuilt from the original prototypes. It is not a live Sodexo service.</p>
+        <p class="links"><a href="/work/smataste">Read the case study</a><a href="https://www.rca.ac.uk/news-and-events/news/rca-and-sodexo-announce-winners-of-innovative-eats-and-algorithms-project-to-design-sustainable-solutions-for-digitising-food/">RCA on the award</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="system.js"></script>
+</body>
+</html>

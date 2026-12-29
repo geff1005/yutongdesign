@@ -13,6 +13,7 @@ export type Project = {
   thumbnail: string;
   videoUrl?: string;
   pdfUrl?: string;
+  liveUrl?: string;
   award?: string;
   splineEmbeds?: { url: string; caption?: string; section?: 'research' | 'strategy' | 'implementation' | 'results'; emphasis?: 'live-demo' | 'panoramic' }[];
   figmaEmbeds?: { url: string; caption?: string; viewport: 'mobile' | 'desktop'; audience?: 'diner' | 'kitchen' | 'general' }[];
@@ -88,6 +89,7 @@ export const PROJECTS: Project[] = [
         "caption": "Cerebral Learning embodied demo. Drag to inspect each agent's presence while the product orchestrates specialised LLM agents through voice and text affordances."
       }
     ],
+    "liveUrl": "/live/co-cerebral/index.html",
     "href": "/work/co-cerebral",
     "caseStudy": {
       "role": "Co-Founder and Designer, Bold Ideas Lab",
@@ -174,6 +176,7 @@ export const PROJECTS: Project[] = [
     ],
     "featured": true,
     "thumbnail": "/thumbnails/smataste.jpg",
+    "liveUrl": "/live/smataste/index.html",
     "href": "/work/smataste",
     "caseStudy": {
       "role": "Service and Product Designer, UX and AI architecture, RCA and Sodexo AiD Lab",

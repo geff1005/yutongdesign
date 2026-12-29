@@ -17,6 +17,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/co-cerebral",
+        destination: "/live/co-cerebral/index.html",
+        permanent: false,
+      },
+      {
+        source: "/smataste",
+        destination: "/live/smataste/index.html",
+        permanent: false,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "yutongdesign.art" }],
         destination: "https://julianz.space/:path*",
