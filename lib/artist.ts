@@ -19,12 +19,12 @@ export type ResumeEntry = {
 export const ARTIST_STATEMENT =
   "I paint, take photographs and build installations with computers.";
 
-// The first screen: a muted, looping cut of paintings, photographs and installations.
+// The first screen: a muted, looping cut of interactive works, paintings, photographs and installations.
 export const ARTIST_REEL = {
-  landscape: "/artist/reel.mp4",
-  portrait: "/artist/reel-portrait.mp4",
-  poster: "/artist/reel-poster.jpg",
-  alt: "Moving selection of paintings, photographs and installations.",
+  landscape: "/artist/reel-v2.mp4",
+  portrait: "/artist/reel-v2-portrait.mp4",
+  poster: "/artist/reel-v2-poster.jpg",
+  alt: "Moving selection of interactive works, paintings, photographs and installations.",
 };
 
 export const ARTIST_INSTAGRAM = "https://www.instagram.com/_julianfutures/";
