@@ -11,7 +11,7 @@ import { SITE } from "@/lib/site";
  *
  * Visual contract:
  *  - Big display-sans statement, no italic in the footer wordmark
- *  - Small meta row below it (location, availability, page links, contact, copyright)
+ *  - Small meta row below it (page links, contact, copyright)
  *  - Slides up + fades in once the band scrolls into view
  *  - Sits *after* the home page's existing Contact CTA, so it doesn't
  *    compete with the "let's build something good" hero block — it's the
@@ -75,17 +75,6 @@ export function SiteFooter() {
           transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
         >
           <div className="site-footer-meta-col">
-            <div className="site-footer-meta-label eyebrow">Based in</div>
-            <div className="site-footer-meta-value">London → worldwide</div>
-          </div>
-          <div className="site-footer-meta-col">
-            <div className="site-footer-meta-label eyebrow">Status</div>
-            <div className="site-footer-meta-value">
-              <span className="dot-green animate-pulse-dot" /> Open to design,
-              art and research roles
-            </div>
-          </div>
-          <div className="site-footer-meta-col">
             <div className="site-footer-meta-label eyebrow">Explore</div>
             <div className="site-footer-meta-value site-footer-links">
               <Link href="/artist">Art</Link>
@@ -115,11 +104,8 @@ export function SiteFooter() {
               </a>
             </div>
           </div>
-          <div className="site-footer-meta-col site-footer-meta-col-right">
-            <div className="site-footer-meta-label eyebrow">© 2026</div>
-            <div className="site-footer-meta-value">
-              {SITE.name}. All rights reserved.
-            </div>
+          <div className="site-footer-copyright">
+            © 2026 {SITE.name}. All rights reserved.
           </div>
         </motion.div>
       </div>
