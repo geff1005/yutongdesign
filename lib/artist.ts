@@ -15,8 +15,17 @@ export type ResumeEntry = {
   href?: string;
 };
 
+// TODO: open with "I have studied art since <year>." once Julian confirms the year.
 export const ARTIST_STATEMENT =
-  "I paint, take photographs and build installations with computers. For my graduation exhibition, Poetic Form, I turned classical Chinese poems into six 3D printed sculptures.";
+  "I paint, take photographs and build installations with computers.";
+
+// The first screen. Set `video` to the art reel (muted, looping) when it is ready.
+export const ARTIST_HERO: { video?: string; image: string; alt: string } = {
+  image: "/work/poeticform/process/exhibition-installation.jpg",
+  alt: "Poetic Form, installation view, 2024. Small sculptures on thin blue stands in a white gallery room.",
+};
+
+export const ARTIST_INSTAGRAM = "https://www.instagram.com/_julianfutures/";
 
 export const INSTALLATIONS = [
   {
@@ -55,42 +64,29 @@ export const PHOTOGRAPHS = [
   { src: "/play/seed/photo-blue-spotlight.jpg", width: 1600, height: 2133, title: "Blue spotlight", detail: "2021" },
 ];
 
-export const ARTIST_RESUME: { heading: string; entries: ResumeEntry[] }[] = [
+export const EXHIBITIONS: ResumeEntry[] = [
   {
-    heading: "Exhibitions",
-    entries: [
-      {
-        year: "2024",
-        title: "Poetic Form",
-        detail:
-          "Future Realm: Technology and Art. Fourth joint exhibition of UESTC and Sichuan Fine Arts Institute, Chengdu",
-        href: "https://mp.weixin.qq.com/s/-LNiUPaiSlw3VmYyU1HcOA",
-      },
-      {
-        year: "2024",
-        title: "Poetic Form",
-        detail: "Graduation exhibition, Sichuan Fine Arts Institute, Chongqing",
-        href: "https://vimeo.com/1079210038",
-      },
-    ],
+    year: "2024",
+    title: "Future Realm: Technology and Art",
+    detail:
+      "Poetic Form. Fourth joint exhibition of UESTC and Sichuan Fine Arts Institute, Chengdu",
+    href: "https://mp.weixin.qq.com/s/-LNiUPaiSlw3VmYyU1HcOA",
   },
+  {
+    year: "2024",
+    title: "Graduation Exhibition",
+    detail: "Poetic Form. Sichuan Fine Arts Institute, Chongqing",
+    href: "https://vimeo.com/1079210038",
+  },
+];
+
+// Design awards and papers are on the Research page, work experience in the resume.
+export const ARTIST_RESUME: { heading: string; entries: ResumeEntry[] }[] = [
   {
     heading: "Education",
     entries: [
       { year: "2025", title: "MDes Design Futures", detail: "Royal College of Art, London" },
       { year: "2024", title: "BA Digital Media", detail: "Sichuan Fine Arts Institute, Chongqing" },
-    ],
-  },
-  {
-    heading: "Awards",
-    entries: [
-      {
-        year: "2023",
-        title: "International Design Awards, Silver and Bronze",
-        detail: "Syncohe",
-        href: "https://www.idesignawards.com/winners/zoom.php?eid=9-49848-23",
-      },
-      { year: "2023", title: "European Product Design Award, Top Design", detail: "Syncohe" },
     ],
   },
   {

@@ -3,8 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ResumeGroups } from "@/components/ResumeGroups";
 import {
+  ARTIST_HERO,
+  ARTIST_INSTAGRAM,
   ARTIST_RESUME,
   ARTIST_STATEMENT,
+  EXHIBITIONS,
   INSTALLATIONS,
   PAINTINGS,
   PHOTOGRAPHS,
@@ -20,26 +23,40 @@ export const metadata: Metadata = {
 export default function ArtistPage() {
   return (
     <main className="artist">
-      <header className="artist-header">
+      <header className="artist-hero">
+        {ARTIST_HERO.video ? (
+          <video
+            src={ARTIST_HERO.video}
+            poster={ARTIST_HERO.image}
+            aria-label={ARTIST_HERO.alt}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <Image src={ARTIST_HERO.image} alt={ARTIST_HERO.alt} fill sizes="100vw" priority />
+        )}
         <h1 className="artist-title">Artist</h1>
-        <div className="artist-lead">
-          <a href="#resume">Artist resume ↓</a>
-        </div>
       </header>
 
-      <figure className="artist-hero">
-        <Image
-          src="/work/poeticform/process/exhibition-installation.jpg"
-          alt="A white gallery room with a long blue wall panel, six small sculptures on thin blue stands, a garden scene on a tall screen and a computer on a desk."
-          width={1900}
-          height={1425}
-          sizes="(max-width: 1320px) 100vw, 1240px"
-          priority
-        />
-        <figcaption>Poetic Form, installation view, 2024</figcaption>
-      </figure>
+      <div className="artist-intro">
+        <p>{ARTIST_STATEMENT}</p>
+        <nav aria-label="On this page">
+          <a href="#painting">Painting</a>
+          <a href="#photography">Photography</a>
+          <a href="#installations">Installations</a>
+          <a href="#exhibitions">Exhibitions</a>
+          <a href={ARTIST_INSTAGRAM} target="_blank" rel="noopener noreferrer">
+            Instagram ↗
+          </a>
+        </nav>
+      </div>
 
-      <section className="artist-section">
+      <WorkGrid id="painting" heading="Painting and drawing" works={PAINTINGS} />
+      <WorkGrid id="photography" heading="Photography" works={PHOTOGRAPHS} />
+
+      <section className="artist-section" id="installations">
         <h2>Installations</h2>
         <div className="artist-installations">
           {INSTALLATIONS.map((project) => (
@@ -53,12 +70,11 @@ export default function ArtistPage() {
         </div>
       </section>
 
-      <WorkGrid heading="Painting and drawing" works={PAINTINGS} />
-      <WorkGrid heading="Photography" works={PHOTOGRAPHS} />
-
-      <section className="artist-section" id="resume">
-        <h2>Artist resume</h2>
-        <ResumeGroups groups={ARTIST_RESUME} />
+      <section className="artist-section" id="exhibitions">
+        <h2>Exhibitions</h2>
+        <ResumeGroups
+          groups={[{ heading: "Selected", entries: EXHIBITIONS, italic: true }, ...ARTIST_RESUME]}
+        />
       </section>
 
       <footer className="case-footer">
@@ -74,14 +90,16 @@ export default function ArtistPage() {
 }
 
 function WorkGrid({
+  id,
   heading,
   works,
 }: {
+  id: string;
   heading: string;
   works: { src: string; width: number; height: number; title: string; detail: string }[];
 }) {
   return (
-    <section className="artist-section">
+    <section className="artist-section" id={id}>
       <h2>{heading}</h2>
       <div className="artist-works">
         {works.map((work) => (

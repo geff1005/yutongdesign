@@ -18,14 +18,13 @@ const GLASS_STYLE: React.CSSProperties = {
 
 type NavLink = { label: string; href: string; external?: boolean };
 const LINKS: NavLink[] = [
-  { label: "Home", href: "/#home" },
   { label: "Project", href: "/work" },
   { label: "Craft", href: "/craft" },
   { label: "Writing", href: "/writing" },
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
 
-// On artist.julianz.space and research.julianz.space, "Home" is the main site.
+// On artist.julianz.space and research.julianz.space, the avatar still leads to the main site.
 function useHomeHref() {
   return useSyncExternalStore(
     () => () => {},
@@ -42,11 +41,10 @@ export function Navbar() {
   const pathname = "/" + useSelectedLayoutSegments().join("/");
   const homeHref = useHomeHref();
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("Home");
+  const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const glassRef = useRef<HTMLSpanElement>(null);
-  const links = LINKS.map((l) => (l.label === "Home" ? { ...l, href: homeHref } : l));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 100);
@@ -69,7 +67,7 @@ export function Navbar() {
       } else if (window.location.hash === "#work") {
         setActive("Project");
       } else {
-        setActive("Home");
+        setActive("");
       }
     };
 
@@ -122,7 +120,7 @@ export function Navbar() {
           style={GLASS_STYLE}
         >
           <span ref={glassRef} className="nav-glass" aria-hidden />
-          <a className="nav-logo" href="/about" aria-label="About Julian">
+          <a className="nav-logo" href={homeHref} aria-label="Julian Zhu, home">
             <span className="nav-logo-ghost nav-logo-ghost-a" aria-hidden>
               <Image
                 src="/avatar/julian-yutong-zhu-about.webp"
@@ -151,7 +149,7 @@ export function Navbar() {
             </span>
           </a>
           <span className="nav-divider" />
-          {links.map((l) =>
+          {LINKS.map((l) =>
             l.external ? (
               <a
                 key={l.label}
@@ -185,7 +183,7 @@ export function Navbar() {
           (scrolled ? " nav-wrap-mobile-scrolled" : "")
         }
       >
-        <a className="nav-logo nav-logo-mobile" href="/about" aria-label="About Julian">
+        <a className="nav-logo nav-logo-mobile" href={homeHref} aria-label="Julian Zhu, home">
           <span className="nav-logo-inner">
             <Image
               src="/avatar/julian-yutong-zhu-nav.webp"
@@ -225,7 +223,7 @@ export function Navbar() {
       >
         <div className="nav-overlay-inner">
           <nav className="nav-overlay-list">
-            {links.map((l) =>
+            {LINKS.map((l) =>
               l.external ? (
                 <a
                   key={l.label}

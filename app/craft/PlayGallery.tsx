@@ -231,7 +231,8 @@ export function PlayGallery({ groups }: Props) {
           | PlayCategory
           | undefined;
         if (activeCategoryLockRef.current !== null) return;
-        if (id) setActiveCategory(id);
+        // At the top several categories share the first row: keep the first one.
+        if (id) setActiveCategory(window.scrollY < 40 ? groups[0].category : id);
       },
       { rootMargin: "-28% 0px -58% 0px", threshold: [0.08, 0.2, 0.4] }
     );
@@ -314,6 +315,9 @@ export function PlayGallery({ groups }: Props) {
             <h1 className="play-index-title">
               Craft
             </h1>
+            <Link href="/artist" className="play-index-link">
+              Artist page →
+            </Link>
           </header>
 
           <div className="play-artifact-stage">

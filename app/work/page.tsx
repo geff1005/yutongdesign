@@ -19,6 +19,15 @@ export default function WorkIndexPage() {
         <h1 className="work-index-title">
           All <em>projects</em>
         </h1>
+        <div className="work-index-lead">
+          <p>I design human centered AI products and creative workflows.</p>
+          <p>
+            I am Julian Yutong Zhu, a product experience designer and future strategist exploring how
+            AI can support more equitable, creative, and human flourishing futures. My practice bridges
+            human AI interaction, multimedia information design, speculative research, and intelligent
+            systems.
+          </p>
+        </div>
       </header>
 
       <section className="work-index-section">

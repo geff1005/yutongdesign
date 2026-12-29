@@ -4,12 +4,12 @@ import type { ResumeEntry } from "@/lib/artist";
 export function ResumeGroups({
   groups,
 }: {
-  groups: { heading: string; entries: ResumeEntry[] }[];
+  groups: { heading: string; entries: ResumeEntry[]; italic?: boolean }[];
 }) {
   return (
     <div className="artist-resume">
       {groups.map((group) => (
-        <div key={group.heading} className="artist-resume-group">
+        <div key={group.heading} className={`artist-resume-group ${group.italic ? "is-italic" : ""}`}>
           <h3>{group.heading}</h3>
           <ul>
             {group.entries.map((entry) => (
