@@ -8,6 +8,7 @@ import {
   type PlayCategory,
   type PlayItem,
 } from "@/lib/play";
+import { HeaderPreview } from "@/components/HeaderPreview";
 
 type PlayGroup = {
   category: PlayCategory;
@@ -81,6 +82,16 @@ export function PlayGallery({ groups }: Props) {
       }))
     );
   }, [groups]);
+  const previews = useMemo(
+    () =>
+      flatItems.flatMap(({ item }) => {
+        const src = item.src ?? item.thumbnail;
+        return src
+          ? [{ slug: item.slug, name: item.name ?? "", src, video: item.videoSrc }]
+          : [];
+      }),
+    [flatItems]
+  );
   const playColumns = useMemo(
     () => packItemsIntoColumns(flatItems, columnCount),
     [flatItems, columnCount]
@@ -318,6 +329,7 @@ export function PlayGallery({ groups }: Props) {
             <Link href="/artist" className="play-index-link">
               Artist page →
             </Link>
+            <HeaderPreview items={previews} />
           </header>
 
           <div className="play-artifact-stage">

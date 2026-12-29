@@ -1,12 +1,29 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PROJECTS, SELECTED_FEATURED } from "@/lib/projects";
+import { HeaderPreview } from "@/components/HeaderPreview";
 
 export const metadata: Metadata = {
   title: "Projects · Julian Zhu",
   description:
     "Product, service, and system design for AI-enabled futures by Julian Zhu.",
 };
+
+// The cards already show the thumbnail, so the preview uses a video or an image from the case.
+const PREVIEWS = [...SELECTED_FEATURED, ...PROJECTS.filter((p) => !SELECTED_FEATURED.includes(p))].map(
+  (p) => {
+    const media = p.caseStudy?.media ?? [];
+    const video = media.find((m) => m.src.endsWith(".mp4"));
+    const image = media.find((m) => !m.src.endsWith(".mp4"));
+    return {
+      slug: p.slug,
+      name: p.title,
+      src: video?.poster ?? image?.src ?? p.thumbnail,
+      video: video?.src,
+      href: p.href,
+    };
+  }
+);
 
 export default function WorkIndexPage() {
   const featuredSlugs = new Set(SELECTED_FEATURED.map((p) => p.slug));
@@ -28,6 +45,7 @@ export default function WorkIndexPage() {
             systems.
           </p>
         </div>
+        <HeaderPreview items={PREVIEWS} />
       </header>
 
       <section className="work-index-section">
@@ -70,7 +88,7 @@ function WorkCard({
   priority?: boolean;
 }) {
   return (
-    <Link href={project.href} className="work-index-card">
+    <Link href={project.href} className="work-index-card" data-slug={project.slug}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={project.thumbnail}
