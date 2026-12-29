@@ -4482,7 +4482,7 @@ section { position: relative; }
 .site-footer-meta {
   margin-top: clamp(30px, 4vw, 58px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 32px;
   padding-top: 28px;
   border-top: 1px solid rgba(244, 244, 244, 0.12);
@@ -4512,6 +4512,10 @@ section { position: relative; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.site-footer-meta-value .dot-green {
+  flex-shrink: 0;
 }
 
 .site-footer-meta-col-right .site-footer-meta-value {

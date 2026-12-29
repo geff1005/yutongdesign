@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 import { SITE } from "@/lib/site";
 
@@ -10,7 +11,7 @@ import { SITE } from "@/lib/site";
  *
  * Visual contract:
  *  - Big display-sans statement, no italic in the footer wordmark
- *  - Small meta row below it (location, role-availability, copyright)
+ *  - Small meta row below it (location, availability, page links, contact, copyright)
  *  - Slides up + fades in once the band scrolls into view
  *  - Sits *after* the home page's existing Contact CTA, so it doesn't
  *    compete with the "let's build something good" hero block — it's the
@@ -26,7 +27,7 @@ const WORDMARK = {
 } as const;
 
 const TAGLINE =
-  "Designing interaction, interface and systems for human creativity and productivity through emerging technology.";
+  "Design, art and research for human creativity and productivity through emerging technology.";
 
 const EASE: [number, number, number, number] = [0.32, 0.72, 0, 1]; // Apple-flavour
 
@@ -80,8 +81,16 @@ export function SiteFooter() {
           <div className="site-footer-meta-col">
             <div className="site-footer-meta-label eyebrow">Status</div>
             <div className="site-footer-meta-value">
-              <span className="dot-green animate-pulse-dot" /> Open to Product
-              Designer roles
+              <span className="dot-green animate-pulse-dot" /> Open to design,
+              art and research roles
+            </div>
+          </div>
+          <div className="site-footer-meta-col">
+            <div className="site-footer-meta-label eyebrow">Explore</div>
+            <div className="site-footer-meta-value site-footer-links">
+              <Link href="/artist">Art</Link>
+              <span aria-hidden>·</span>
+              <Link href="/researcher">Research</Link>
             </div>
           </div>
           <div className="site-footer-meta-col">
