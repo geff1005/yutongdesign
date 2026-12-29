@@ -263,10 +263,6 @@ body.story-preview-open .nav-wrap {
 @media (max-width: 767px) {
   .nav-wrap-mobile { display: flex; }
 }
-.nav-wrap-mobile-subpage {
-  gap: 8px;
-}
-
 .nav-pill {
   /* Adaption Labs–style liquid glass: translucent white with strong
      backdrop-blur, hairline black stroke, soft shadow. Background bleeds
@@ -278,6 +274,7 @@ body.story-preview-open .nav-wrap {
 
      Subtle inset highlight on the top edge fakes the glass refraction
      feel that Adaption Labs gets from a layered SVG fill. */
+  position: relative;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
@@ -369,7 +366,7 @@ body.story-preview-open .nav-wrap {
 .nav-logo-mobile {
   width: 44px; height: 44px;
 }
-.nav-wrap-mobile-scrolled:not(.nav-wrap-mobile-subpage) .nav-logo-mobile {
+.nav-wrap-mobile-scrolled .nav-logo-mobile {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-6px) scale(0.9);
@@ -393,28 +390,6 @@ body.story-preview-open .nav-wrap {
   border-radius: inherit;
 }
 
-.nav-sub-back-mobile {
-  max-width: 28vw;
-  min-height: 44px;
-  padding-inline: 10px;
-  background: rgba(255, 255, 255, 0.64);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-}
-.nav-sub-back-mobile span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.nav-sub-name-mobile {
-  flex: 1;
-  justify-content: center;
-  max-width: calc(100vw - 144px);
-  font-size: 12px;
-}
-
 .nav-divider {
   width: 1px;
   height: 20px;
@@ -423,10 +398,11 @@ body.story-preview-open .nav-wrap {
 }
 
 .nav-link {
+  position: relative;
   font-size: 13px;
   border-radius: 999px;
   padding: 7px 14px;
-  color: hsl(var(--muted));
+  color: hsl(var(--text) / 0.74);
   transition: color var(--duration-fast) var(--ease-apple),
               background var(--duration-fast) var(--ease-apple),
               box-shadow var(--duration-fast) var(--ease-apple);
@@ -438,84 +414,33 @@ body.story-preview-open .nav-wrap {
   background: rgba(0, 0, 0, 0.035);
 }
 .nav-link.active {
-  /* Adaption Labs–style soft blue active pill. Slight inset highlight
-     fakes a layered glass disc inside the larger pill. */
   color: hsl(var(--text));
-  background: rgba(91, 137, 179, 0.20);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 0 0 1px rgba(91, 137, 179, 0.10);
 }
 .nav-link.active:hover {
-  background: rgba(91, 137, 179, 0.26);
+  background: none;
 }
-
-.nav-pill-subpage {
-  width: min(640px, calc(100vw - 40px));
-  display: grid;
-  grid-template-columns: minmax(96px, 0.7fr) auto minmax(170px, 0.7fr);
-  gap: 8px;
-  padding: 6px;
-}
-.nav-pill-subpage.nav-pill-detail {
-  width: min(560px, calc(100vw - 40px));
-  grid-template-columns: minmax(102px, 0.8fr) auto minmax(102px, 0.8fr);
-}
-.nav-sub-back,
-.nav-sub-name,
-.nav-sub-actions,
-.nav-sub-context {
-  pointer-events: auto;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-}
-.nav-sub-back {
-  justify-self: start;
-  gap: 6px;
+/* The glass lens behind the active item. It slides to whichever item is
+   clicked; Navbar.tsx sets the width and transform. */
+.nav-glass {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  opacity: 0;
   border-radius: 999px;
-  padding: 8px 12px;
-  color: hsl(var(--muted));
-  font-size: 13px;
-  font-weight: 600;
-  transition: color var(--duration-fast) var(--ease-apple),
-              background var(--duration-fast) var(--ease-apple);
+  pointer-events: none;
+  transition: transform 460ms cubic-bezier(0.3, 1.25, 0.5, 1),
+              width 460ms cubic-bezier(0.3, 1.25, 0.5, 1),
+              opacity 200ms ease;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(91, 137, 179, 0.2) 62%, rgba(91, 137, 179, 0.12));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(91, 137, 179, 0.16),
+    0 2px 8px rgba(15, 23, 42, 0.1);
 }
-.nav-sub-back:hover {
-  color: hsl(var(--text));
-  background: rgba(0, 0, 0, 0.035);
-}
-.nav-sub-name {
-  justify-self: center;
-  max-width: min(30vw, 300px);
-  color: hsl(var(--text));
-  font-family: var(--font-metric);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.nav-sub-actions {
-  justify-self: end;
-  gap: 4px;
-}
-.nav-sub-context {
-  justify-self: end;
-  max-width: min(22vw, 190px);
-  border-radius: 999px;
-  padding: 8px 12px;
-  color: hsl(var(--text));
-  background: rgba(255, 255, 255, 0.42);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+@media (prefers-reduced-motion: reduce) {
+  .nav-glass { transition: none; }
 }
 
 /* === Mobile hamburger button — same liquid glass as nav pill === */
@@ -5567,18 +5492,6 @@ section { position: relative; }
   font-variant-numeric: tabular-nums;
 }
 
-/* Centered subpage title only — rest of nav uses base / mono rules. */
-.nav-sub-name,
-.nav-sub-name-mobile {
-  font-family: var(--font-neuebit);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.nav-sub-name {
-  font-size: 20px;
-}
-
 @media (max-width: 767px) {
   .sw-grid {
     grid-auto-rows: auto;
@@ -5593,14 +5506,6 @@ section { position: relative; }
 
   .sw-card-copy {
     padding: clamp(22px, 6vw, 28px) clamp(22px, 6vw, 28px) 0;
-  }
-
-  .nav-sub-back-mobile {
-    font-size: 18px;
-  }
-
-  .nav-sub-name-mobile {
-    font-size: clamp(18px, 4.6vw, 20px);
   }
 
   .sw-card-copy,

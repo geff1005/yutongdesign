@@ -3,10 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useSelectedLayoutSegments } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { SITE } from "@/lib/site";
-import { PROJECTS } from "@/lib/projects";
-import { findPlayItem } from "@/lib/play";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * Inline backdrop-filter — Lightning CSS (Tailwind 4 / Next 16 build
@@ -40,34 +37,6 @@ function useHomeHref() {
   );
 }
 
-function pageSlug(pathname: string) {
-  return decodeURIComponent(pathname.split("/")[2] ?? "");
-}
-
-function subpageContext(pathname: string) {
-  if (pathname === "/work") {
-    return { back: { href: "/#home", label: "Home" }, title: null };
-  }
-  if (pathname.startsWith("/work/")) {
-    const project = PROJECTS.find((p) => p.slug === pageSlug(pathname));
-    return {
-      back: { href: "/work", label: "All projects" },
-      title: project?.navTitle ?? project?.title ?? "Project",
-    };
-  }
-  if (pathname === "/craft" || pathname === "/artist") {
-    return { back: { href: "/#home", label: "Home" }, title: null };
-  }
-  if (pathname.startsWith("/craft/")) {
-    const item = findPlayItem(pageSlug(pathname));
-    return {
-      back: { href: "/craft", label: "Craft" },
-      title: item?.name ?? "Craft",
-    };
-  }
-  return { back: { href: "/#home", label: "Home" }, title: null };
-}
-
 export function Navbar() {
   // The route, not the browser URL: a subdomain shows /artist at "/".
   const pathname = "/" + useSelectedLayoutSegments().join("/");
@@ -75,11 +44,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("Home");
   const [open, setOpen] = useState(false);
-  const isSubpage = pathname !== "/";
-  const context = subpageContext(pathname);
-  const back =
-    context.back.href === "/#home" ? { ...context.back, href: homeHref } : context.back;
-  const detailTitle = context.title;
+  const navRef = useRef<HTMLElement>(null);
+  const glassRef = useRef<HTMLSpanElement>(null);
+  const links = LINKS.map((l) => (l.label === "Home" ? { ...l, href: homeHref } : l));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 100);
@@ -93,6 +60,10 @@ export function Navbar() {
         setActive("Craft");
       } else if (pathname.startsWith("/work")) {
         setActive("Project");
+      } else if (pathname.startsWith("/writing")) {
+        setActive("Writing");
+      } else if (pathname !== "/") {
+        setActive("");
       } else if (window.location.hash === "#play" || window.location.hash === "#explorations") {
         setActive("Craft");
       } else if (window.location.hash === "#work") {
@@ -106,6 +77,25 @@ export function Navbar() {
     window.addEventListener("hashchange", syncActive);
     return () => window.removeEventListener("hashchange", syncActive);
   }, [pathname]);
+
+  // Slide the glass to the active item. Offsets are measured inside the bar,
+  // so page scroll and route changes cannot throw the glass off course.
+  useEffect(() => {
+    const nav = navRef.current;
+    const glass = glassRef.current;
+    if (!nav || !glass) return;
+    const place = () => {
+      const link = nav.querySelector<HTMLElement>(".nav-link.active");
+      glass.style.opacity = link ? "1" : "0";
+      if (!link) return;
+      glass.style.width = `${link.offsetWidth}px`;
+      glass.style.transform = `translateX(${link.offsetLeft}px)`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [active]);
 
   // Lock body scroll when mobile menu is open + close on Escape
   useEffect(() => {
@@ -127,97 +117,63 @@ export function Navbar() {
       {/* Desktop pill nav — visible >= 768px */}
       <div className="nav-wrap nav-wrap-desktop">
         <nav
-          className={
-            "nav-pill" +
-            (scrolled ? " scrolled" : "") +
-            (isSubpage ? " nav-pill-subpage" : "") +
-            (isSubpage && detailTitle ? " nav-pill-detail" : "")
-          }
+          ref={navRef}
+          className={"nav-pill" + (scrolled ? " scrolled" : "")}
           style={GLASS_STYLE}
         >
-          {isSubpage ? (
-            <>
-              <Link className="nav-sub-back" href={back.href}>
-                <span aria-hidden>←</span>
-                <span>{back.label}</span>
-              </Link>
-              <Link className="nav-sub-name" href={homeHref} aria-label="Home">
-                {SITE.fullName}
-              </Link>
-              {detailTitle ? (
-                <span className="nav-sub-context" title={detailTitle}>
-                  {detailTitle}
-                </span>
-              ) : (
-                <span className="nav-sub-actions">
-                  <a
-                    href="/resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nav-link"
-                  >
-                    Resume
-                    <span aria-hidden> ↗</span>
-                  </a>
-                </span>
-              )}
-            </>
-          ) : (
-            <>
-              <a className="nav-logo" href="/about" aria-label="About Julian">
-                <span className="nav-logo-ghost nav-logo-ghost-a" aria-hidden>
-                  <Image
-                    src="/avatar/julian-yutong-zhu-about.webp"
-                    alt=""
-                    width={72}
-                    height={72}
-                  />
-                </span>
-                <span className="nav-logo-ghost nav-logo-ghost-b" aria-hidden>
-                  <Image
-                    src="/avatar/julian-yutong-zhu-web.webp"
-                    alt=""
-                    width={72}
-                    height={72}
-                  />
-                </span>
-                <span className="nav-logo-inner">
-                  <Image
-                    src="/avatar/julian-yutong-zhu-nav.webp"
-                    alt=""
-                    width={72}
-                    height={72}
-                    className="nav-avatar"
-                    priority
-                  />
-                </span>
+          <span ref={glassRef} className="nav-glass" aria-hidden />
+          <a className="nav-logo" href="/about" aria-label="About Julian">
+            <span className="nav-logo-ghost nav-logo-ghost-a" aria-hidden>
+              <Image
+                src="/avatar/julian-yutong-zhu-about.webp"
+                alt=""
+                width={72}
+                height={72}
+              />
+            </span>
+            <span className="nav-logo-ghost nav-logo-ghost-b" aria-hidden>
+              <Image
+                src="/avatar/julian-yutong-zhu-web.webp"
+                alt=""
+                width={72}
+                height={72}
+              />
+            </span>
+            <span className="nav-logo-inner">
+              <Image
+                src="/avatar/julian-yutong-zhu-nav.webp"
+                alt=""
+                width={72}
+                height={72}
+                className="nav-avatar"
+                priority
+              />
+            </span>
+          </a>
+          <span className="nav-divider" />
+          {links.map((l) =>
+            l.external ? (
+              <a
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-link"
+              >
+                {l.label}
+                <span aria-hidden> ↗</span>
               </a>
-              <span className="nav-divider" />
-              {LINKS.map((l) =>
-                l.external ? (
-                  <a
-                    key={l.label}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={"nav-link" + (active === l.label ? " active" : "")}
-                    onClick={() => setActive(l.label)}
-                  >
-                    {l.label}
-                    <span aria-hidden> ↗</span>
-                  </a>
-                ) : (
-                  <Link
-                    key={l.label}
-                    href={l.href}
-                    className={"nav-link" + (active === l.label ? " active" : "")}
-                    onClick={() => setActive(l.label)}
-                  >
-                    {l.label}
-                  </Link>
-                )
-              )}
-            </>
+            ) : (
+              <Link
+                key={l.label}
+                href={l.href}
+                className={"nav-link" + (active === l.label ? " active" : "")}
+                aria-current={active === l.label ? "page" : undefined}
+                onClick={() => setActive(l.label)}
+              >
+                {l.label}
+              </Link>
+            )
           )}
         </nav>
       </div>
@@ -226,40 +182,21 @@ export function Navbar() {
       <div
         className={
           "nav-wrap nav-wrap-mobile" +
-          (isSubpage ? " nav-wrap-mobile-subpage" : "") +
           (scrolled ? " nav-wrap-mobile-scrolled" : "")
         }
       >
-        {isSubpage ? (
-          <Link className="nav-sub-back nav-sub-back-mobile" href={back.href}>
-            <span aria-hidden>←</span>
-            <span>{back.label}</span>
-          </Link>
-        ) : (
-          <a className="nav-logo nav-logo-mobile" href="/about" aria-label="About Julian">
-            <span className="nav-logo-inner">
-              <Image
-                src="/avatar/julian-yutong-zhu-nav.webp"
-                alt=""
-                width={88}
-                height={88}
-                className="nav-avatar"
-                priority
-              />
-            </span>
-          </a>
-        )}
-        {isSubpage && (
-          detailTitle ? (
-            <span className="nav-sub-name nav-sub-name-mobile" title={detailTitle}>
-              {detailTitle}
-            </span>
-          ) : (
-            <Link className="nav-sub-name nav-sub-name-mobile" href={homeHref} aria-label="Home">
-              {SITE.fullName}
-            </Link>
-          )
-        )}
+        <a className="nav-logo nav-logo-mobile" href="/about" aria-label="About Julian">
+          <span className="nav-logo-inner">
+            <Image
+              src="/avatar/julian-yutong-zhu-nav.webp"
+              alt=""
+              width={88}
+              height={88}
+              className="nav-avatar"
+              priority
+            />
+          </span>
+        </a>
         <button
           className="nav-hamburger"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -288,56 +225,32 @@ export function Navbar() {
       >
         <div className="nav-overlay-inner">
           <nav className="nav-overlay-list">
-            {isSubpage && (
-              <Link
-                href={back.href}
-                className="nav-overlay-link"
-                onClick={() => setOpen(false)}
-              >
-                ← {back.label}
-              </Link>
-            )}
-            {!isSubpage &&
-              LINKS.map((l) =>
-                l.external ? (
-                  <a
-                    key={l.label}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nav-overlay-link"
-                    onClick={() => {
-                      setActive(l.label);
-                      setOpen(false);
-                    }}
-                  >
-                    {l.label}
-                    <span aria-hidden> ↗</span>
-                  </a>
-                ) : (
-                  <Link
-                    key={l.label}
-                    href={l.href}
-                    className="nav-overlay-link"
-                    onClick={() => {
-                      setActive(l.label);
-                      setOpen(false);
-                    }}
-                  >
-                    {l.label}
-                  </Link>
-                )
-              )}
-            {isSubpage && !detailTitle && (
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nav-overlay-link"
-                onClick={() => setOpen(false)}
-              >
-                Resume<span aria-hidden> ↗</span>
-              </a>
+            {links.map((l) =>
+              l.external ? (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-overlay-link"
+                  onClick={() => setOpen(false)}
+                >
+                  {l.label}
+                  <span aria-hidden> ↗</span>
+                </a>
+              ) : (
+                <Link
+                  key={l.label}
+                  href={l.href}
+                  className="nav-overlay-link"
+                  onClick={() => {
+                    setActive(l.label);
+                    setOpen(false);
+                  }}
+                >
+                  {l.label}
+                </Link>
+              )
             )}
           </nav>
         </div>

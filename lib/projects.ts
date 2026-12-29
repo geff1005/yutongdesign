@@ -1,7 +1,6 @@
 export type Project = {
   slug: string;
   title: string;
-  navTitle?: string;
   cardHeadline?: string;
   description: string;
   researchQuestion?: string;
@@ -1089,7 +1088,6 @@ export const PROJECTS: Project[] = [
   {
     "slug": "lantern-festival",
     "title": "Guizhou Lantern Festival GenAI Promo",
-    "navTitle": "Lantern Promo",
     "cardHeadline": "Turning festival references into controllable AI shots",
     "description": "A commercial GenAI motion workflow that turns lantern-festival references into a curated promotional shot bank through AI generation, upscaling, and edit direction.",
     "researchQuestion": "How can static festival references become cinematic commercial motion while preserving cultural specificity?",
