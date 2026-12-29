@@ -13,7 +13,7 @@ export function ArtistTeaser() {
         <Link href="/artist" className="view-all-btn">
           <span className="btn-gradient-ring" />
           <span className="btn-inner">
-            See artist page <span aria-hidden>→</span>
+            See art page <span aria-hidden>→</span>
           </span>
         </Link>
       </div>
