@@ -17,7 +17,8 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-export function HeroAsciiField() {
+/** `ambient` keeps the field drifting on its own until a pointer takes over. */
+export function HeroAsciiField({ ambient = false }: { ambient?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -30,7 +31,8 @@ export function HeroAsciiField() {
     const coarse = window.matchMedia("(hover: none), (pointer: coarse)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const disabled = () => reduced.matches;
-    const isCoarse = () => coarse.matches;
+    const isCoarse = () => ambient || coarse.matches;
+    const restLevel = ambient ? 0.7 : 0.3;
 
     let width = 0;
     let height = 0;
@@ -96,7 +98,7 @@ export function HeroAsciiField() {
       if (isCoarse() && !pressing && !disabled()) {
         pointerX = width * (0.5 + Math.sin(time * 0.00016) * 0.24);
         pointerY = height * (0.44 + Math.cos(time * 0.00013) * 0.2);
-        target = 0.3;
+        target = restLevel;
       }
       active += (target - active) * 0.11;
       draw(time);
@@ -132,7 +134,7 @@ export function HeroAsciiField() {
 
     const move = (event: PointerEvent) => {
       if (disabled()) return;
-      if (isCoarse() && !pressing) return;
+      if (isCoarse() && !ambient && !pressing) return;
       const rect = canvas.getBoundingClientRect();
       const inside =
         event.clientX >= rect.left &&
@@ -144,21 +146,23 @@ export function HeroAsciiField() {
         pointerX = event.clientX - rect.left;
         pointerY = event.clientY - rect.top;
         target = 1;
+        if (ambient) pressing = true;
       } else {
         target = 0;
+        if (ambient) pressing = false;
       }
       start();
     };
 
     const leave = () => {
       pressing = false;
-      target = isCoarse() ? 0.3 : 0;
+      target = isCoarse() ? restLevel : 0;
       start();
     };
 
     const release = () => {
       pressing = false;
-      target = isCoarse() ? 0.3 : 0;
+      target = isCoarse() ? restLevel : 0;
       start();
     };
 
@@ -178,7 +182,7 @@ export function HeroAsciiField() {
 
     const handleMediaChange = () => {
       pressing = false;
-      target = isCoarse() ? 0.3 : 0;
+      target = isCoarse() ? restLevel : 0;
       active = isCoarse() ? 0.3 : 0;
       if (raf) {
         window.cancelAnimationFrame(raf);
@@ -202,7 +206,7 @@ export function HeroAsciiField() {
       reduced.removeEventListener("change", handleMediaChange);
       if (raf) window.cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [ambient]);
 
   return <canvas ref={canvasRef} className="hero-ascii-field" aria-hidden="true" />;
 }

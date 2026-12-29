@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const linkItems = [
+  { label: "Artist page", href: "/artist" },
   { label: "Email", href: SITE.socials.email },
   { label: "LinkedIn", href: SITE.socials.linkedin },
   { label: "GitHub", href: SITE.socials.github },
@@ -92,7 +93,7 @@ export default function AboutPage() {
             {linkItems.map((item) => (
               <a key={item.label} className="about-link" href={item.href}>
                 <span>{item.label}</span>
-                <span aria-hidden>↗</span>
+                <span aria-hidden>{item.href.startsWith("/") ? "→" : "↗"}</span>
               </a>
             ))}
           </div>

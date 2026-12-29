@@ -17,7 +17,7 @@ export async function generateMetadata({
   const item = findPlayItem(slug);
   if (!item) return {};
   return {
-    title: `${item.name} — Play · Julian Zhu`,
+    title: `${item.name} · Craft · Julian Zhu`,
     description: item.description,
   };
 }
@@ -34,7 +34,7 @@ export default async function PlayDetailPage({
   return (
     <main className="play-detail">
       <header className="play-detail-hero">
-        <div className="eyebrow">Play · {item.year}</div>
+        <div className="eyebrow">Craft · {item.year}</div>
         <h1 className="play-detail-title">{item.name}</h1>
         {item.chips && item.chips.length > 0 && (
           <div className="play-tile-chips play-detail-chips">
@@ -65,8 +65,8 @@ export default async function PlayDetailPage({
       )}
 
       <footer className="case-footer">
-        <Link href="/play" className="case-footer-home">
-          ← All play
+        <Link href="/craft" className="case-footer-home">
+          ← All craft
         </Link>
         <Link href="/#home" className="case-footer-email">
           → Home

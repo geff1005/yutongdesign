@@ -18,9 +18,9 @@ const PLAYGROUND_PREVIEW_SLUGS = [
   "3d-fuzzy-magenta",
   "3d-organic-worm",
   "demain-day-night",
-  "photo-blue-spotlight",
+  "interaction-synth-hands",
   "beginning-of-winter",
-  "craft-paper-collage",
+  "luna-archive-interface",
   "3d-iridescent-wave",
   "graphic-book-pixel",
   "graphic-bauhaus-letters",
@@ -38,7 +38,7 @@ function previewAsset(item: PlayItem) {
 }
 
 function previewHref(item: PlayItem) {
-  return item.hasDetail ? `/play/${item.slug}` : "/play";
+  return item.hasDetail ? `/craft/${item.slug}` : "/craft";
 }
 
 export function Explorations() {
@@ -231,16 +231,16 @@ export function Explorations() {
           ref={headerRef}
         >
           <h2 className="section-heading">
-            Playground
+            Craft
           </h2>
           <Link
             className="view-all-btn explorations-cta"
-            href="/play"
+            href="/craft"
             scroll
           >
             <span className="btn-gradient-ring" />
             <span className="btn-inner">
-              Enter playground <span aria-hidden>→</span>
+              See all craft <span aria-hidden>→</span>
             </span>
           </Link>
         </div>

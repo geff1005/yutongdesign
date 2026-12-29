@@ -48,38 +48,20 @@ export const CATEGORY_LABEL: Record<PlayCategory, string> = {
   illustration: "Illustration",
 };
 
-export const CATEGORY_ORDER: PlayCategory[] = [
-  "motion-and-film",
-  "interaction-design",
-  "animation-and-video",
-  "3d-art",
-  "ui-ux",
-  "product-design",
-  "graphic-design",
-  "illustration",
-  "logo-design",
-  "web-design",
-  "game-design",
-  "advertising",
-  "photography",
-  "fine-art-and-crafts",
-  "architecture",
-  "fashion",
-  "sound",
-];
-
 export type PlayKind =
   | "image"
   | "gif"
   | "video"
   | "spline"
   | "external"
-  | "embed";
+  | "embed"
+  | "model"
+  | "ascii";
 
 export type PlayItem = {
   slug: string;
   name?: string;
-  year: number;
+  year?: number;
   kind: PlayKind;
   category: PlayCategory;
   aspectRatio?: string;
@@ -94,12 +76,38 @@ export type PlayItem = {
   externalUrl?: string;
   projectHref?: string;
   splineScene?: string;
+  modelSrc?: string;
   thumbnail?: string;
   hasDetail?: boolean;
 };
 
 // ===== Manual overrides — live demos with config that the auto-sync can't infer =====
 const MANUAL: PlayItem[] = [
+  {
+    slug: "poeticform-sculpture",
+    name: "Poem Sculpture",
+    year: 2024,
+    kind: "model",
+    category: "3d-art",
+    aspectRatio: "4/5",
+    chips: ["Image-to-3D", "GLB"],
+    description:
+      "A mesh from the Poetic Form image-to-3D tests. Drag to turn it.",
+    modelSrc: "/work/poeticform/models/poeticform-probe.glb",
+    thumbnail: "/work/poeticform/models/poeticform-probe-obj.jpg",
+    projectHref: "/work/poeticform",
+  },
+  {
+    slug: "ascii-field",
+    name: "ASCII Field",
+    year: 2026,
+    kind: "ascii",
+    category: "interaction-design",
+    aspectRatio: "1/1",
+    chips: ["Canvas", "Pointer"],
+    description:
+      "The character field behind the home page hero. Characters gather around the pointer.",
+  },
   {
     slug: "poeticform-aigc-reel",
     name: "Poetic Form AIGC Reel",
@@ -149,7 +157,6 @@ const MANUAL: PlayItem[] = [
   {
     slug: "3d-iridescent-wave",
     name: "Iridescent Wave",
-    year: 2026,
     kind: "video",
     category: "3d-art",
     aspectRatio: "4/5",
@@ -163,12 +170,12 @@ const MANUAL: PlayItem[] = [
   {
     slug: "graphic-bauhaus-letters",
     name: "Bauhaus Letters",
-    year: 2026,
+    year: 2022,
     kind: "video",
     category: "graphic-design",
     aspectRatio: "4/5",
     chips: ["Graphic", "Motion", "Type"],
-    description: "A geometric black-and-white motion study for the playground wall.",
+    description: "A geometric black-and-white motion study of letterforms.",
     videoSrc: "/play/highlights/name-motion.mp4",
     previewVideoSrc: "/play/previews/name-motion-original.mp4",
     previewAspectRatio: "16/9",
@@ -177,7 +184,6 @@ const MANUAL: PlayItem[] = [
   {
     slug: "beginning-of-winter",
     name: "Beginning of Winter",
-    year: 2026,
     kind: "video",
     category: "animation-and-video",
     aspectRatio: "16/9",
@@ -276,7 +282,7 @@ const MANUAL: PlayItem[] = [
   },
   {
     slug: "spline-playground",
-    name: "Spline Playground",
+    name: "Spline Scene",
     year: 2025,
     kind: "spline",
     category: "3d-art",
@@ -285,6 +291,25 @@ const MANUAL: PlayItem[] = [
     description: "Interactive Spline scene. Drag to orbit, scroll to zoom.",
     hasDetail: true,
     splineScene: "/play/spline-playground/scene.splinecode",
+    thumbnail: "/play/spline-playground/still.jpg",
+  },
+  {
+    slug: "graphic-nms-sp307",
+    name: "NMS SP-307",
+    kind: "image",
+    category: "graphic-design",
+    aspectRatio: "800/901",
+    src: "/play/seed/graphic-nms-sp307.jpg",
+  },
+  {
+    slug: "interaction-synth-hands",
+    name: "Synth Hands",
+    kind: "image",
+    category: "interaction-design",
+    aspectRatio: "16/9",
+    description: "The controller, plant and light panel from Botanictrum.",
+    src: "/play/seed/interaction-synth-hands.jpg",
+    projectHref: "/work/botanictrum",
   },
   // Add more manual entries here when you want hand-tuned chips / descriptions.
   // Slug clashes with the manifest get resolved in favour of the manual entry.
@@ -303,6 +328,13 @@ type ManifestItem = {
   year?: number;
 };
 
+// Making dates confirmed in the Design Hub project map (March 2022 type and layout course).
+const STILL_YEARS: Record<string, number> = {
+  "graphic-bauhaus-exhibit": 2022,
+  "graphic-book-pixel": 2022,
+  "graphic-print-spreads": 2022,
+};
+
 const manifestItems = (manifest as { items: ManifestItem[] }).items.map(
   (m): PlayItem => ({
     slug: m.slug,
@@ -313,7 +345,8 @@ const manifestItems = (manifest as { items: ManifestItem[] }).items.map(
     embedUrl: m.embedUrl,
     aspectRatio: m.aspectRatio,
     name: m.name,
-    year: m.year ?? new Date().getFullYear(),
+    // The manifest year is the sync date, so it is not shown as the making date.
+    year: STILL_YEARS[m.slug],
   })
 );
 
@@ -329,17 +362,36 @@ export function findPlayItem(slug: string) {
   return PLAY_ITEMS.find((p) => p.slug === slug);
 }
 
-export function itemsByCategory() {
-  const map = new Map<PlayCategory, PlayItem[]>();
-  for (const cat of CATEGORY_ORDER) map.set(cat, []);
-  for (const item of PLAY_ITEMS) {
-    if (!map.has(item.category)) map.set(item.category, []);
-    map.get(item.category)!.push(item);
-  }
-  const filtered: { category: PlayCategory; items: PlayItem[] }[] = [];
-  for (const cat of CATEGORY_ORDER) {
-    const items = map.get(cat) ?? [];
-    if (items.length > 0) filtered.push({ category: cat, items });
-  }
-  return filtered;
-}
+// The Craft page, in display order. Items left out stay in PLAY_ITEMS: they are
+// either photographs (shown on /artist) or pieces whose source is not confirmed yet.
+const CRAFT_SLUGS = [
+  "poeticform-sculpture",
+  "beginning-of-winter",
+  "sprayscape-mr",
+  "graphic-book-pixel",
+  "3d-fuzzy-magenta",
+  "interaction-synth-hands",
+  "scfa-motion-study",
+  "ascii-field",
+  "luna-archive-interface",
+  "graphic-bauhaus-letters",
+  "poeticform-image-to-3d-probe",
+  "lantern-festival-genai",
+  "graphic-nms-sp307",
+  "3d-iridescent-wave",
+  "3d-organic-worm",
+  "spline-playground",
+  "ai-see-motion-study",
+  "graphic-bauhaus-exhibit",
+  "demain-day-night",
+  "3d-fuzzy-emerald",
+  "logo-zhu-mark",
+  "graphic-print-spreads",
+  "3d-crystals",
+];
+
+export const CRAFT_ITEMS: PlayItem[] = CRAFT_SLUGS.map((slug) => {
+  const item = findPlayItem(slug);
+  if (!item) throw new Error(`Unknown craft item: ${slug}`);
+  return item;
+});

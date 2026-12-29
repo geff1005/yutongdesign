@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/play", destination: "/craft", permanent: true },
+      {
+        source: "/play/spline-playground",
+        destination: "/craft/spline-playground",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "yutongdesign.art" }],

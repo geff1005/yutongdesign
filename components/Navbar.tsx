@@ -23,7 +23,7 @@ type NavLink = { label: string; href: string; external?: boolean };
 const LINKS: NavLink[] = [
   { label: "Home", href: "/#home" },
   { label: "Work", href: "/work" },
-  { label: "Play", href: "/play" },
+  { label: "Craft", href: "/craft" },
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
 
@@ -42,14 +42,14 @@ function subpageContext(pathname: string) {
       title: project?.navTitle ?? project?.title ?? "Work",
     };
   }
-  if (pathname === "/play") {
+  if (pathname === "/craft" || pathname === "/artist") {
     return { back: { href: "/#home", label: "Home" }, title: null };
   }
-  if (pathname.startsWith("/play/")) {
+  if (pathname.startsWith("/craft/")) {
     const item = findPlayItem(pageSlug(pathname));
     return {
-      back: { href: "/play", label: "Playground" },
-      title: item?.name ?? "Playground",
+      back: { href: "/craft", label: "Craft" },
+      title: item?.name ?? "Craft",
     };
   }
   return { back: { href: "/#home", label: "Home" }, title: null };
@@ -73,12 +73,12 @@ export function Navbar() {
 
   useEffect(() => {
     const syncActive = () => {
-      if (pathname.startsWith("/play")) {
-        setActive("Play");
+      if (pathname.startsWith("/craft")) {
+        setActive("Craft");
       } else if (pathname.startsWith("/work")) {
         setActive("Work");
       } else if (window.location.hash === "#play" || window.location.hash === "#explorations") {
-        setActive("Play");
+        setActive("Craft");
       } else if (window.location.hash === "#work") {
         setActive("Work");
       } else {
