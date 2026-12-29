@@ -20,6 +20,13 @@
     { id: "jerk", name: "Jerk chicken, rice and peas", cuisine: "caribbean", spice: 4, diet: "meat", has: [], tags: ["protein", "warm", "bold"], kcal: 680, protein: 40, fibre: 9, price: 6.8, desc: "Scotch bonnet, allspice and charred lime.", items: [["Chicken thigh", 170], ["Rice", 90], ["Kidney beans", 50]], art: ["#8A4B2A", "#F7F4F2", "#A23B2A", "#7E9A3B", "#D98A4B", "#DBD5C9"] },
     { id: "chickpea", name: "Harissa chickpea salad", cuisine: "middle", spice: 3, diet: "vegan", has: [], tags: ["light", "fibre", "fresh", "bold"], kcal: 420, protein: 17, fibre: 13, price: 5.2, desc: "Warm chickpeas, cucumber, mint and lemon.", items: [["Chickpeas", 120], ["Mixed leaves", 60], ["Tomatoes", 80]], art: ["#E8733D", "#D6E68A", "#F2C38B", "#C4502E", "#7E9A3B", "#E8F0BC"] },
   ];
+  // Smart Taste Index, plate side: sweet, juicy, crunch, warm, each 0 to 4. Heat is `spice` above.
+  const FEEL = { chicken: [1, 3, 3, 0], salmon: [1, 2, 1, 4], dal: [1, 2, 0, 4], tofu: [0, 3, 0, 4], pasta: [2, 3, 0, 4], pumpkin: [3, 1, 2, 3], jerk: [1, 2, 1, 4], chickpea: [0, 2, 3, 1] };
+  const SCALES = [["sweet", "Sweet"], ["juicy", "Juicy"], ["crunch", "Crunchy"], ["warm", "Warm"]];
+  const FEEL_WORD = ["none", "a little", "some", "a lot", "as much as possible"];
+  // Dietary Trend: one sample label per dish.
+  const DIET = [["healthy", "Healthy diet", "#D6E789"], ["balanced", "Balanced", "#4F3422"], ["protein", "Low protein", "#FBD87B"], ["carb", "High carb", "#FFC9B5"], ["fat", "High fat", "#C9C0E6"]];
+  const DIET_OF = { chicken: "healthy", dal: "healthy", salmon: "balanced", tofu: "balanced", pumpkin: "protein", chickpea: "protein", pasta: "carb", jerk: "fat" };
   const SIDES = [
     { id: "tenderstem", name: "Tenderstem with lemon", price: 1.6, for: ["fibre"], has: [] },
     { id: "beans", name: "Edamame and sea salt", price: 1.8, for: ["protein"], has: ["soy"] },
@@ -39,7 +46,7 @@
   const INIT = {
     view: "spice", onboarded: false, spice: 1, cuisines: ["italian"], diet: "all", avoid: [],
     mood: "fine", after: "meetings", goal: "fibre", skipped: [], learned: [], chat: [], draft: "",
-    tray: null, slot: "12:15", order: null, log: [], moods: {},
+    feel: {}, tray: null, slot: "12:15", order: null, log: [], moods: {},
   };
 
   const allowed = (s, d) =>
@@ -49,25 +56,35 @@
   // Heat the diner set, moved by what they said after earlier meals.
   const heat = (s) => Math.max(0, Math.min(4, s.spice + s.learned.reduce((a, l) => a + (l.heat || 0), 0)));
 
+  // Points to a 0 to 100 index. The curve keeps the order and never runs off the end.
+  const index = (points) => Math.round(100 / (1 + Math.exp(-(points - 3) / 3)));
+
   function score(s, d) {
-    const r = [], add = (w, why) => r.push({ w, why }), h = heat(s), has = (t) => d.tags.includes(t);
-    if (s.goal === "fibre" && has("fibre")) add(3, `You asked for more fibre. This has ${d.fibre} g.`);
-    if (s.goal === "protein" && has("protein")) add(3, `You asked for more protein. This has ${d.protein} g.`);
-    if (s.goal === "light" && has("light")) add(3, `You asked for something light. This is ${d.kcal} kcal.`);
+    const r = [], add = (w, why, g = "taste") => r.push({ w, why, g }), h = heat(s), has = (t) => d.tags.includes(t);
+    if (s.goal === "fibre" && has("fibre")) add(3, `You asked for more fibre. This has ${d.fibre} g.`, "health");
+    if (s.goal === "protein" && has("protein")) add(3, `You asked for more protein. This has ${d.protein} g.`, "health");
+    if (s.goal === "light" && has("light")) add(3, `You asked for something light. This is ${d.kcal} kcal.`, "health");
     if (s.cuisines.includes(d.cuisine)) add(2, `You like ${LABEL[d.cuisine]} food.`);
     if (Math.abs(d.spice - h) <= 1) add(2, d.spice === h ? (h ? `The heat is ${SPICE[h].toLowerCase()}, just as you like it.` : "No chilli, just as you like it.") : `The heat is close to your level, ${SPICE[h].toLowerCase()}.`);
     if (d.spice > h + 1) add(-3 * (d.spice - h - 1), `Hotter than you like.`);
-    if (s.mood === "low" && has("comfort")) add(2, "You feel low today, so it leans familiar.");
-    if (s.mood === "flat" && has("fresh")) add(2, "A flat day can use something fresh.");
-    if (s.mood === "great" && has("bold") && d.spice <= h + 1) add(2, "Good day. A bolder flavour fits.");
-    if (s.after === "meetings" && has("light")) add(1.5, "Meetings this afternoon, so nothing heavy.");
-    if (s.after === "desk" && has("fibre")) add(1.5, "A desk afternoon, so slow energy.");
-    if (s.after === "feet" && has("protein")) add(1.5, "You are on your feet later, so more protein.");
+    if (s.mood === "low" && has("comfort")) add(2, "You feel low today, so it leans familiar.", "day");
+    if (s.mood === "flat" && has("fresh")) add(2, "A flat day can use something fresh.", "day");
+    if (s.mood === "great" && has("bold") && d.spice <= h + 1) add(2, "Good day. A bolder flavour fits.", "day");
+    if (s.after === "meetings" && has("light")) add(1.5, "Meetings this afternoon, so nothing heavy.", "day");
+    if (s.after === "desk" && has("fibre")) add(1.5, "A desk afternoon, so slow energy.", "day");
+    if (s.after === "feet" && has("protein")) add(1.5, "You are on your feet later, so more protein.", "day")
+    SCALES.forEach(([k, l], i) => {
+      const want = (s.feel || {})[k]; if (want === undefined) return;
+      const gap = FEEL[d.id][i] - want, n = Math.abs(gap);
+      if (n <= 1) add(2 - n, n ? `${l}: close to where you set it.` : `${l}: exactly where you set it.`);
+      else if (n >= 3) add(-1.5, `${l}: ${gap > 0 ? "more" : "less"} than you asked for.`);
+    });
     s.learned.forEach((l) => {
       if (l.dish === d.id) add(l.w, l.w > 0 ? "You loved this last time." : "You did not enjoy this last time.");
-      if (l.tag && has(l.tag)) add(l.w, "You said a recent lunch was too heavy.");
+      if (l.tag && has(l.tag)) add(l.w, "You said a recent lunch was too heavy.", "health");
     });
-    return { ...d, reasons: r.sort((a, b) => b.w - a.w), score: r.reduce((a, x) => a + x.w, 0) };
+    const total = r.reduce((a, x) => a + x.w, 0);
+    return { ...d, reasons: r.sort((a, b) => b.w - a.w), score: total, sti: index(total) };
   }
   const recommend = (s) => {
     const all = DISHES.filter((d) => allowed(s, d)).map((d) => score(s, d)).sort((a, b) => b.score - a.score);
@@ -142,5 +159,45 @@
     }).sort((a, b) => b.score - a.score);
   }
 
-  root.SmaTaste = { SPICE, SPICE_NOTE, DISHES, SIDES, DRINKS, CUISINES, DIETS, AVOID, MOODS, LABEL, INIT, heat, recommend, extras, understand, forecast, trend, ideas };
+  // Dietary Trend for one person (ten sample meals plus their own) or for the whole workplace.
+  function dietary(who, s, covers) {
+    const n = who === "me" ? { healthy: 4, balanced: 3, protein: 1, carb: 1, fat: 1 } : {};
+    if (who === "me") s.log.forEach((l) => { n[DIET_OF[l.dish]]++; });
+    else DISHES.forEach((d) => { n[DIET_OF[d.id]] = (n[DIET_OF[d.id]] || 0) + covers * SHARE[d.id]; });
+    const total = Object.values(n).reduce((a, x) => a + x, 0);
+    return { total: Math.round(total), parts: DIET.map(([k, label, colour]) => ({ k, label, colour, pct: (n[k] / total) * 100 })) };
+  }
+
+  // Taste expert, the kitchen agent. It reads totals only, and returns the steps it took with the answer.
+  const WEEK = [["Mon", 0.95], ["Tue", 1], ["Wed", 1.08], ["Thu", 1.04], ["Fri", 0.93]];
+  const PROMPTS = {
+    stock: [["How much "], ["chicken", "Ingredient"], [" should we stock "], ["next week", "Period"], [", and which "], ["side dishes", "Pairing"], [" do people want?"]],
+    recipes: [["Generate "], ["next week's recipes", "Output"], [" from "], ["last week's taste insights", "Source"], ["."]],
+    spare: [["What should we "], ["use up first", "Goal"], [" from "], ["today's stock", "Source"], ["?"]],
+  };
+  function agent(text, covers, buffer, order, log) {
+    const t = text.toLowerCase(), day = forecast(covers, buffer, order), tr = trend(order, log), top = tr[0], kg = (n) => n.toFixed(1) + " kg";
+    const words = (n) => n.toLowerCase().split(" ").map((w) => w.replace(/(oe)?s$/, (m) => (m === "oes" ? "o" : ""))).filter((w) => !["mixed", "white", "red", "pearl", "thigh", "fillet", "milk"].includes(w));
+    const hit = day.find((f) => t.includes(f.name.toLowerCase())) || day.find((f) => words(f.name).some((w) => w.length > 2 && new RegExp("\\b" + w).test(t)));
+    const taste = { k: "Smart Taste Index", v: `${(covers * 5).toLocaleString("en-GB")} lunches added up, no names` };
+    const report = { k: "Flavour trend report", v: `${top.label} is rising, from ${top.was} to ${top.now} in every 100 diners` };
+    if (/recipe|menu|cook|dish idea/.test(t) && !/side/.test(t)) {
+      const list = ideas(day, tr).slice(0, 3).map((i, n) => ({ ...i, portions: Math.round((covers * [0.3, 0.2, 0.15][n]) / 5) * 5 })), spare = day.slice().sort((a, b) => b.spare - a.spare)[0];
+      return { kind: "recipes", steps: [taste, { k: "Taste tags", v: tr.filter((x) => x.now > x.was).map((x) => x.label.toLowerCase()).join(", ") }, { k: "Food report", v: `${kg(spare.spare)} of ${spare.name.toLowerCase()} to use up` }, { k: "Generate recipes", v: `${list.length} drafts for a chef to approve` }], say: `Three recipes for next week. They follow what is rising and use what you already have.`, recipes: list };
+    }
+    if (/use up|spare|waste|left ?over/.test(t)) {
+      const s = day.filter((f) => f.spare > 1).sort((a, b) => b.spare - a.spare).slice(0, 3), i = ideas(day, tr).find((x) => x.uses.includes(s[0] && s[0].name));
+      return { kind: "spare", steps: [taste, { k: "Food report", v: `${day.filter((f) => f.spare > 1).length} ingredients have more than 1 kg spare` }, { k: "Advice", v: s.length ? `Start with ${s[0].name.toLowerCase()}` : "Nothing to clear" }], say: s.length ? `Use ${s.map((f) => `${f.name.toLowerCase()} (${kg(f.spare)})`).join(", ")}.${i ? ` The ${i.name.toLowerCase()} would take some of it.` : ""}` : "Nothing is over by more than 1 kg after tomorrow's lunches." };
+    }
+    if (hit) {
+      const need = hit.need * 5, buy = Math.max(0, Math.ceil(need - hit.stock)), side = SIDES.find((x) => x.for.includes(top.k)) || SIDES[0], name = hit.name.toLowerCase();
+      return { kind: "stock", steps: [taste, report, { k: "Stock check", v: `${kg(hit.stock)} of ${name} in the fridge` }, { k: "Buying advice", v: buy ? `Order ${buy} kg` : "Enough in stock" }],
+        say: `You need about ${Math.round(need)} kg of ${name} next week. ${buy ? `With what is in stock, order ${buy} kg.` : "Stock covers it."} For sides, people are leaning towards ${side.name.toLowerCase()}, because ${top.label.toLowerCase()} is the fastest rising request.`,
+        chart: { title: `${hit.name}, kg a day`, points: WEEK.map(([d, f]) => [d, hit.need * f]) }, buy: buy ? { name: hit.name, kg: buy } : null };
+    }
+    if (/trend|want|taste|popular|asking/.test(t)) return { kind: "trend", steps: [taste, report], say: `${tr.filter((x) => x.now > x.was).map((x) => `${x.label} is up from ${x.was} to ${x.now}`).join(". ")}. All per 100 diners.` };
+    return { kind: "unknown", steps: [], say: "I can answer about an ingredient on the menu, next week's recipes, spare stock or taste trends. Try \"How much rice next week?\"" };
+  }
+
+  root.SmaTaste = { SCALES, FEEL, FEEL_WORD, DIET, DIET_OF, PROMPTS, dietary, agent, SPICE, SPICE_NOTE, DISHES, SIDES, DRINKS, CUISINES, DIETS, AVOID, MOODS, LABEL, INIT, heat, recommend, extras, understand, forecast, trend, ideas };
 })(typeof window === "undefined" ? globalThis : window);

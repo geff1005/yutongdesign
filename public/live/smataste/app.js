@@ -53,7 +53,7 @@
       const p = S.recommend(s)[0];
       return `${back("today")}<div style="border-radius:26px;overflow:hidden;flex:none">${art(p)}</div>
       <h3 style="margin-top:18px">${p.name}</h3><p style="margin-top:6px">${p.desc}</p>
-      <div class="lab">Why this one</div><ul class="why">${p.reasons.length ? p.reasons.map((r) => `<li class="${r.w < 0 ? "neg" : ""}"><b>${signed(r.w)}</b><span>${r.why}</span></li>`).join("") : "<li><b>0</b><span>Nothing matched strongly. It is what is left that fits your diet.</span></li>"}</ul>
+      <div class="lab">Why this one</div><p class="sti-in"><b>${p.sti}</b> on the Smart Taste Index</p><ul class="why">${p.reasons.length ? p.reasons.map((r) => `<li class="${r.w < 0 ? "neg" : ""}"><b>${signed(r.w)}</b><span>${r.why}</span></li>`).join("") : "<li><b>0</b><span>Nothing matched strongly. It is what is left that fits your diet.</span></li>"}</ul>
       <div class="facts"><div><b>${p.protein} g</b>protein</div><div><b>${p.fibre} g</b>fibre</div><div><b>${p.kcal}</b>kcal</div></div>
       <div class="push"><button class="btn wide" data-a="tray" data-v="${p.id}">Add for ${money(p.price)}</button><button class="btn plain wide sm" style="margin-top:8px" data-a="skip" data-v="${p.id}">Not today, show another</button></div>`;
     },
@@ -80,6 +80,7 @@
       const wk = [-6, -5, -4, -3, -2, -1, 0].map((o) => { const d = new Date(); d.setDate(d.getDate() + o); return { l: d.toLocaleDateString("en-GB", { weekday: "short" }), m: s.moods[day(o)], now: !o }; });
       return `<h3>What it remembers</h3><p style="margin-top:8px">All of it, in plain words. Change or remove anything.</p>
       <ul class="mem">${m.map(([, t, v, b]) => `<li><span>${t}</span><button data-a="go" data-v="${v}" aria-label="${b} ${t}">${b}</button></li>`).join("")}
+      ${S.SCALES.filter(([k]) => s.feel[k] !== undefined).map(([k, l]) => `<li><span>${l}: ${S.FEEL_WORD[s.feel[k]]}</span><button data-a="unfeel" data-v="${k}" aria-label="Forget: ${l}">Forget</button></li>`).join("")}
       ${s.learned.map((l, i) => `<li><span>${l.text}</span><button data-a="forget" data-v="${i}" aria-label="Forget: ${l.text}">Forget</button></li>`).join("")}</ul>
       ${s.learned.length ? "" : `<p style="margin-top:12px">Nothing learned from meals yet. Order a lunch and rate it.</p>`}
       <div class="lab">Your week</div><div class="week">${wk.map((d) => `<div class="${d.now ? "now" : ""}">${d.l}<span ${d.m ? `role="img" aria-label="${d.m}"` : ""}>${d.m ? face(d.m) : ""}</span></div>`).join("")}</div>
@@ -135,7 +136,7 @@
       <div id="kbody">${kitchenBody()}</div>`;
     if (key) (tablet.querySelector(key) || tablet.querySelector('[aria-pressed="true"]')).focus({ preventScroll: true });
   }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode: keep going without saving */ } };
+  const save = () => { window.dispatchEvent(new Event("smataste")); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode: keep going without saving */ } };
   function set(p, top) { Object.assign(s, p); save(); drawPhone(top); drawKitchen(); }
   const toggle = (a, v) => (a.includes(v) ? a.filter((x) => x !== v) : [...a, v]);
 
@@ -157,6 +158,7 @@
       const d = dish(s.order.dish), L = { loved: { dish: d.id, w: 2, text: `Loved the ${d.name.toLowerCase()}` }, no: { dish: d.id, w: -6, text: `Did not enjoy the ${d.name.toLowerCase()}` }, hot: { heat: -1, text: `${d.name} was too spicy, so one step milder` }, mild: { heat: 1, text: `${d.name} was too mild, so one step hotter` }, heavy: { tag: "light", w: 1.5, text: `${d.name} was too heavy, so lighter plates first` } }[v];
       set({ learned: L ? [...s.learned.filter((x) => x.text !== L.text), L] : s.learned, log: [...s.log, { dish: d.id, day: day(), rate: v }].slice(-20), moods: { ...s.moods, [day()]: s.mood }, skipped: [], view: "memory" }, true);
     },
+    unfeel: (v) => { const feel = { ...s.feel }; delete feel[v]; set({ feel, skipped: [] }); },
     forget: (v) => set({ learned: s.learned.filter((_, i) => i !== +v) }),
     reset: () => { const k = s.k; s = Object.assign({}, S.INIT, { k }); set({}, true); },
   };
@@ -176,5 +178,6 @@
     ({ tab: () => { k.tab = v; }, buffer: () => { k.buffer = +v; }, all: () => { k.all = !k.all; }, next: () => { k.idea++; }, add: () => { k.plan = [...k.plan, v]; k.idea = 0; }, drop: () => { k.plan = k.plan.filter((x) => x !== v); } })[b.dataset.k](); save(); drawKitchen();
   });
   tablet.addEventListener("input", (e) => { if (e.target.id === "covers") { s.k.covers = +e.target.value; document.getElementById("cov-o").textContent = s.k.covers; document.getElementById("kbody").innerHTML = kitchenBody(); save(); } });
+  window.SmaTasteApp = { state: () => s, set, redraw: drawKitchen, save, art };
   drawPhone(true); drawKitchen();
 })();

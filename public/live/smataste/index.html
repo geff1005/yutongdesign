@@ -18,7 +18,7 @@
 <header class="top">
   <a class="brand" href="#start" aria-label="SmaTaste, back to top"><img src="mark.png" alt="" width="36" height="28"></a>
   <nav aria-label="Page">
-    <a href="#diner">For diners</a><a href="#kitchen">For kitchens</a><a href="#thinking">The thinking</a><a href="#team">Team</a>
+    <a href="#system">How it works</a><a href="#diner">For diners</a><a href="#index">The index</a><a href="#kitchen">For kitchens</a><a href="#team">Team</a>
   </nav>
 </header>
 
@@ -42,6 +42,25 @@
     </div>
   </section>
 
+  <section class="system" id="system" aria-labelledby="sys-h">
+    <div class="sys-head">
+      <h2 id="sys-h">From B2B to B2B2C</h2>
+      <p>A caterer sells to an employer, and the employer feeds its people. SmaTaste adds the last link: the person eating finally has a say, and the kitchen can act on it.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Compare the two models">
+      <button class="chip" data-m="before" aria-pressed="false">B2B, before</button><button class="chip" data-m="after" aria-pressed="true">B2B2C, with SmaTaste</button>
+    </div>
+    <div class="walk"><button class="btn sm" id="play">Follow one lunch</button><ol id="walk"></ol></div>
+    <p class="sys-say" id="sys-say" aria-live="polite"></p>
+    <div class="map" id="map">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="node" id="n-sup"><span class="let" aria-hidden="true">B</span><div><h3>Caterer</h3><p>Buys, cooks and plans the menu</p><p class="mods"><span data-mod="B1">AI Forecast</span><span data-mod="B2">AI Generation</span></p></div></div>
+      <div class="node" id="n-emp"><span class="let" aria-hidden="true">B</span><div><h3>Workplace</h3><p>Pays for the canteen</p><p class="mods"><span data-mod="T">Workplace Dietary Trend</span></p></div></div>
+      <div class="node" id="n-din"><span class="let" aria-hidden="true">C</span><div><h3>Diner</h3><p>Eats there most days</p><p class="mods"><span data-mod="C1">AI Memory</span><span data-mod="C2">AI Recommend</span><span data-mod="C3">AI Feedback</span></p></div></div>
+      <div class="node core" id="n-core"><img src="mark.png" alt="" width="62" height="48"><div><h3 id="core-h">Smart Taste Index</h3><p id="core-p">Matches plates to people, then adds the results up</p></div></div>
+    </div>
+  </section>
+
   <section class="diner" id="diner" aria-labelledby="diner-h">
     <div class="diner-copy">
       <h2 id="diner-h">The diner app</h2>
@@ -56,13 +75,50 @@
     <div class="phone" id="phone" role="region" aria-label="SmaTaste diner app"></div>
   </section>
 
+  <section class="index" id="index" aria-labelledby="idx-h">
+    <h2 id="idx-h">Three ideas we had to name</h2>
+    <div class="idea-row">
+      <div class="idea-copy">
+        <h3>Smart Taste Index</h3>
+        <p class="big">One number for how well a plate fits a person today.</p>
+        <p>Each plate is described on five scales, and so is each diner. The index compares the two, then adds the health goal and the kind of day. Anything a diner cannot eat is out before scoring starts.</p>
+        <div class="scales" id="scales"></div>
+        <p class="note">These sliders are linked to the app above, so its next pick changes too. Our concept set what goes in and what comes out. The point values are this demo's own.</p>
+      </div>
+      <div class="rank" id="rank" role="region" aria-label="Today's menu by Smart Taste Index"></div>
+    </div>
+    <div class="idea-row flip">
+      <div class="fan" id="fan"></div>
+      <div class="idea-copy">
+        <h3>Dietary Trend</h3>
+        <p class="big">What meals add up to, for one person and for a workplace.</p>
+        <p>Every meal gets one of five labels. For a diner, they become a private picture of their eating. For a workplace, the same labels are added together with the names taken off.</p>
+        <div class="seg" role="group" aria-label="Whose trend"><button class="chip" data-w="me" aria-pressed="false">One diner</button><button class="chip" data-w="all" aria-pressed="true">The workplace</button></div>
+        <p id="fan-say" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="one">
+      <div class="idea-copy"><h3>1 + 1 + N</h3><p class="big">A main, a side, and as many small extras as you like.</p><p>The bet is that small swaps feel easier than a new diet. The main carries the taste, the side fixes the balance, and the extras make it yours.</p></div>
+      <div class="eq" id="eq"></div>
+    </div>
+  </section>
+
   <section class="kitchen" id="kitchen" aria-labelledby="kitchen-h">
     <div class="kitchen-head">
       <h2 id="kitchen-h">The kitchen side</h2>
       <p>The kitchen never sees a personal profile. It sees totals: what tomorrow needs, which way taste is moving, and what to do with spare stock. Your order from the app is added to tomorrow's pattern.</p>
     </div>
     <div class="tablet" id="tablet" role="region" aria-label="SmaTaste kitchen dashboard"></div>
-    <p class="note">Sample figures for a 240-cover canteen, not Sodexo data.</p>
+    <div class="agent" id="agent">
+      <div class="ag-copy">
+        <h3>Taste expert, the kitchen's agent</h3>
+        <p>A chef or a buyer asks in plain words. The agent shows what it reads before it answers, and nothing is ordered or put on the menu until a person says so.</p>
+        <div class="asks" id="asks"></div>
+        <form id="ag-form"><input id="ag-in" type="text" maxlength="160" autocomplete="off" aria-label="Ask Taste expert" placeholder="How much rice next week?"><button class="btn">Ask</button></form>
+      </div>
+      <div class="ag-run" id="ag-run" role="region" aria-label="Taste expert conversation"></div>
+    </div>
+    <p class="note">Sample figures for a sample canteen, not Sodexo data. The agent here follows written rules in your browser. It is not connected to a language model.</p>
   </section>
 
   <section class="shots" aria-label="Brand in use">
@@ -71,12 +127,7 @@
   </section>
 
   <section class="thinking" id="thinking" aria-labelledby="think-h">
-    <h2 id="think-h">One loop, two kinds of memory</h2>
-    <div class="loop">
-      <div><h3>What diners get</h3><p>A taste memory they can read, question and correct. Every pick arrives with its reasons.</p></div>
-      <img src="mark.png" alt="" width="124" height="96" loading="lazy">
-      <div><h3>What kitchens get</h3><p>The same signals added together: ingredient needs, flavour trends and recipe ideas. No names attached.</p></div>
-    </div>
+    <h2 id="think-h">Why we started from taste</h2>
     <div class="cols">
       <div>
         <h3>The problem for diners</h3>
@@ -107,5 +158,6 @@
 </main>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="system.js"></script>
 </body>
 </html>
