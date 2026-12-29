@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cocereb: six voices to think with</title>
+<meta name="description" content="A concept prototype. Bring one question, hear six thinking voices, and write your own conclusion.">
+<meta name="theme-color" content="#dcf763">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cocereb">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preload" href="fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-role="innovate" data-view="home">
+<header>
+  <button class="word" id="home">Cocereb</button>
+  <nav>
+    <button id="meet">Meet the six</button>
+    <button id="sound" aria-pressed="false">Voice off</button>
+    <button id="info">About</button>
+  </nav>
+</header>
+<main>
+  <div class="figure" id="figure">
+    <div class="bubble" id="bubble" aria-hidden="true"></div>
+    <button class="orbit" id="poke" aria-label="Say hello to this voice"><canvas id="orb"></canvas></button>
+    <p class="feel" id="feel" aria-live="polite"></p>
+  </div>
+  <section class="panel" id="panel" tabindex="-1"></section>
+</main>
+<div class="dock" id="dock" role="group" aria-label="The six voices"></div>
+<dialog id="about" aria-labelledby="about-h">
+  <h2 id="about-h">A concept prototype</h2>
+  <p>Co-Cerebral Learning Future is Julian Yutong Zhu's graduation project in Design Futures at the Royal College of Art. It asks whether AI can help a study group think better, instead of thinking for them.</p>
+  <p>This is a clickable prototype, not a released product. The six voices follow lines written in advance and are not connected to an AI model yet. The sample group and its questions are made up.</p>
+  <p>Your notes stay in this browser. The microphone, if you use it, relies on your browser's own speech service.</p>
+  <p>On a phone, use Share, then Add to Home Screen, to open it like an app.</p>
+  <div class="row"><a class="btn" href="/work/co-cerebral">Read the case study</a><button class="btn line" id="about-x">Close</button></div>
+</dialog>
+<noscript><p style="padding:24px">Cocereb needs JavaScript to run its six voices.</p></noscript>
+<script src="talk.js"></script>
+<script src="orb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/co-cerebral",
+        destination: "/live/co-cerebral/index.html",
+        permanent: false,
+      },
+      {
         source: "/smataste",
         destination: "/live/smataste/index.html",
         permanent: false,

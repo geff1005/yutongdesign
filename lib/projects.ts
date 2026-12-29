@@ -89,6 +89,7 @@ export const PROJECTS: Project[] = [
         "caption": "Cerebral Learning embodied demo. Drag to inspect each agent's presence while the product orchestrates specialised LLM agents through voice and text affordances."
       }
     ],
+    "liveUrl": "/live/co-cerebral/index.html",
     "href": "/work/co-cerebral",
     "caseStudy": {
       "role": "Co-Founder and Designer, Bold Ideas Lab",
