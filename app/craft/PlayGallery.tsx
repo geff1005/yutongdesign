@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   CATEGORY_LABEL,
   type PlayCategory,
@@ -35,6 +35,14 @@ type PackedColumnItem = FlatPlayItem & {
   rowIndex: number;
 };
 
+// Below this width the category index floats over the work, so it starts closed.
+const RAIL_OVERLAYS = "(max-width: 1180px)";
+const subscribeToRailWidth = (onChange: () => void) => {
+  const query = window.matchMedia(RAIL_OVERLAYS);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 export function PlayGallery({ groups }: Props) {
   const gridRef = useRef<HTMLDivElement | null>(null);
   const seenSlugsRef = useRef<Set<string>>(new Set());
@@ -44,7 +52,13 @@ export function PlayGallery({ groups }: Props) {
   const [activeCategory, setActiveCategory] = useState<PlayCategory>(
     groups[0]?.category ?? "3d-art"
   );
-  const [railCollapsed, setRailCollapsed] = useState(true);
+  const railOverlays = useSyncExternalStore(
+    subscribeToRailWidth,
+    () => window.matchMedia(RAIL_OVERLAYS).matches,
+    () => false
+  );
+  const [railChoice, setRailChoice] = useState<boolean | null>(null);
+  const railCollapsed = railChoice ?? railOverlays;
   const [columnCount, setColumnCount] = useState(3);
   const [revealedDelays, setRevealedDelays] = useState<Record<string, number>>(
     {}
@@ -261,7 +275,7 @@ export function PlayGallery({ groups }: Props) {
       <button
         type="button"
         className={`play-index-fab ${railCollapsed ? "" : "is-open"}`}
-        onClick={() => setRailCollapsed((value) => !value)}
+        onClick={() => setRailChoice(!railCollapsed)}
         aria-label={railCollapsed ? "Show category index" : "Hide category index"}
         aria-expanded={!railCollapsed}
       >
@@ -274,7 +288,7 @@ export function PlayGallery({ groups }: Props) {
         }`}
       >
         <aside
-          className="play-category-rail"
+          className={`play-category-rail ${railChoice === null ? "is-default" : ""}`}
           aria-label="Play category index"
           aria-hidden={railCollapsed}
         >

@@ -4142,6 +4142,9 @@ section { position: relative; }
   .play-dashboard-shell:not(.is-rail-collapsed) .play-category-rail {
     display: flex;
   }
+  .play-category-rail.is-default {
+    visibility: hidden;
+  }
   .play-category-rail-list {
     pointer-events: auto;
     flex: 0 1 auto;
