@@ -22,8 +22,9 @@ const GLASS_STYLE: React.CSSProperties = {
 type NavLink = { label: string; href: string; external?: boolean };
 const LINKS: NavLink[] = [
   { label: "Home", href: "/#home" },
-  { label: "Work", href: "/work" },
+  { label: "Project", href: "/work" },
   { label: "Craft", href: "/craft" },
+  { label: "Writing", href: "/writing" },
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
 
@@ -38,8 +39,8 @@ function subpageContext(pathname: string) {
   if (pathname.startsWith("/work/")) {
     const project = PROJECTS.find((p) => p.slug === pageSlug(pathname));
     return {
-      back: { href: "/work", label: "All work" },
-      title: project?.navTitle ?? project?.title ?? "Work",
+      back: { href: "/work", label: "All projects" },
+      title: project?.navTitle ?? project?.title ?? "Project",
     };
   }
   if (pathname === "/craft" || pathname === "/artist") {
@@ -76,11 +77,11 @@ export function Navbar() {
       if (pathname.startsWith("/craft")) {
         setActive("Craft");
       } else if (pathname.startsWith("/work")) {
-        setActive("Work");
+        setActive("Project");
       } else if (window.location.hash === "#play" || window.location.hash === "#explorations") {
         setActive("Craft");
       } else if (window.location.hash === "#work") {
-        setActive("Work");
+        setActive("Project");
       } else {
         setActive("Home");
       }
@@ -143,12 +144,6 @@ export function Navbar() {
                     Resume
                     <span aria-hidden> ↗</span>
                   </a>
-                  <a className="say-hi" href={SITE.socials.email}>
-                    <span className="say-hi-bg" />
-                    <span className="say-hi-inner">
-                      Say hi <span aria-hidden>↗</span>
-                    </span>
-                  </a>
                 </span>
               )}
             </>
@@ -207,13 +202,6 @@ export function Navbar() {
                   </Link>
                 )
               )}
-              <span className="nav-divider" />
-              <a className="say-hi" href={SITE.socials.email}>
-                <span className="say-hi-bg" />
-                <span className="say-hi-inner">
-                  Say hi <span aria-hidden>↗</span>
-                </span>
-              </a>
             </>
           )}
         </nav>
@@ -334,15 +322,6 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
               >
                 Resume<span aria-hidden> ↗</span>
-              </a>
-            )}
-            {(!isSubpage || !detailTitle) && (
-              <a
-                href={SITE.socials.email}
-                className="nav-overlay-link nav-overlay-link-cta"
-                onClick={() => setOpen(false)}
-              >
-                Say hi <span aria-hidden>↗</span>
               </a>
             )}
           </nav>

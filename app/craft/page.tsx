@@ -25,7 +25,7 @@ export default function CraftPage() {
 
       <footer className="case-footer">
         <Link href="/work" className="case-footer-home">
-          ← All work
+          ← All projects
         </Link>
         <Link href="/artist" className="case-footer-email">
           Artist page →

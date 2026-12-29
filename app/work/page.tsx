@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PROJECTS, SELECTED_FEATURED } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Work · Julian Zhu",
+  title: "Projects · Julian Zhu",
   description:
     "Product, service, and system design for AI-enabled futures by Julian Zhu.",
 };
@@ -17,7 +17,7 @@ export default function WorkIndexPage() {
     <main className="work-index">
       <header className="work-index-hero">
         <h1 className="work-index-title">
-          All <em>work</em>
+          All <em>projects</em>
         </h1>
       </header>
 

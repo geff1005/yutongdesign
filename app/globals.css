@@ -518,40 +518,6 @@ body.story-preview-open .nav-wrap {
   text-overflow: ellipsis;
 }
 
-.say-hi {
-  position: relative;
-  font-size: 13px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.say-hi-bg {
-  position: absolute;
-  inset: -2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-a) 0%, var(--accent-b) 50%, var(--accent-a) 100%);
-  background-size: 200% 200%;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.say-hi:hover .say-hi-bg {
-  opacity: 1;
-  animation: gradient-shift 6s ease infinite;
-}
-.say-hi-inner {
-  position: relative;
-  background: hsl(var(--surface));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 999px;
-  padding: 8px 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: hsl(var(--text));
-}
-
 /* === Mobile hamburger button — same liquid glass as nav pill === */
 .nav-hamburger {
   pointer-events: auto;
@@ -653,12 +619,6 @@ body.story-preview-open .nav-wrap {
 .nav-overlay-link:hover, .nav-overlay-link:active {
   color: hsl(var(--text));
   padding-left: 14px;
-}
-.nav-overlay-link-cta {
-  margin-top: 16px;
-  border-bottom: none;
-  font-style: italic;
-  color: hsl(var(--muted));
 }
 
 /* === Hero === */
@@ -4854,10 +4814,6 @@ section { position: relative; }
 
 .nav-sub-name {
   font-size: 20px;
-}
-
-.say-hi-inner {
-  font-weight: 700;
 }
 
 @media (max-width: 767px) {
