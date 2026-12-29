@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 
+// One identity, one address: each subdomain shows its page at the root.
+const IDENTITY_PAGES = ["artist", "researcher"];
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
@@ -25,7 +28,26 @@ const nextConfig: NextConfig = {
         destination: "https://julianz.space/:path*",
         permanent: true,
       },
+      // Every other page lives on the main site. Files (a dot in the path) and
+      // Next and Vercel internals (a leading underscore) still load in place.
+      ...IDENTITY_PAGES.map((page) => ({
+        source: "/:path([^_.][^.]*)",
+        has: [{ type: "host" as const, value: `${page}.julianz.space` }],
+        destination: "https://julianz.space/:path",
+        permanent: false,
+      })),
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: IDENTITY_PAGES.map((page) => ({
+        source: "/",
+        has: [{ type: "host" as const, value: `${page}.julianz.space` }],
+        destination: `/${page}`,
+      })),
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 

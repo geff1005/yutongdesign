@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSelectedLayoutSegments } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/lib/projects";
 import { findPlayItem } from "@/lib/play";
@@ -27,6 +27,18 @@ const LINKS: NavLink[] = [
   { label: "Writing", href: "/writing" },
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
+
+// On artist.julianz.space and researcher.julianz.space, "Home" is the main site.
+function useHomeHref() {
+  return useSyncExternalStore(
+    () => () => {},
+    () =>
+      /^(artist|researcher)\./.test(window.location.hostname)
+        ? "https://julianz.space/#home"
+        : "/#home",
+    () => "/#home"
+  );
+}
 
 function pageSlug(pathname: string) {
   return decodeURIComponent(pathname.split("/")[2] ?? "");
@@ -57,13 +69,16 @@ function subpageContext(pathname: string) {
 }
 
 export function Navbar() {
-  const pathname = usePathname();
+  // The route, not the browser URL: a subdomain shows /artist at "/".
+  const pathname = "/" + useSelectedLayoutSegments().join("/");
+  const homeHref = useHomeHref();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("Home");
   const [open, setOpen] = useState(false);
   const isSubpage = pathname !== "/";
   const context = subpageContext(pathname);
-  const back = context.back;
+  const back =
+    context.back.href === "/#home" ? { ...context.back, href: homeHref } : context.back;
   const detailTitle = context.title;
 
   useEffect(() => {
@@ -126,7 +141,7 @@ export function Navbar() {
                 <span aria-hidden>←</span>
                 <span>{back.label}</span>
               </Link>
-              <Link className="nav-sub-name" href="/#home" aria-label="Home">
+              <Link className="nav-sub-name" href={homeHref} aria-label="Home">
                 {SITE.fullName}
               </Link>
               {detailTitle ? (
@@ -240,7 +255,7 @@ export function Navbar() {
               {detailTitle}
             </span>
           ) : (
-            <Link className="nav-sub-name nav-sub-name-mobile" href="/#home" aria-label="Home">
+            <Link className="nav-sub-name nav-sub-name-mobile" href={homeHref} aria-label="Home">
               {SITE.fullName}
             </Link>
           )

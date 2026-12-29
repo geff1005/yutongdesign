@@ -108,7 +108,8 @@ Full registry: `docs/_HUB_REGISTRY.md` and `Design hub/_HUB/REGISTRY.md`. Quick 
 - Primary domain: julianz.space. Legacy yutongdesign.art hosts redirect to julianz.space.
 - Content: `lib/site.ts` (identity), `lib/projects.ts` (hand-authored portfolio source of truth), `lib/press.ts`
 - Sync: retired. Case-study copy is maintained directly in `lib/projects.ts`; do not reintroduce the old Notion sync path without an explicit decision.
-- Routes: `/` home, `/work/[slug]` per-project case study (statically pre-generated), `/craft` (was `/play`, which redirects), `/writing` published papers (`lib/writing.ts`), `/artist` artist page with the artist resume
+- Routes: `/` home, `/work/[slug]` per-project case study (statically pre-generated), `/craft` (was `/play`, which redirects), `/writing` published papers (`lib/writing.ts`), `/artist` artist page with the artist resume, `/researcher` researcher page (`lib/researcher.ts`)
+- Subdomains: artist.julianz.space and researcher.julianz.space show `/artist` and `/researcher` at their root through host rules in `next.config.ts`; their other pages redirect to julianz.space
 - `/craft` shows only the slugs in `CRAFT_SLUGS` in `lib/play.ts`, in that order. New synced items do not appear until their slug is added there.
 - `/artist` content lives in `lib/artist.ts`. One identity, one page, following the Notion Profiles database.
 

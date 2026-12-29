@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ResumeGroups } from "@/components/ResumeGroups";
 import {
   ARTIST_RESUME,
   ARTIST_STATEMENT,
@@ -58,30 +59,7 @@ export default function ArtistPage() {
 
       <section className="artist-section" id="resume">
         <h2>Artist resume</h2>
-        <div className="artist-resume">
-          {ARTIST_RESUME.map((group) => (
-            <div key={group.heading} className="artist-resume-group">
-              <h3>{group.heading}</h3>
-              <ul>
-                {group.entries.map((entry) => (
-                  <li key={entry.year + entry.title + entry.detail}>
-                    <span className="artist-resume-year">{entry.year}</span>
-                    <div>
-                      {entry.href ? (
-                        <a href={entry.href} className="artist-work-title">
-                          {entry.title}
-                        </a>
-                      ) : (
-                        <span className="artist-work-title">{entry.title}</span>
-                      )}
-                      <span className="artist-work-detail">{entry.detail}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <ResumeGroups groups={ARTIST_RESUME} />
       </section>
 
       <footer className="case-footer">
