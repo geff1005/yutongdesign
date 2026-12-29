@@ -63,9 +63,82 @@
     };
   }
 
+
+  // Behind each line: [what it goes on, what it assumes, what would change its mind].
+  const WHY = {
+    essay: {
+      facts: ["Only the question you typed. I have no data about your course.", "That people mean different things by using AI.", "A list of what each of you really uses it for."],
+      empathy: ["A hunch about groups, not something anyone told me.", "That somebody here is nervous about being honest.", "Everyone saying openly how they use it, with no awkward pause."],
+      optimise: ["Simple arithmetic: less tidying up leaves more hours.", "That the hours you save go back into discussion.", "Seeing that the saved time just disappears."],
+      critic: ["Reasoning, not evidence. I have not read any of your essays.", "That nobody will check who can explain what.", "Each of you explaining one paragraph without notes."],
+      innovate: ["Nothing. These are guesses made to stretch the question.", "That your tutor would accept an unusual hand-in.", "A clear no from the person who marks it."],
+    },
+    split: {
+      facts: ["The question and the usual shape of a brief.", "That nobody has counted hours yet.", "A table with a name and a number on every row."],
+      empathy: ["A hunch. I cannot see your faces.", "That the quietest person has something to say.", "That person telling you they are fine, and meaning it."],
+      optimise: ["The idea that people work harder on what they want to learn.", "That somebody strong has time to check each part.", "Nobody being free to check."],
+      critic: ["Reasoning about joins, not a record of your past projects.", "That the parts depend on each other.", "Parts that really can stand alone."],
+      innovate: ["Nothing. I turned the usual split on its side.", "That swapping costs less than hiding a problem.", "One trial day that wastes more than it shows."],
+    },
+    library: {
+      facts: ["The question, and what a decision like this normally needs.", "That nobody has the door counts yet.", "One real number from the last open hour."],
+      empathy: ["A hunch about two kinds of people, not a survey.", "That both kinds exist on your campus.", "Talking to three people who were there late."],
+      optimise: ["The idea that value gathers around deadlines.", "That the busy weeks are known in advance.", "Rooms that are just as full in a quiet week."],
+      critic: ["Reasoning. I have not seen your timetable.", "That deadlines land close together.", "A timetable with deadlines already spread out."],
+      innovate: ["Nothing. I traded one request for another to see what happens.", "That the union can bargain at all.", "The university refusing any trial."],
+    },
+    own: {
+      facts: ["A sorting method. I know nothing about your topic.", "That facts and assumptions are still mixed together.", "A source next to every fact."],
+      empathy: ["A method: feeling first, reasons later.", "That somebody will live with this answer.", "Finding that nobody is affected."],
+      optimise: ["A method: picture it going well, then ask why.", "That a small good result is worth more than a grand one.", "Not finding a single person it helps."],
+      critic: ["A method: assume it failed and work backwards.", "That every plan has one weakest point.", "A failure you have already prepared for."],
+      innovate: ["A method: leave the two obvious choices.", "That a third choice exists.", "Trying three wild ones and keeping none."],
+    },
+  };
+  // What a voice says when your answer is neither yes nor no.
+  const ACK = {
+    facts: "Noted. Is that something you know, or something you assume?",
+    empathy: "I hear you. Who else in the room should say how they feel?",
+    optimise: "Nice. What has to be true for that to work?",
+    critic: "Noted. What would prove you wrong?",
+    innovate: "Keep that. Now say the opposite and see what happens.",
+  };
+  const STRUCK = {
+    facts: "Struck out. My list just got shorter, and more honest.",
+    empathy: "All right. Then trust what you feel over what I guessed.",
+    optimise: "Oh. Without that, my good news is only a maybe.",
+    critic: "Hm. Then my warning is weaker. Say why you removed it.",
+    innovate: "Good. One wall less.",
+  };
+  const SURE = ["A guess", "Leaning", "Half sure", "Fairly sure", "Certain"];
+
+  // What did the person mean? Used by the call. Rules only, no model.
+  function hear(text) {
+    const t = " " + text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim() + " ", n = t.trim().split(" ").length;
+    const has = (r) => r.test(t);
+    if (n <= 5 && has(/ (next|move on|carry on|continue) /)) return { next: true };
+    if (n <= 5 && has(/ (end|finish|hang up|stop) (the |this )?(call|session) | hang up /)) return { end: true };
+    if (n <= 8 && has(/ why /) || has(/ how do you know /)) return { why: true };
+    const stance = has(/ (not sure|unsure|don't know|no idea|maybe|it depends) /) ? "unsure" : has(/^ no | (disagree|not convinced|not true|not right|wrong|don't agree|don't think so) /) ? "push" : has(/^ (yes|yeah|yep|true|right|exactly) | (agree|good point|makes sense) /) ? "agree" : "";
+    return { stance, note: stance && n <= 3 ? "" : text.trim() };
+  }
+
+  const count = (s) => (s || "").trim().split(/\s+/).filter(Boolean).length;
+  // Who wrote how much. The voices count too, so the balance is visible.
+  function share(session, S) {
+    const rows = S.people.map((name) => ({ name, words: S.turns.filter((t) => t.by === name).reduce((n, t) => n + count(t.note), 0) + (S.firstBy === name ? count(S.first) : 0) }));
+    if (S.conclusion) rows.push({ name: "Together", words: count(S.conclusion) });
+    const voices = S.turns.reduce((n, t) => { const [say, ask] = session[t.role], x = turn(session, t.role); return n + count(say) + count(ask) + count(x.replies[t.stance]); }, 0);
+    return [...rows, { name: "The voices", words: voices, voice: true }];
+  }
+  function shift(a, b) {
+    if (!a || !b) return "";
+    return b < a ? `You went from ${SURE[a - 1].toLowerCase()} to ${SURE[b - 1].toLowerCase()}. Less certain can mean you have seen more.` : b > a ? `You went from ${SURE[a - 1].toLowerCase()} to ${SURE[b - 1].toLowerCase()}. Check that it was your reasons that grew, not only the agreement.` : `You are as sure as before. Did anything you heard move you at all?`;
+  }
+
   function turn(session, role) {
     const [say, ask, agree, push, unsure] = session[role];
-    return { say, ask, replies: { agree, push, unsure } };
+    return { say, ask, replies: { agree, push, unsure }, why: WHY[session.id][role] };
   }
 
   const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
@@ -89,10 +162,11 @@
 
   function mood(role, stance) { return stance === "agree" ? "happy" : ROLES[role][stance]; }
 
-  function asText(session, turns, people, conclusion) {
-    return [session.q, "", ...turns.flatMap((t) => [`${ROLES[t.role].name}: ${session[t.role][1]}`, `${t.note ? (t.by ? t.by + ": " : "") + t.note : "No note"}${t.stance ? ` (${STANCES[t.stance].toLowerCase()})` : ""}`, ""]), "Our conclusion", conclusion || "Not written yet"].join("\n");
+  function asText(session, S) {
+    const { turns, conclusion } = S;
+    return [session.q, "", ...(S.first ? ["Our first thought" + (S.sure0 ? ` (${SURE[S.sure0 - 1].toLowerCase()})` : ""), S.first, ""] : []), ...turns.flatMap((t) => [`${ROLES[t.role].name}: ${session[t.role][1]}`, `${t.note ? (t.by ? t.by + ": " : "") + t.note : "No note"}${t.stance ? ` (${STANCES[t.stance].toLowerCase()})` : ""}`, ""]), "Our conclusion" + (S.sure1 ? ` (${SURE[S.sure1 - 1].toLowerCase()})` : ""), conclusion || "Not written yet"].join("\n");
   }
 
-  const api = { ROLES, ORDER, STANCES, SAMPLES, guide, turn, opening, closing, mood, asText, list };
+  const api = { ACK, STRUCK, SURE, hear, share, shift, ROLES, ORDER, STANCES, SAMPLES, guide, turn, opening, closing, mood, asText, list };
   if (typeof module !== "undefined") module.exports = api; else root.Talk = api;
 })(this);
