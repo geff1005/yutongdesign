@@ -39,15 +39,15 @@ export const INSTALLATIONS = [
   },
 ];
 
-// TODO: Julian has not said yet whether the portrait, two figures, lake and three
-// masks are original or studies after a reference. Do not call them original.
+// Sources confirmed by Julian: the lake is original, painted from life. The
+// portrait, two figures and three masks follow references, so label them as studies.
 export const PAINTINGS = [
-  { src: "/artist/portrait.jpg", width: 1420, height: 963, title: "Portrait in red and blue", detail: "Sketchbook, 2021" },
+  { src: "/artist/portrait.jpg", width: 1420, height: 963, title: "Portrait in red and blue", detail: "Study after a still from Farewell My Concubine, 2021" },
   { src: "/artist/fruit-stall.jpg", width: 1200, height: 1600, title: "Fruit stall", detail: "Entrance exam study, 2019" },
   { src: "/artist/white-deer.jpg", width: 1366, height: 933, title: "White deer", detail: "Sketchbook, 2021" },
-  { src: "/artist/two-figures.jpg", width: 1420, height: 942, title: "Two figures in costume", detail: "Sketchbook, 2021" },
-  { src: "/artist/lake.jpg", width: 1366, height: 866, title: "Reflections on a lake", detail: "Sketchbook, 2021" },
-  { src: "/artist/three-masks.jpg", width: 1420, height: 930, title: "Three masks", detail: "Sketchbook, 2021" },
+  { src: "/artist/two-figures.jpg", width: 1420, height: 942, title: "Two figures in costume", detail: "Study from a reference, 2021" },
+  { src: "/artist/lake.jpg", width: 1366, height: 866, title: "Reflections on a lake", detail: "Painted from life, 2021" },
+  { src: "/artist/three-masks.jpg", width: 1420, height: 930, title: "Three masks", detail: "Study from a reference, 2021" },
 ];
 
 export const PHOTOGRAPHS = [
