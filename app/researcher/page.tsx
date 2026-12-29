@@ -30,9 +30,6 @@ export default function ResearcherPage() {
     <main className="artist">
       <header className="artist-header">
         <h1 className="artist-title">Researcher</h1>
-        <div className="artist-lead">
-          <p>{RESEARCHER_STATEMENT}</p>
-        </div>
       </header>
 
       <ResumeGroups groups={[PAPERS]} />

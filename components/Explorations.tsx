@@ -18,9 +18,9 @@ const PLAYGROUND_PREVIEW_SLUGS = [
   "3d-fuzzy-magenta",
   "3d-organic-worm",
   "demain-day-night",
-  "interaction-synth-hands",
+  "photo-blue-spotlight",
   "beginning-of-winter",
-  "luna-archive-interface",
+  "craft-paper-collage",
   "3d-iridescent-wave",
   "graphic-book-pixel",
   "graphic-bauhaus-letters",
@@ -240,7 +240,7 @@ export function Explorations() {
           >
             <span className="btn-gradient-ring" />
             <span className="btn-inner">
-              See all craft <span aria-hidden>→</span>
+              Enter craft <span aria-hidden>→</span>
             </span>
           </Link>
         </div>

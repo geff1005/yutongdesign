@@ -23,7 +23,6 @@ export default function ArtistPage() {
       <header className="artist-header">
         <h1 className="artist-title">Artist</h1>
         <div className="artist-lead">
-          <p>{ARTIST_STATEMENT}</p>
           <a href="#resume">Artist resume ↓</a>
         </div>
       </header>

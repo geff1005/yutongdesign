@@ -28,12 +28,12 @@ const LINKS: NavLink[] = [
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
 
-// On artist.julianz.space and researcher.julianz.space, "Home" is the main site.
+// On artist.julianz.space and research.julianz.space, "Home" is the main site.
 function useHomeHref() {
   return useSyncExternalStore(
     () => () => {},
     () =>
-      /^(artist|researcher)\./.test(window.location.hostname)
+      /^(artist|research|researcher)\./.test(window.location.hostname)
         ? "https://julianz.space/#home"
         : "/#home",
     () => "/#home"
