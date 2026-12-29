@@ -19,10 +19,12 @@ export type ResumeEntry = {
 export const ARTIST_STATEMENT =
   "I paint, take photographs and build installations with computers.";
 
-// The first screen. Set `video` to the art reel (muted, looping) when it is ready.
-export const ARTIST_HERO: { video?: string; image: string; alt: string } = {
-  image: "/work/poeticform/process/exhibition-installation.jpg",
-  alt: "Poetic Form, installation view, 2024. Small sculptures on thin blue stands in a white gallery room.",
+// The first screen: a muted, looping cut of paintings, photographs and installations.
+export const ARTIST_REEL = {
+  landscape: "/artist/reel.mp4",
+  portrait: "/artist/reel-portrait.mp4",
+  poster: "/artist/reel-poster.jpg",
+  alt: "Moving selection of paintings, photographs and installations.",
 };
 
 export const ARTIST_INSTAGRAM = "https://www.instagram.com/_julianfutures/";

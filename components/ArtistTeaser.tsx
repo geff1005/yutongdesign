@@ -9,7 +9,7 @@ export function ArtistTeaser() {
   return (
     <section className="artist-teaser" id="artist">
       <div className="artist-teaser-header">
-        <h2 className="section-heading">Artist</h2>
+        <h2 className="section-heading">Art</h2>
         <Link href="/artist" className="view-all-btn">
           <span className="btn-gradient-ring" />
           <span className="btn-inner">

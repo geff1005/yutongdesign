@@ -327,7 +327,7 @@ export function PlayGallery({ groups }: Props) {
               Craft
             </h1>
             <Link href="/artist" className="play-index-link">
-              Artist page →
+              Art page →
             </Link>
             <HeaderPreview items={previews} />
           </header>

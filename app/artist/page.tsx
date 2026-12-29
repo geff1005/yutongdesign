@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ResumeGroups } from "@/components/ResumeGroups";
 import {
-  ARTIST_HERO,
   ARTIST_INSTAGRAM,
+  ARTIST_REEL,
   ARTIST_RESUME,
   ARTIST_STATEMENT,
   EXHIBITIONS,
@@ -16,7 +16,7 @@ import { SITE } from "@/lib/site";
 import "./artist.css";
 
 export const metadata: Metadata = {
-  title: "Artist · Julian Yutong Zhu",
+  title: "Art · Julian Yutong Zhu",
   description: ARTIST_STATEMENT,
 };
 
@@ -24,20 +24,18 @@ export default function ArtistPage() {
   return (
     <main className="artist">
       <header className="artist-hero">
-        {ARTIST_HERO.video ? (
-          <video
-            src={ARTIST_HERO.video}
-            poster={ARTIST_HERO.image}
-            aria-label={ARTIST_HERO.alt}
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-        ) : (
-          <Image src={ARTIST_HERO.image} alt={ARTIST_HERO.alt} fill sizes="100vw" priority />
-        )}
-        <h1 className="artist-title">Artist</h1>
+        <video
+          poster={ARTIST_REEL.poster}
+          aria-label={ARTIST_REEL.alt}
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src={ARTIST_REEL.portrait} type="video/mp4" media="(orientation: portrait)" />
+          <source src={ARTIST_REEL.landscape} type="video/mp4" />
+        </video>
+        <h1 className="artist-title">Art</h1>
       </header>
 
       <div className="artist-intro">
