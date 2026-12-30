@@ -28,7 +28,7 @@ export const UPDATES: { date: string; text: string; href?: string; src?: string;
   },
   {
     date: "Jul 2025",
-    text: "Volunteered as brand designer, host and event facilitator for the RCA Design Futures Symposium.",
+    text: "Volunteered as brand designer, host and event facilitator for the RCA Design Futures Symposium 2025.",
     href: "https://www.rca.ac.uk/news-and-events/events/design-futures-symposium-2025-between-past-present-and-futures/",
     src: "/writing/updates/symposium-2025.jpg",
     alt: "Poster for the Design Futures Symposium 2025",

@@ -10,10 +10,9 @@ export const SITE = {
     "Designing AI-enabled creative workflows where emerging tech and human craft meet.",
   roles: [
     "Designer",
-    "Design Engineer",
-    "Researcher",
-    "Builder",
+    "Artist",
     "Futurist",
+    "Engineer",
   ] as const,
   // Marquee text in Contact section (single phrase repeated; keep ALL CAPS).
   marquee: "DESIGN. BUILD. SHIP.",
