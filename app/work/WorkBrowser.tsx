@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { CATEGORIES, inCategory } from "@/lib/project-filters";
 import "./work-browser.css";
@@ -12,6 +12,7 @@ export type WorkCard = {
   year: number;
   line?: string;
   src: string;
+  video: string;
   href: string;
 };
 
@@ -35,6 +36,22 @@ const subscribeToAddress = (onChange: () => void) => {
   };
 };
 const readAddress = () => new URLSearchParams(window.location.search).get("show") ?? "";
+
+// Plays only while the card is on screen, and stays a still for reduced motion.
+function CardLoop({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden />;
+}
 
 export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: ReactNode }) {
   const address = useSyncExternalStore(subscribeToAddress, readAddress, () => "");
@@ -104,7 +121,7 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
         <div className="play-dashboard-main">
           {header}
           <div className="work-grid">
-            {shown.map((card, index) => (
+            {shown.map((card) => (
               <Link
                 key={card.slug}
                 href={card.href}
@@ -113,8 +130,7 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
                 style={{ viewTransitionName: `work-${card.slug}` }}
               >
                 <div className="work-tile-media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={card.src} alt="" loading={index < 6 ? "eager" : "lazy"} />
+                  <CardLoop src={card.video} poster={card.src} />
                 </div>
                 <h2>
                   {card.title} <span>{card.year}</span>

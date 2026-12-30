@@ -60,8 +60,8 @@ export default async function PlayDetailPage({
         <section className="play-detail-gallery">
           <Image {...item.gallery.cover} alt={item.gallery.cover.alt} sizes="(max-width: 700px) 100vw, 900px" priority />
           <div>
-            {item.gallery.rest.map((image) => (
-              <Image key={image.src} {...image} alt={image.alt} sizes="(max-width: 700px) 50vw, 300px" />
+            {item.gallery.rest.map(({ wide, ...image }) => (
+              <Image key={image.src} {...image} alt={image.alt} style={wide ? { gridColumn: "1 / -1" } : undefined} sizes={wide ? "(max-width: 1240px) 100vw, 1220px" : "(max-width: 700px) 50vw, 300px"} />
             ))}
           </div>
         </section>

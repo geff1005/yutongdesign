@@ -57,7 +57,7 @@ export const UPDATES: { date: string; text: string; href?: string; src?: string;
     text: "SmaTaste won third prize in Eats and Algorithms, a Sodexo and RCA project. Team of four.",
     href: "https://www.rca.ac.uk/news-and-events/news/rca-and-sodexo-announce-winners-of-innovative-eats-and-algorithms-project-to-design-sustainable-solutions-for-digitising-food/",
     src: "/writing/updates/smataste.jpg",
-    alt: "SmaTaste project image",
+    alt: "Julian holding up the third prize cheque for SmaTaste",
   },
   {
     date: "Apr 2025",
