@@ -14,17 +14,17 @@ import { CATEGORY_LABEL, PLAY_ITEMS, type PlayItem } from "@/lib/play";
  */
 
 // Works that hold up in the portrait card. `at` keeps the subject in frame,
-// `image` replaces the thumbnail, `motion` plays the clip instead of the still.
-const PLAYGROUND_POOL: { slug: string; at?: string; image?: string; motion?: boolean }[] = [
-  { slug: "3d-fuzzy-magenta", motion: true },
+// `image` and `video` replace the thumbnail and clip, `motion` plays the clip
+// instead of the still.
+const PLAYGROUND_POOL: { slug: string; at?: string; image?: string; video?: string; motion?: boolean }[] = [
+  { slug: "fuzzy-material", motion: true },
   { slug: "3d-iridescent-wave", motion: true },
-  { slug: "demain-day-night", motion: true },
+  { slug: "meta-station-lock-screen", image: "/play/highlights/meta-station-portrait.jpg", video: "/play/highlights/meta-station-portrait.mp4", motion: true },
   { slug: "beginning-of-winter", at: "18% 50%" },
   { slug: "scfa-motion-study", at: "100% 50%", motion: true },
   { slug: "digital-taihu", at: "50% 0%", image: "/craft/digital-taihu/500.jpg" },
   { slug: "3d-crystals" },
   { slug: "3d-organic-green", at: "60% 50%" },
-  { slug: "3d-fuzzy-emerald" },
   { slug: "mercury-records", at: "98% 50%" },
   { slug: "merry-christmas-mr-lawrence", at: "34% 50%" },
   { slug: "botanictrum-film", at: "45% 50%" },
@@ -49,7 +49,7 @@ const PLAYGROUND_POOL: { slug: string; at?: string; image?: string; motion?: boo
 const CARD_COUNT = 10;
 const MOTION_COUNT = 3;
 
-type Pick = { item: PlayItem; at?: string; image: string; motion: boolean };
+type Pick = { item: PlayItem; at?: string; image: string; video?: string; motion: boolean };
 
 function shuffle<T>(list: T[]): T[] {
   const out = [...list];
@@ -62,10 +62,10 @@ function shuffle<T>(list: T[]): T[] {
 
 function randomPicks(): Pick[] {
   const pool = shuffle(
-    PLAYGROUND_POOL.flatMap(({ slug, at, image, motion }) => {
+    PLAYGROUND_POOL.flatMap(({ slug, at, image, video, motion }) => {
       const item = PLAY_ITEMS.find((entry) => entry.slug === slug);
       const still = image ?? item?.thumbnail ?? item?.src;
-      return item && still ? [{ item, at, image: still, motion: Boolean(motion) }] : [];
+      return item && still ? [{ item, at, image: still, video: video ?? item.videoSrc, motion: Boolean(motion) }] : [];
     }),
   );
   const moving = pool.filter((pick) => pick.motion).slice(0, MOTION_COUNT);
@@ -289,7 +289,7 @@ export function Explorations() {
 
         <div className="playground-cylinder-shell" role="list" ref={stageRef}>
           <div className="playground-cylinder-ring" ref={ringRef}>
-          {items.map(({ item, at, image, motion }) => {
+          {items.map(({ item, at, image, video, motion }) => {
             const label = item.name ?? CATEGORY_LABEL[item.category];
             const href = previewHref(item);
             return (
@@ -300,9 +300,9 @@ export function Explorations() {
                 className="playground-cylinder-card"
                 aria-label={label}
               >
-                {motion && item.videoSrc ? (
+                {motion && video ? (
                   <video
-                    src={item.videoSrc}
+                    src={video}
                     poster={image}
                     style={{ objectPosition: at }}
                     className="playground-cylinder-img playground-cylinder-video"

@@ -76,7 +76,7 @@ export type PlayKind =
   | "external"
   | "embed";
 
-type GalleryImage = { src: string; width: number; height: number; alt: string; wide?: boolean };
+type GalleryImage = { src: string; width: number; height: number; alt: string; wide?: boolean; half?: boolean; poster?: string };
 
 export type PlayItem = {
   slug: string;
@@ -102,34 +102,50 @@ export type PlayItem = {
   splineScene?: string;
   thumbnail?: string;
   hasDetail?: boolean;
-  gallery?: { cover: GalleryImage; rest: GalleryImage[] };
+  // Without a cover, the video opens the page.
+  gallery?: { cover?: GalleryImage; rest: GalleryImage[] };
 };
 
 // ===== Manual overrides — live demos with config that the auto-sync can't infer =====
 const MANUAL: PlayItem[] = [
   {
-    slug: "3d-fuzzy-magenta",
-    name: "Fuzzy Material Reel",
+    slug: "fuzzy-material",
+    name: "Fuzzy Material",
+    year: 2022,
     kind: "video",
     category: "3d-art",
     aspectRatio: "16/9",
     chips: ["3D", "Material", "Motion"],
-    description: "Nine fur renders, dissolving slowly into one another in a seamless loop.",
-    videoSrc: "/play/highlights/fuzzy-hair-smooth.mp4",
-    previewVideoSrc: "/play/previews/fuzzy-hair-smooth.mp4",
+    description: "Eight fur renders, dissolving slowly into one another in a seamless loop.",
+    videoSrc: "/play/highlights/fuzzy-material.mp4",
+    previewVideoSrc: "/play/previews/fuzzy-material.mp4",
     previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/fuzzy-hair-smooth.jpg",
+    thumbnail: "/play/highlights/fuzzy-material.jpg",
+    hasDetail: true,
+    gallery: {
+      rest: [
+        { src: "/craft/fuzzy-material/1.jpg", width: 1600, height: 1000, alt: "Brown fur, short and even" },
+        { src: "/craft/fuzzy-material/2.jpg", width: 1600, height: 1000, alt: "Pale fur, lit from the left" },
+        { src: "/craft/fuzzy-material/3.jpg", width: 1600, height: 1000, alt: "Long orange fur in low light" },
+        { src: "/craft/fuzzy-material/4.jpg", width: 1600, height: 1000, alt: "Thick red and orange fur" },
+        { src: "/craft/fuzzy-material/5.jpg", width: 1600, height: 1000, alt: "Pink fur in loose curls" },
+        { src: "/craft/fuzzy-material/6.jpg", width: 1600, height: 1000, alt: "Fur in blue and pink patches" },
+        { src: "/craft/fuzzy-material/7.jpg", width: 1600, height: 1000, alt: "Teal fur in soft tufts" },
+        { src: "/craft/fuzzy-material/8.jpg", width: 1600, height: 1000, alt: "Pale yellow fur with a crown" },
+      ],
+    },
   },
   {
     slug: "3d-iridescent-wave",
     name: "Iridescent Wave",
     kind: "video",
-    category: "3d-art",
+    category: "sound",
     aspectRatio: "16/9",
-    chips: ["3D", "Motion", "Light"],
-    description: "A luminous abstract wave study prepared as a looping artifact card.",
+    chips: ["Audio visual", "3D", "Light"],
+    description: "Bands of light moving with the music.",
     videoSrc: "/play/highlights/iridescent-wave-16x9.mp4",
-    previewVideoSrc: "/play/previews/iridescent-wave-original.mp4",
+    previewVideoSrc: "/play/previews/iridescent-wave.mp4",
+    sound: true,
     previewAspectRatio: "16/9",
     thumbnail: "/play/highlights/iridescent-wave-16x9.jpg",
   },
@@ -140,14 +156,21 @@ const MANUAL: PlayItem[] = [
     category: "3d-art",
     aspectRatio: "4/3",
     chips: ["3D", "Material", "Human and AI co-creation"],
-    description: "Scholar stones rebuilt as digital sculpture, in metal and in ice.",
+    description: "Scholar stones rebuilt as digital sculpture, in metal and in ice, and an online world where they stand on the water.",
     src: "/craft/digital-taihu/pair.jpg",
     hasDetail: true,
     gallery: {
       cover: { src: "/craft/digital-taihu/pair.jpg", width: 1600, height: 1200, alt: "Two digital Taihu stones, one in translucent blue and one in chrome" },
       rest: [
-        { src: "/craft/digital-taihu/503.jpg", width: 1080, height: 1920, alt: "Digital Taihu stone in translucent blue" },
-        { src: "/craft/digital-taihu/500.jpg", width: 1080, height: 1920, alt: "Digital Taihu stone in chrome" },
+        { src: "/craft/digital-taihu/water.mp4", width: 1600, height: 900, alt: "Walking through the Taihu stone world on the water", poster: "/craft/digital-taihu/water.jpg", wide: true },
+        { src: "/craft/digital-taihu/stone-00127.jpg", width: 1200, height: 1800, alt: "Taihu stone sculpture, a round bronze stone with two hollows" },
+        { src: "/craft/digital-taihu/stone-00150.jpg", width: 1200, height: 1800, alt: "Taihu stone sculpture, silver branches around an open centre" },
+        { src: "/craft/digital-taihu/stone-00176.jpg", width: 1200, height: 1800, alt: "Taihu stone sculpture, a silver crescent" },
+        { src: "/craft/digital-taihu/stone-00145.jpg", width: 512, height: 768, alt: "Taihu stone sculpture, deep green on a turquoise base" },
+        { src: "/craft/digital-taihu/stone-00129.jpg", width: 512, height: 768, alt: "Taihu stone sculpture, a dark bronze arch" },
+        { src: "/craft/digital-taihu/stone-00128.jpg", width: 512, height: 768, alt: "Taihu stone sculpture, a tall bronze peak on wood" },
+        { src: "/craft/digital-taihu/stone-00187.jpg", width: 512, height: 768, alt: "Taihu stone sculpture, a slim dark stone" },
+        { src: "/craft/digital-taihu/stone-00184.jpg", width: 1200, height: 1800, alt: "Taihu stone sculpture, a seated dark stone" },
       ],
     },
   },
@@ -184,18 +207,50 @@ const MANUAL: PlayItem[] = [
     project: { name: "Poetic Form", href: "/work/poeticform" },
   },
   {
-    slug: "demain-day-night",
-    name: "DeMain Day / Night",
+    slug: "meta-station-lock-screen",
+    name: "Meta Station Lock Screen",
     year: 2022,
     kind: "video",
-    category: "3d-art",
-    aspectRatio: "4/5",
-    chips: ["3D", "Environment", "Day Night"],
-    description: "A day-to-night loop from the DeMain city environment.",
-    videoSrc: "/play/highlights/demain-day-night.mp4",
-    previewVideoSrc: "/play/previews/demain-day-night-original.mp4",
-    previewAspectRatio: "1080/2340",
-    thumbnail: "/play/highlights/demain-day-night.jpg",
+    category: "interaction-design",
+    aspectRatio: "16/9",
+    chips: ["Lock screen", "3D", "Light and dark mode"],
+    description: "Press the lock screen and the city turns. When it stops, the time appears.",
+    videoSrc: "/play/highlights/meta-station-lock-screen.mp4",
+    previewVideoSrc: "/play/previews/meta-station-lock-screen.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/meta-station-lock-screen.jpg",
+    project: { name: "Meta Station", href: "/work/meta-station" },
+    hasDetail: true,
+    gallery: {
+      rest: [
+        { src: "/craft/meta-station/day.jpg", width: 1600, height: 900, alt: "The Meta Station city by day", wide: true },
+        { src: "/craft/meta-station/modes.jpg", width: 1600, height: 1131, alt: "Day and night versions of the theme on two phones", half: true },
+        { src: "/craft/meta-station/home.jpg", width: 1600, height: 1131, alt: "Home screen and side screen", half: true },
+        { src: "/craft/meta-station/night.jpg", width: 1600, height: 900, alt: "The Meta Station city at night", wide: true },
+        { src: "/craft/meta-station/screens.jpg", width: 1600, height: 1131, alt: "Dial, contacts, messages and quick settings", half: true },
+        { src: "/craft/meta-station/theme.jpg", width: 1600, height: 1131, alt: "Phones with the Meta Station theme", half: true },
+        { src: "/craft/meta-station/tower.jpg", width: 1000, height: 1000, alt: "The tower under its ring of light" },
+        { src: "/craft/meta-station/beacon.jpg", width: 1000, height: 1000, alt: "Beacon in front of the station" },
+        { src: "/craft/meta-station/glass.jpg", width: 1000, height: 1000, alt: "Curved glass at the station" },
+        { src: "/craft/meta-station/dome.jpg", width: 1000, height: 1000, alt: "White tower from above" },
+      ],
+    },
+  },
+  {
+    slug: "poetic-form-film",
+    name: "Poetic Form",
+    year: 2024,
+    kind: "video",
+    category: "motion-and-film",
+    aspectRatio: "16/9",
+    chips: ["Film", "Human and AI co-creation", "Digital sculpture"],
+    description: "Song dynasty poems become sculptures, and the sculptures become a garden.",
+    videoSrc: "/play/highlights/poetic-form-film.mp4",
+    previewVideoSrc: "/play/previews/poetic-form-film.mp4",
+    sound: true,
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/poetic-form-film.jpg",
+    project: { name: "Poetic Form", href: "/work/poeticform" },
   },
   {
     slug: "synco-e-headband",
@@ -516,6 +571,9 @@ const HIDDEN = new Set([
   // Both are now part of merry-christmas-mr-lawrence.
   "photo-silhouette",
   "photo-piano-purple",
+  // Both are now part of fuzzy-material; the green one was dropped.
+  "3d-fuzzy-magenta",
+  "3d-fuzzy-emerald",
 ]);
 
 const manifestItems = (manifest as { items: ManifestItem[] }).items.map(

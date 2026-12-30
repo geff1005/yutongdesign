@@ -3544,12 +3544,14 @@ section { position: relative; }
 .play-detail-gallery {
   padding-top: 40px;
 }
-.play-detail-gallery img {
+.play-detail-gallery img,
+.play-detail-gallery video {
   display: block;
   width: 100%;
   height: auto;
 }
-.play-detail-gallery > img {
+.play-detail-gallery > img,
+.play-detail-gallery > video {
   max-width: 900px;
   margin: 0 auto;
 }

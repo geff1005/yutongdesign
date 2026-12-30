@@ -58,11 +58,20 @@ export default async function PlayDetailPage({
 
       {item.gallery && (
         <section className="play-detail-gallery">
-          <Image {...item.gallery.cover} alt={item.gallery.cover.alt} sizes="(max-width: 700px) 100vw, 900px" priority />
+          {item.gallery.cover ? (
+            <Image {...item.gallery.cover} alt={item.gallery.cover.alt} sizes="(max-width: 700px) 100vw, 900px" priority />
+          ) : (
+            <video src={item.previewVideoSrc} poster={item.thumbnail} autoPlay muted loop playsInline />
+          )}
           <div>
-            {item.gallery.rest.map(({ wide, ...image }) => (
-              <Image key={image.src} {...image} alt={image.alt} style={wide ? { gridColumn: "1 / -1" } : undefined} sizes={wide ? "(max-width: 1240px) 100vw, 1220px" : "(max-width: 700px) 50vw, 300px"} />
-            ))}
+            {item.gallery.rest.map(({ wide, half, poster, ...image }) => {
+              const style = wide ? { gridColumn: "1 / -1" } : half ? { gridColumn: "span 2" } : undefined;
+              return image.src.endsWith(".mp4") ? (
+                <video key={image.src} src={image.src} width={image.width} height={image.height} poster={poster} aria-label={image.alt} style={style} autoPlay muted loop playsInline />
+              ) : (
+                <Image key={image.src} {...image} alt={image.alt} style={style} sizes={wide ? "(max-width: 1240px) 100vw, 1220px" : half ? "(max-width: 1240px) 100vw, 610px" : "(max-width: 700px) 50vw, 300px"} />
+              );
+            })}
           </div>
         </section>
       )}
