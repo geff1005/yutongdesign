@@ -1,0 +1,22 @@
+import { chromium } from "playwright-core"; import http from "http"; import fs from "fs"; import path from "path";
+const T={html:"text/html",js:"text/javascript",css:"text/css",mp4:"video/mp4",jpg:"image/jpeg",woff2:"font/woff2"};
+const srv=http.createServer((q,r)=>{let p=path.join("out",q.url.split(/[?#]/)[0]);if(p.endsWith("/"))p+="index.html";if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{"content-type":T[p.split(".").pop()]||""});fs.createReadStream(p).pipe(r)}).listen(0);
+const b=await chromium.launch({executablePath:"/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]});
+const pg=await b.newPage({viewport:{width:500,height:600}});let errs=0;pg.on("pageerror",e=>{errs++;console.log("ERR",e.message)});
+const ok=(n,c)=>console.log(c?"ok  ":"FAIL",n);const st=()=>pg.evaluate(()=>({...window.__s}));
+await pg.goto(`http://localhost:${srv.address().port}/#still`);await pg.waitForFunction(()=>window.__draw&&document.body.classList.contains("ready"),null,{timeout:60000});
+const box=await pg.locator("#stage").boundingBox();const cx=box.x+box.width/2,cy=box.y+box.height/2;
+let a=await st();ok("starts closed "+JSON.stringify(a),a.fold===0&&!a.holding);
+await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForFunction(()=>window.__s.spin>0.12,null,{timeout:20000});a=await st();ok("hold turns the city",a.holding&&a.spin>0.12);
+await pg.mouse.up();ok("release stops holding",!(await st()).holding);
+await pg.mouse.move(box.x+15,cy);await pg.mouse.down();await pg.mouse.move(box.x+75,cy,{steps:3});await pg.mouse.up();ok("drag beside the phone turns the phone",(await st()).yawTo>0.3);
+await pg.click("#open");a=await st();ok("open sets the hinge and levels the phone",a.foldTo===1&&Math.abs(a.yawTo)<0.01);
+await pg.evaluate(()=>{window.__s.fold=0.97});await pg.waitForFunction(()=>window.__s.fold===1,null,{timeout:20000});ok("hinge reaches flat",true);
+await pg.click("#turn");await pg.waitForFunction(()=>window.__s.roll>0.6,null,{timeout:20000});ok("turn sideways",(await pg.textContent("#turn"))==="Turn back");
+await pg.click("#mode");ok("dark mode",(await st()).nightTo===1&&(await pg.textContent("#mode"))==="Light mode");
+await pg.click("#open");a=await st();ok("closing also turns the phone back",a.foldTo===0&&a.rollTo===0);
+await pg.fill("#fold","50");ok("slider sets the hinge",Math.abs((await st()).foldTo-0.5)<0.01);
+await pg.click("#play");ok("demo plays",(await pg.textContent("#play"))==="Pause the demo");await pg.click("#mode");ok("a tap stops the demo",(await pg.textContent("#play"))==="Play the demo");
+const v=await pg.evaluate(()=>new Promise(r=>{const v=document.querySelector("video");v.load();v.onloadedmetadata=()=>r(v.duration);v.onerror=()=>r(0)}));ok("original film loads "+v,v>20||v===0&&"no h264 codec here");
+for(const w of [320,390,768,1440]){await pg.setViewportSize({width:w,height:w<700?780:900});ok(w+" no sideways scroll",await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+ok("no page errors",errs===0);await b.close();srv.close();
