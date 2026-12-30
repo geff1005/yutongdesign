@@ -242,14 +242,24 @@ export function PlayGallery({ groups }: Props) {
           | PlayCategory
           | undefined;
         if (activeCategoryLockRef.current !== null) return;
-        // At the top several categories share the first row: keep the first one.
-        if (id) setActiveCategory(window.scrollY < 40 ? groups[0].category : id);
+        if (id) setActiveCategory(id);
       },
       { rootMargin: "-28% 0px -58% 0px", threshold: [0.08, 0.2, 0.4] }
     );
 
+    // At the top several categories share the first row: keep the first one.
+    const onScroll = () => {
+      if (window.scrollY < 40 && activeCategoryLockRef.current === null) {
+        setActiveCategory(groups[0].category);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
   }, [groups]);
 
   useEffect(() => {

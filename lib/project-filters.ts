@@ -7,7 +7,7 @@ const CATEGORY_PROJECTS: Record<string, string[]> = {
   "Service design": ["smataste", "sprayscape"],
   "Future foresight": ["co-cerebral", "beatrol", "syncoe", "greenmove"],
   "Product and UX": ["smataste", "co-cerebral", "beatrol", "syncoe", "meta-station", "skgplus", "lunacy"],
-  "Creative technology": ["poeticform", "wildfire-whispers", "botanictrum"],
+  "Creative technology": ["poeticform", "wildfire-whispers", "lunacy", "botanictrum"],
   "Motion and visual": ["bytedance", "lantern-festival", "greenmove", "neon-nike", "meta-station"],
 };
 
