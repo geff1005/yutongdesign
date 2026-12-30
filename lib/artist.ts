@@ -141,6 +141,12 @@ export const EXHIBITIONS: ResumeEntry[] = [
     detail: "Poetic Form. Sichuan Fine Arts Institute, Chongqing",
     href: "https://vimeo.com/1079210038",
   },
+  {
+    year: "2023",
+    title: "26th Annual Exhibition of Undergraduate Works",
+    detail:
+      "LUNACY, Excellence Award, and BURN, a collaboration. Sichuan Fine Arts Institute, Chongqing",
+  },
 ];
 
 // Design awards and papers are on the Research page, work experience in the resume.
