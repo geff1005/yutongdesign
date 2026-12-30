@@ -1249,6 +1249,69 @@ export const PROJECTS: Project[] = [
         }
       ]
     }
+  },
+  {
+    "slug": "future-gig-work",
+    "title": "Future Gig Work",
+    "cardHeadline": "Playing through the future of food delivery work in London",
+    "description": "An RCA course project that uses a set of role-play cards to explore the future of food delivery work in London through participatory scenario planning.",
+    "researchQuestion": "How could gig work become decent work for London's delivery workers?",
+    "intro": "Future Gig Work is a short research project from the RCA Design Futures programme. Our team of three studied London's food delivery system, then made a set of cards that lets people act out a delivery worker's day in 2024 and in 2040.",
+    "type": "Service Design, Futures Methods",
+    "year": 2024,
+    "tags": [
+      "Service Design",
+      "Participatory Scenario Planning",
+      "Role Play",
+      "Design Futures"
+    ],
+    "featured": false,
+    "thumbnail": "/work/future-gig-work/cover.jpg",
+    "href": "/work/future-gig-work",
+    "caseStudy": {
+      "role": "Design research in a team of three",
+      "timeline": "September to October 2024",
+      "team": "Three RCA MDes Design Futures students, Interdisciplinary Research Methodologies unit",
+      "challenge": "Delivery workers in London carry the risk of the service they run. In 2023 the UK Supreme Court ruled that Deliveroo riders were not in an employment relationship, which closed their route to collective bargaining. We looked at how policy, platforms and technology could change this by 2035.",
+      "research": "We built a timeline of the gig economy and a PESTLE analysis, then mapped who shapes the food delivery service: workers, business and government at the centre, with direct and indirect stakeholders around them. A weak signals exercise added early signs of change, including new rules on platform work in Europe.\n\nThis gave us four areas to work on: policy and regulation, employment, technology and transparency, and wellbeing.",
+      "strategy": "We chose participatory scenario planning because the future of this work depends on many people who see it differently. Role play makes the method practical. A participant does not need to know policy to describe what happens when the app goes quiet or the weather turns.",
+      "implementation": "The set has 16 two-sided cards in four types. Role cards say who you are. Platform cards ask how you accept or reject work. Task cards give you an order, a distance and a time limit. Challenge cards interrupt the day with an accident, a morning without orders, a lockdown or a flood. The front sets the scene and the back asks the questions.\n\nHalf of the cards are set in 2024 and half in 2040, so a group can compare the same job across two times.",
+      "results": "We invited another group of students to take on the roles and answer as delivery workers. Together with the desk research, the session pointed to three gaps: policy protection, job assurance and transportation.",
+      "lessons": "We did not have time to interview many real delivery workers, so students answered from their own experience and imagination. The cards worked as a way to rehearse the research, and the results should be read in that light.",
+      "nextSteps": "The next step would be to run the cards with delivery workers, platform staff and policymakers in the same room, then use backcasting to plan the route from 2035 to today.",
+      "media": [
+        {
+          "section": "research",
+          "src": "/work/future-gig-work/stakeholders.jpg",
+          "caption": "Stakeholder map of the food delivery industry."
+        },
+        {
+          "section": "research",
+          "src": "/work/future-gig-work/signals.jpg",
+          "caption": "Mapping weak signals around flexible work in the UK."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/future-gig-work/cards-2024.jpg",
+          "caption": "The 2024 cards, front and back: role, platform, task and challenge."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/future-gig-work/cards-2040.jpg",
+          "caption": "The 2040 cards, front and back."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/future-gig-work/toolkit.jpg",
+          "caption": "The printed set with sticky notes for answers."
+        },
+        {
+          "section": "results",
+          "src": "/work/future-gig-work/workshop.jpg",
+          "caption": "Naming the characters and filling in the cards."
+        }
+      ]
+    }
   }
 ];
 
