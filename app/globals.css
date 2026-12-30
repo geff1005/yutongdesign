@@ -3551,9 +3551,16 @@ section { position: relative; }
   height: auto;
 }
 .play-detail-gallery > img,
-.play-detail-gallery > video {
+.play-detail-gallery > video,
+.play-detail-gallery > iframe {
   max-width: 900px;
   margin: 0 auto;
+}
+.play-detail-gallery > iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 .play-detail-gallery > div {
   display: grid;
