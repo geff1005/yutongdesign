@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meta Station on a foldable</title>
+<meta name="claude:search" content="Interactive 3D concept demo of a lock screen on a foldable phone. Drag the hinge slider, press and hold the glass, or turn the phone sideways, and a small purple city rotates. Light and dark modes. Also a phone mockup or product demo page.">
+<link rel="icon" href="original.jpg">
+<meta name="description" content="A concept demo by Julian Zhu. A lock screen city that turns with the hinge of a foldable phone.">
+<meta name="theme-color" content="#e6dff8">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="hero">
+  <header>
+    <h1>Meta Station on a foldable</h1>
+    <a href="https://julianz.space/work/meta-station">See the project</a>
+  </header>
+  <canvas id="stage" aria-label="A foldable phone with a small 3D city on its lock screen. Hold the space bar to turn the city."></canvas>
+  <i id="finger" aria-hidden="true"></i>
+  <p class="nogl-note">This demo needs WebGL, which this browser has switched off. The original lock screen film is below.</p>
+  <div class="dock">
+    <p id="cap" aria-live="off">Open the phone, or press and hold the glass.</p>
+    <label class="slider"><span class="sr">How far the phone is open</span><input id="fold" type="range" min="0" max="100" value="0"></label>
+    <div class="row">
+      <button id="open" class="main">Open</button>
+      <button id="turn" aria-pressed="false">Turn sideways</button>
+      <button id="mode" aria-pressed="false">Dark mode</button>
+      <button id="play" aria-pressed="false">Play the demo</button>
+    </div>
+  </div>
+</section>
+<main>
+  <section>
+    <h2>One city, three ways to turn it</h2>
+    <p>The first version had one gesture. Press the lock screen and the city turned. A foldable adds two more. Opening the hinge turns the city by about 100 degrees and widens the view. Turning the phone sideways keeps the city level while the frame moves around it.</p>
+  </section>
+  <figure>
+    <video src="original.mp4" poster="original.jpg" muted loop playsinline controls preload="none"></video>
+    <figcaption>The original on a standard phone. Day and night renders by Zhu Yutong and Mu Haiyang, 2021 to 2022.</figcaption>
+  </figure>
+  <section class="notes">
+    <h2>About this demo</h2>
+    <p>Meta Station was a university workshop project with HUAWEI Cloud Image Studio. This foldable version is a new concept from December 2026. The city here is rebuilt in code after the original renders, so it can turn live.</p>
+    <p>It is a web mockup, not a released app or theme. The phone is drawn from the published size of iPhone Duo. Apple and HUAWEI did not commission, review or endorse it. iPhone is a trademark of Apple Inc.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
