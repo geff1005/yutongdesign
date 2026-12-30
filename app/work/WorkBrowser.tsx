@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { FILTER_GROUPS, matchesFilters } from "@/lib/project-filters";
+import { CATEGORIES, inCategory } from "@/lib/project-filters";
 import "./work-browser.css";
 
 export type WorkCard = {
@@ -15,7 +15,7 @@ export type WorkCard = {
   href: string;
 };
 
-// Below this width the filters float over the work, so they start closed.
+// Below this width the categories float over the work, so they start closed.
 const RAIL_OVERLAYS = "(max-width: 1180px)";
 const subscribeToRailWidth = (onChange: () => void) => {
   const query = window.matchMedia(RAIL_OVERLAYS);
@@ -23,7 +23,7 @@ const subscribeToRailWidth = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
-// The chosen filters live in the address, so a filtered view can be shared and
+// The chosen category lives in the address, so a filtered view can be shared and
 // is still there after opening a project and going back.
 const listeners = new Set<() => void>();
 const subscribeToAddress = (onChange: () => void) => {
@@ -35,11 +35,10 @@ const subscribeToAddress = (onChange: () => void) => {
   };
 };
 const readAddress = () => new URLSearchParams(window.location.search).get("show") ?? "";
-const ALL_TAGS = FILTER_GROUPS.flatMap((group) => group.tags);
 
 export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: ReactNode }) {
   const address = useSyncExternalStore(subscribeToAddress, readAddress, () => "");
-  const chosen = address.split(",").filter((tag) => ALL_TAGS.includes(tag));
+  const chosen = CATEGORIES.includes(address) ? address : "";
   const railOverlays = useSyncExternalStore(
     subscribeToRailWidth,
     () => window.matchMedia(RAIL_OVERLAYS).matches,
@@ -47,12 +46,12 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
   );
   const [railChoice, setRailChoice] = useState<boolean | null>(null);
   const railCollapsed = railChoice ?? railOverlays;
-  const shown = cards.filter((card) => matchesFilters(card.slug, chosen));
+  const shown = chosen ? cards.filter((card) => inCategory(card.slug, chosen)) : cards;
 
-  const choose = (tags: string[]) => {
+  const choose = (category: string) => {
     const update = () => {
       const url = new URL(window.location.href);
-      if (tags.length > 0) url.searchParams.set("show", tags.join(","));
+      if (category) url.searchParams.set("show", category);
       else url.searchParams.delete("show");
       window.history.replaceState(null, "", url);
       flushSync(() => listeners.forEach((listener) => listener()));
@@ -62,19 +61,13 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
     else document.startViewTransition(update);
   };
 
-  // How many projects a tag would show next to the choices in the other groups.
-  const countFor = (tag: string, groupTags: string[]) =>
-    cards.filter((card) =>
-      matchesFilters(card.slug, [...chosen.filter((t) => !groupTags.includes(t)), tag])
-    ).length;
-
   return (
     <>
       <button
         type="button"
         className={`play-index-fab ${railCollapsed ? "" : "is-open"}`}
         onClick={() => setRailChoice(!railCollapsed)}
-        aria-label={railCollapsed ? "Show filters" : "Hide filters"}
+        aria-label={railCollapsed ? "Show categories" : "Hide categories"}
         aria-expanded={!railCollapsed}
       >
         <span className="play-rail-toggle-art" data-mode={railCollapsed ? "index" : "close"} aria-hidden>
@@ -88,42 +81,22 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
       <div className={`play-dashboard-shell ${railCollapsed ? "is-rail-collapsed" : ""}`}>
         <aside
           className={`play-category-rail work-rail ${railChoice === null ? "is-default" : ""}`}
-          aria-label="Project filters"
+          aria-label="Project categories"
         >
           <div className="play-category-rail-list">
-            <div className="work-rail-count">
-              <span aria-live="polite">
-                {shown.length} {shown.length === 1 ? "project" : "projects"}
-              </span>
-              {chosen.length > 0 && (
-                <button type="button" onClick={() => choose([])}>
-                  Clear
-                </button>
-              )}
-            </div>
-            {FILTER_GROUPS.map((group) => (
-              <fieldset key={group.heading}>
-                <legend>{group.heading}</legend>
-                {group.tags.map((tag) => {
-                  const active = chosen.includes(tag);
-                  const count = countFor(tag, group.tags);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      className={`play-category-rail-pill ${active ? "is-active" : ""}`}
-                      aria-pressed={active}
-                      disabled={count === 0 && !active}
-                      onClick={() =>
-                        choose(active ? chosen.filter((t) => t !== tag) : [...chosen, tag])
-                      }
-                    >
-                      <span>{tag}</span>
-                      <span>{count}</span>
-                    </button>
-                  );
-                })}
-              </fieldset>
+            {["", ...CATEGORIES].map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={`play-category-rail-pill ${chosen === category ? "is-active" : ""}`}
+                aria-pressed={chosen === category}
+                onClick={() => choose(category)}
+              >
+                <span>{category || "All"}</span>
+                <span>
+                  {category ? cards.filter((card) => inCategory(card.slug, category)).length : cards.length}
+                </span>
+              </button>
             ))}
           </div>
         </aside>
@@ -150,14 +123,6 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               </Link>
             ))}
           </div>
-          {shown.length === 0 && (
-            <p className="work-empty">
-              No project has all of these.{" "}
-              <button type="button" onClick={() => choose([])}>
-                Clear filters
-              </button>
-            </p>
-          )}
         </div>
       </div>
     </>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PROJECTS, SELECTED_FEATURED } from "@/lib/projects";
+import { PROJECTS } from "@/lib/projects";
+import { PROJECT_ORDER } from "@/lib/project-filters";
 import { HeaderPreview } from "@/components/HeaderPreview";
 import { WorkBrowser } from "./WorkBrowser";
 
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
     "Product, service, and system design for AI-enabled futures by Julian Zhu.",
 };
 
-const ORDER = [...SELECTED_FEATURED, ...PROJECTS.filter((p) => !SELECTED_FEATURED.includes(p))];
+const rank = (slug: string) => (PROJECT_ORDER.includes(slug) ? PROJECT_ORDER.indexOf(slug) : PROJECT_ORDER.length);
+const ORDER = [...PROJECTS].sort((a, b) => rank(a.slug) - rank(b.slug));
 
 // The cards already show the thumbnail, so the preview uses a video or an image from the case.
 const PREVIEWS = ORDER.map((p) => {
@@ -36,6 +38,7 @@ const COVERS: Record<string, string> = {
   greenmove: "/thumbnails/greenmove.jpg",
   lunacy: "/thumbnails/lunacy-cover.jpg",
   "meta-station": "/thumbnails/meta-station.jpg",
+  "neon-nike": "/thumbnails/neon-nike.jpg",
 };
 
 const CARDS = ORDER.map((p) => ({

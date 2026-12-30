@@ -42,19 +42,20 @@ export const CATEGORY_LABEL: Record<PlayCategory, string> = {
   "motion-and-film": "Motion & Film",
   "product-design": "Product Design",
   photography: "Photography",
-  sound: "Sound",
+  sound: "Audio Visual",
   "ui-ux": "UI · UX",
   "web-design": "Web Design",
   illustration: "Illustration",
 };
 
 export const CATEGORY_ORDER: PlayCategory[] = [
-  "motion-and-film",
-  "interaction-design",
-  "animation-and-video",
   "3d-art",
-  "ui-ux",
   "product-design",
+  "sound",
+  "interaction-design",
+  "motion-and-film",
+  "animation-and-video",
+  "ui-ux",
   "graphic-design",
   "illustration",
   "logo-design",
@@ -65,7 +66,6 @@ export const CATEGORY_ORDER: PlayCategory[] = [
   "fine-art-and-crafts",
   "architecture",
   "fashion",
-  "sound",
 ];
 
 export type PlayKind =
@@ -81,7 +81,8 @@ type GalleryImage = { src: string; width: number; height: number; alt: string };
 export type PlayItem = {
   slug: string;
   name?: string;
-  year: number;
+  // Left out when the real year is not known.
+  year?: number;
   kind: PlayKind;
   category: PlayCategory;
   aspectRatio?: string;
@@ -90,6 +91,8 @@ export type PlayItem = {
   src?: string;
   videoSrc?: string;
   previewVideoSrc?: string;
+  // The opened video plays with its own sound.
+  sound?: boolean;
   embedUrl?: string;
   previewEmbedUrl?: string;
   previewAspectRatio?: string;
@@ -104,6 +107,243 @@ export type PlayItem = {
 
 // ===== Manual overrides — live demos with config that the auto-sync can't infer =====
 const MANUAL: PlayItem[] = [
+  {
+    slug: "3d-fuzzy-magenta",
+    name: "Fuzzy Material Reel",
+    kind: "video",
+    category: "3d-art",
+    aspectRatio: "16/9",
+    chips: ["3D", "Material", "Motion"],
+    description: "Nine fur renders, dissolving slowly into one another in a seamless loop.",
+    videoSrc: "/play/highlights/fuzzy-hair-smooth.mp4",
+    previewVideoSrc: "/play/previews/fuzzy-hair-smooth.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/fuzzy-hair-smooth.jpg",
+  },
+  {
+    slug: "3d-iridescent-wave",
+    name: "Iridescent Wave",
+    kind: "video",
+    category: "3d-art",
+    aspectRatio: "16/9",
+    chips: ["3D", "Motion", "Light"],
+    description: "A luminous abstract wave study prepared as a looping artifact card.",
+    videoSrc: "/play/highlights/iridescent-wave-16x9.mp4",
+    previewVideoSrc: "/play/previews/iridescent-wave-original.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/iridescent-wave-16x9.jpg",
+  },
+  {
+    slug: "digital-taihu",
+    name: "Digital Taihu Stone",
+    kind: "image",
+    category: "3d-art",
+    aspectRatio: "9/16",
+    chips: ["3D", "Material", "Human and AI co-creation"],
+    description: "Scholar stones rebuilt as digital sculpture, in metal and in ice.",
+    src: "/craft/digital-taihu/503.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/digital-taihu/503.jpg", width: 1080, height: 1920, alt: "Digital Taihu stone in translucent blue" },
+      rest: [
+        { src: "/craft/digital-taihu/500.jpg", width: 1080, height: 1920, alt: "Digital Taihu stone in chrome" },
+      ],
+    },
+  },
+  {
+    slug: "poeticform-image-to-3d-probe",
+    name: "Image-to-3D Probe",
+    year: 2024,
+    kind: "video",
+    category: "3d-art",
+    aspectRatio: "3/2",
+    previewAspectRatio: "3/2",
+    chips: ["Image-to-3D", "VoxCraft", "GLB"],
+    description:
+      "An early Poetic Form probe using VoxCraft-style image-to-3D tests and a converted GLB object while texture and mesh tools were emerging.",
+    videoSrc: "/play/highlights/poeticform-image-to-3d-probe.mp4",
+    previewVideoSrc: "/play/previews/poeticform-image-to-3d-probe-original.mp4",
+    thumbnail: "/play/highlights/poeticform-image-to-3d-probe.jpg",
+    project: { name: "Poetic Form", href: "/work/poeticform" },
+  },
+  {
+    slug: "poeticform-aigc-reel",
+    name: "Poetic Form AIGC Reel",
+    year: 2024,
+    kind: "video",
+    category: "3d-art",
+    aspectRatio: "1076/460",
+    previewAspectRatio: "1076/460",
+    chips: ["ComfyUI", "AIGC", "3D Motion"],
+    description:
+      "A short reel from the Poetic Form generation loop: generated poem-sculpture states prepared as a motion artifact.",
+    videoSrc: "/play/highlights/poeticform-aigc-reel-wide.mp4",
+    previewVideoSrc: "/play/highlights/poeticform-aigc-reel-wide.mp4",
+    thumbnail: "/play/highlights/poeticform-aigc-reel-wide.jpg",
+    project: { name: "Poetic Form", href: "/work/poeticform" },
+  },
+  {
+    slug: "demain-day-night",
+    name: "DeMain Day / Night",
+    year: 2022,
+    kind: "video",
+    category: "3d-art",
+    aspectRatio: "4/5",
+    chips: ["3D", "Environment", "Day Night"],
+    description: "A day-to-night loop from the DeMain city environment.",
+    videoSrc: "/play/highlights/demain-day-night.mp4",
+    previewVideoSrc: "/play/previews/demain-day-night-original.mp4",
+    previewAspectRatio: "1080/2340",
+    thumbnail: "/play/highlights/demain-day-night.jpg",
+  },
+  {
+    slug: "synco-e-headband",
+    name: "Synco-E Headband",
+    year: 2024,
+    kind: "image",
+    category: "product-design",
+    aspectRatio: "1600/1068",
+    chips: ["Industrial design", "Wearable", "BCI", "Prototype"],
+    description: "The physical prototype of the Synco-E training headband.",
+    src: "/craft/synco-e/66.jpg",
+    project: { name: "Synco-E", href: "/work/syncoe" },
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/synco-e/66.jpg", width: 1600, height: 1068, alt: "Synco-E headband prototype, side view" },
+      rest: [
+        { src: "/craft/synco-e/63.jpg", width: 1600, height: 1068, alt: "Headband opened" },
+        { src: "/craft/synco-e/64.jpg", width: 1600, height: 1068, alt: "Headband, back view" },
+        { src: "/craft/synco-e/67.jpg", width: 1600, height: 1068, alt: "Headband from above" },
+      ],
+    },
+  },
+  {
+    slug: "mercury-records",
+    name: "Mercury Records",
+    year: 2022,
+    kind: "video",
+    category: "sound",
+    aspectRatio: "1080/604",
+    chips: ["Audio visual", "TouchDesigner", "MIDI", "Real time"],
+    description:
+      "A heart played from a MIDI keyboard. The notes control its veins, its rotation and its glow.",
+    videoSrc: "/play/highlights/mercury-records.mp4",
+    previewVideoSrc: "/play/previews/mercury-records.mp4",
+    sound: true,
+    previewAspectRatio: "1080/604",
+    thumbnail: "/play/highlights/mercury-records.jpg",
+  },
+  {
+    slug: "merry-christmas-mr-lawrence",
+    name: "Merry Christmas, Mr. Lawrence",
+    year: 2022,
+    kind: "image",
+    category: "sound",
+    aspectRatio: "16/9",
+    chips: ["Piano cover", "Music video", "Black and white"],
+    description: "A piano cover and short film of the Ryuichi Sakamoto piece.",
+    src: "/play/seed/photo-silhouette.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/play/seed/photo-silhouette.jpg", width: 1600, height: 900, alt: "Julian at the piano in silhouette" },
+      rest: [
+        { src: "/craft/merry-christmas/piano.jpg", width: 1600, height: 900, alt: "Playing an upright piano" },
+        { src: "/craft/merry-christmas/window.jpg", width: 1600, height: 900, alt: "By the window" },
+        { src: "/craft/merry-christmas/keys.jpg", width: 1600, height: 1200, alt: "A hand on the keys" },
+        { src: "/craft/merry-christmas/river.jpg", width: 1600, height: 900, alt: "Playing by the river" },
+        { src: "/craft/merry-christmas/trees.jpg", width: 1600, height: 900, alt: "Portrait against the trees" },
+        { src: "/play/seed/photo-piano-purple.jpg", width: 1600, height: 1603, alt: "Playing outdoors, in purple" },
+      ],
+    },
+  },
+  {
+    slug: "sprayscape-mr",
+    name: "SprayScape MR",
+    year: 2026,
+    kind: "video",
+    category: "interaction-design",
+    aspectRatio: "16/9",
+    chips: ["MR", "Spatial Archive", "Street Art"],
+    description: "A mixed-reality follow-up for archiving, replaying, and remixing street art in its urban context.",
+    videoSrc: "/play/highlights/sprayscape-mr-16x9.mp4",
+    previewVideoSrc: "/play/previews/sprayscape-mr-original.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/sprayscape-mr-16x9.jpg",
+    project: { name: "SprayScape", href: "/work/sprayscape" },
+  },
+  {
+    slug: "luna-archive-interface",
+    name: "Lunacy Moon Archive",
+    year: 2022,
+    kind: "video",
+    category: "interaction-design",
+    aspectRatio: "4/5",
+    chips: ["Interface", "Archive", "Speculative UI"],
+    description: "A speculative archive interface edited into a product-card loop.",
+    videoSrc: "/play/highlights/archive-interface.mp4",
+    previewEmbedUrl: "https://player.vimeo.com/video/883707048?title=0&byline=0&portrait=0&badge=0&autopause=0",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/archive-interface.jpg",
+    project: { name: "LUNACY", href: "/work/lunacy" },
+  },
+  {
+    slug: "lantern-festival-genai",
+    name: "Lantern Festival GenAI Promo",
+    year: 2024,
+    kind: "video",
+    category: "motion-and-film",
+    aspectRatio: "16/9",
+    chips: ["Commercial", "Runway", "GenAI Video"],
+    description:
+      "An early-state GenAI commercial video workflow for a large-scale Guizhou lantern-festival campaign.",
+    videoSrc: "/play/highlights/lantern-festival-genai-16x9.mp4",
+    previewVideoSrc: "/play/previews/lantern-festival-genai-original.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/lantern-festival-genai-16x9.jpg",
+    project: { name: "Guizhou Lantern Festival GenAI Promo", href: "/work/lantern-festival" },
+  },
+  {
+    slug: "ai-see-motion-study",
+    name: "AISEE",
+    year: 2023,
+    kind: "video",
+    category: "motion-and-film",
+    aspectRatio: "16/9",
+    chips: ["AI Film", "Runway", "48h Sprint"],
+    description:
+      "A 48-hour AI film sprint exploring surreal self-perception through prompt-led image generation, Runway motion, sound, and edit direction.",
+    videoSrc: "/play/highlights/isee-16x9.mp4",
+    previewVideoSrc: "/play/previews/isee-original.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/isee-16x9.jpg",
+  },
+  {
+    slug: "beginning-of-winter",
+    name: "Beginning of Winter",
+    kind: "video",
+    category: "animation-and-video",
+    aspectRatio: "16/9",
+    chips: ["Seasonal", "Motion", "Visual"],
+    description: "A 16:9 seasonal motion loop from the Beginning of Winter study.",
+    videoSrc: "/play/highlights/beginning-of-winter.mp4",
+    previewVideoSrc: "/play/previews/beginning-of-winter-original.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/beginning-of-winter.jpg",
+  },
+  {
+    slug: "scfa-motion-study",
+    name: "SCFA Design Systems",
+    year: 2022,
+    kind: "video",
+    category: "animation-and-video",
+    aspectRatio: "16/9",
+    chips: ["Motion", "3D", "Identity"],
+    description: "A 3D identity motion study.",
+    videoSrc: "/play/highlights/scfa-design-systems-16x9.mp4",
+    previewVideoSrc: "/play/previews/motion-study-10-original.mp4",
+    previewAspectRatio: "16/9",
+    thumbnail: "/play/highlights/scfa-design-systems-16x9.jpg",
+  },
   {
     slug: "design-futures-symposium",
     name: "Design Futures Symposium",
@@ -131,181 +371,17 @@ const MANUAL: PlayItem[] = [
     },
   },
   {
-    slug: "poeticform-aigc-reel",
-    name: "Poetic Form AIGC Reel",
-    year: 2024,
-    kind: "video",
-    category: "3d-art",
-    aspectRatio: "4/5",
-    previewAspectRatio: "1080/1400",
-    chips: ["ComfyUI", "AIGC", "3D Motion"],
-    description:
-      "A short reel from the Poetic Form generation loop: generated poem-sculpture states prepared as a motion artifact.",
-    videoSrc: "/play/highlights/poeticform-aigc-reel.mp4",
-    previewVideoSrc: "/play/previews/poeticform-aigc-reel-original.mp4",
-    thumbnail: "/play/highlights/poeticform-aigc-reel.jpg",
-    project: { name: "Poetic Form", href: "/work/poeticform" },
-  },
-  {
-    slug: "poeticform-image-to-3d-probe",
-    name: "Image-to-3D Probe",
-    year: 2024,
-    kind: "video",
-    category: "3d-art",
-    aspectRatio: "3/2",
-    previewAspectRatio: "3/2",
-    chips: ["Image-to-3D", "VoxCraft", "GLB"],
-    description:
-      "An early Poetic Form probe using VoxCraft-style image-to-3D tests and a converted GLB object while texture and mesh tools were emerging.",
-    videoSrc: "/play/highlights/poeticform-image-to-3d-probe.mp4",
-    previewVideoSrc: "/play/previews/poeticform-image-to-3d-probe-original.mp4",
-    thumbnail: "/play/highlights/poeticform-image-to-3d-probe.jpg",
-    project: { name: "Poetic Form", href: "/work/poeticform" },
-  },
-  {
-    slug: "3d-fuzzy-magenta",
-    name: "Fuzzy Material Reel",
-    year: 2026,
-    kind: "video",
-    category: "3d-art",
-    aspectRatio: "4/5",
-    chips: ["3D", "Material", "Remotion"],
-    description: "A fast-cut Remotion reel from fur material renders.",
-    videoSrc: "/play/highlights/fuzzy-hair-reel.mp4",
-    previewVideoSrc: "/play/previews/fuzzy-hair-reel-16x9.mp4",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/fuzzy-hair-reel.jpg",
-  },
-  {
-    slug: "3d-iridescent-wave",
-    name: "Iridescent Wave",
-    year: 2026,
-    kind: "video",
-    category: "3d-art",
-    aspectRatio: "4/5",
-    chips: ["3D", "Motion", "Light"],
-    description: "A luminous abstract wave study prepared as a looping artifact card.",
-    videoSrc: "/play/highlights/iridescent-wave.mp4",
-    previewVideoSrc: "/play/previews/iridescent-wave-original.mp4",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/iridescent-wave.jpg",
-  },
-  {
     slug: "graphic-bauhaus-letters",
     name: "Bauhaus Letters",
-    year: 2026,
     kind: "video",
     category: "graphic-design",
-    aspectRatio: "4/5",
+    aspectRatio: "16/9",
     chips: ["Graphic", "Motion", "Type"],
-    description: "A geometric black-and-white motion study for the playground wall.",
-    videoSrc: "/play/highlights/name-motion.mp4",
+    description: "A geometric black-and-white motion study of letterforms.",
+    videoSrc: "/play/highlights/name-motion-16x9.mp4",
     previewVideoSrc: "/play/previews/name-motion-original.mp4",
     previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/name-motion.jpg",
-  },
-  {
-    slug: "beginning-of-winter",
-    name: "Beginning of Winter",
-    year: 2026,
-    kind: "video",
-    category: "animation-and-video",
-    aspectRatio: "16/9",
-    chips: ["Seasonal", "Motion", "Visual"],
-    description: "A 16:9 seasonal motion loop from the Beginning of Winter study.",
-    videoSrc: "/play/highlights/beginning-of-winter.mp4",
-    previewVideoSrc: "/play/previews/beginning-of-winter-original.mp4",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/beginning-of-winter.jpg",
-  },
-  {
-    slug: "demain-day-night",
-    name: "DeMain Day / Night",
-    year: 2022,
-    kind: "video",
-    category: "3d-art",
-    aspectRatio: "4/5",
-    chips: ["3D", "Environment", "Day Night"],
-    description: "A day-to-night loop from the DeMain city environment.",
-    videoSrc: "/play/highlights/demain-day-night.mp4",
-    previewVideoSrc: "/play/previews/demain-day-night-original.mp4",
-    previewAspectRatio: "1080/2340",
-    thumbnail: "/play/highlights/demain-day-night.jpg",
-  },
-  {
-    slug: "ai-see-motion-study",
-    name: "AISEE",
-    year: 2023,
-    kind: "video",
-    category: "motion-and-film",
-    aspectRatio: "4/5",
-    chips: ["AI Film", "Runway", "48h Sprint"],
-    description:
-      "A 48-hour AI film sprint exploring surreal self-perception through prompt-led image generation, Runway motion, sound, and edit direction.",
-    videoSrc: "/play/highlights/isee.mp4",
-    previewVideoSrc: "/play/highlights/isee.mp4",
-    previewAspectRatio: "4/5",
-    thumbnail: "/play/highlights/isee.jpg",
-  },
-  {
-    slug: "lantern-festival-genai",
-    name: "Lantern Festival GenAI Promo",
-    year: 2024,
-    kind: "video",
-    category: "motion-and-film",
-    aspectRatio: "4/5",
-    chips: ["Commercial", "Runway", "GenAI Video"],
-    description:
-      "An early-state GenAI commercial video workflow for a large-scale Guizhou lantern-festival campaign.",
-    videoSrc: "/play/highlights/lantern-festival-genai-card.mp4",
-    previewVideoSrc: "/play/previews/lantern-festival-genai-original.mp4",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/lantern-festival-genai.jpg",
-    project: { name: "Guizhou Lantern Festival GenAI Promo", href: "/work/lantern-festival" },
-  },
-  {
-    slug: "luna-archive-interface",
-    name: "Lunacy Moon Archive",
-    year: 2022,
-    kind: "video",
-    category: "interaction-design",
-    aspectRatio: "4/5",
-    chips: ["Interface", "Archive", "Speculative UI"],
-    description: "A speculative archive interface edited into a product-card loop.",
-    videoSrc: "/play/highlights/archive-interface.mp4",
-    previewEmbedUrl: "https://player.vimeo.com/video/883707048?title=0&byline=0&portrait=0&badge=0&autopause=0",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/archive-interface.jpg",
-    project: { name: "LUNACY", href: "/work/lunacy" },
-  },
-  {
-    slug: "scfa-motion-study",
-    name: "SCFA Design Systems",
-    year: 2022,
-    kind: "video",
-    category: "animation-and-video",
-    aspectRatio: "4/5",
-    chips: ["Motion", "3D", "Identity"],
-    description: "A cropped 3D identity motion study prepared for looping cards.",
-    videoSrc: "/play/highlights/motion-study-10.mp4",
-    previewVideoSrc: "/play/previews/motion-study-10-original.mp4",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/motion-study-10.jpg",
-  },
-  {
-    slug: "sprayscape-mr",
-    name: "SprayScape MR",
-    year: 2026,
-    kind: "video",
-    category: "interaction-design",
-    aspectRatio: "4/5",
-    chips: ["MR", "Spatial Archive", "Street Art"],
-    description: "A mixed-reality follow-up for archiving, replaying, and remixing street art in its urban context.",
-    videoSrc: "/play/highlights/sprayscape-mr-card.mp4",
-    previewVideoSrc: "/play/previews/sprayscape-mr-original.mp4",
-    previewAspectRatio: "16/9",
-    thumbnail: "/play/highlights/sprayscape-mr.jpg",
-    project: { name: "SprayScape", href: "/work/sprayscape" },
+    thumbnail: "/play/highlights/name-motion-16x9.jpg",
   },
   {
     slug: "spline-playground",
@@ -333,8 +409,32 @@ type ManifestItem = {
   embedUrl?: string;
   aspectRatio?: string;
   name?: string;
-  year?: number;
 };
+
+// Changes to auto-imported works. The manifest year is the import year, so it is not used.
+const MANIFEST_EDITS: Record<string, Partial<PlayItem>> = {
+  "3d-organic-worm": {
+    name: "Product Design",
+    category: "product-design",
+    chips: ["Product design", "Industrial design", "3D"],
+  },
+  "installation-eyeballs": {
+    chips: ["Installation", "E-textile", "Interactive lighting", "Bioluminescence", "Sculpture"],
+  },
+  "interaction-synth-hands": {
+    project: { name: "Botanictrum", href: "/work/botanictrum" },
+  },
+};
+
+// Kept in the files, not shown on the site.
+const HIDDEN = new Set([
+  "spline-playground",
+  "logo-zhu-mark",
+  "illustration-memoji-avatar",
+  // Both are now part of merry-christmas-mr-lawrence.
+  "photo-silhouette",
+  "photo-piano-purple",
+]);
 
 const manifestItems = (manifest as { items: ManifestItem[] }).items.map(
   (m): PlayItem => ({
@@ -346,7 +446,7 @@ const manifestItems = (manifest as { items: ManifestItem[] }).items.map(
     embedUrl: m.embedUrl,
     aspectRatio: m.aspectRatio,
     name: m.name,
-    year: m.year ?? new Date().getFullYear(),
+    ...MANIFEST_EDITS[m.slug],
   })
 );
 
@@ -356,7 +456,7 @@ const merged = [
   ...manifestItems.filter((m) => !manualSlugs.has(m.slug)),
 ];
 
-export const PLAY_ITEMS: PlayItem[] = merged;
+export const PLAY_ITEMS: PlayItem[] = merged.filter((item) => !HIDDEN.has(item.slug));
 
 export function findPlayItem(slug: string) {
   return PLAY_ITEMS.find((p) => p.slug === slug);

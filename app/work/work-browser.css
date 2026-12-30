@@ -1,59 +1,9 @@
-.work-rail {
-  bottom: 24px;
-}
-/* The title shares its row with the text and the preview, beside the filters. */
+/* The title shares its row with the text and the preview, beside the categories. */
 @media (min-width: 1181px) {
   .play-dashboard-shell:not(.is-rail-collapsed) .work-index-title {
     font-size: clamp(48px, 5vw, 76px);
   }
 }
-.work-rail .play-category-rail-list {
-  gap: 14px;
-}
-.work-rail fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.work-rail legend,
-.work-rail-count {
-  margin-bottom: 8px;
-  color: hsl(var(--muted));
-  font-size: 13px;
-}
-.work-rail-count {
-  display: flex;
-  justify-content: space-between;
-  margin: 0;
-  color: hsl(var(--text));
-}
-.work-rail-count button,
-.work-empty button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.work-rail .play-category-rail-pill {
-  gap: 7px;
-  width: auto;
-  min-height: 29px;
-  padding: 3px 11px;
-  font-size: 13px;
-}
-.work-rail .play-category-rail-pill:disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
 .work-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -97,33 +47,11 @@
   color: hsl(var(--muted));
   font-weight: 400;
 }
-.work-empty {
-  margin: 0;
-  font-size: 17px;
-}
 ::view-transition-group(*) {
   animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* The filters float over the work here, so they need a surface of their own. */
-@media (max-width: 1180px) {
-  .play-dashboard-shell:not(.is-rail-collapsed) .work-rail {
-    top: auto;
-    right: 16px;
-    left: 16px;
-    width: auto;
-    max-width: 460px;
-    max-height: 62svh;
-    padding: 20px 12px 0 20px;
-    border-radius: 24px;
-    background: hsl(var(--bg));
-    box-shadow: 0 0 0 1px hsl(var(--text) / 0.06), 0 18px 60px hsl(var(--text) / 0.24);
-  }
-  .work-rail .play-category-rail-list {
-    max-height: calc(62svh - 20px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .work-tile-media img {
     transition: none;

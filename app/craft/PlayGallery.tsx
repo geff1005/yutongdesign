@@ -581,7 +581,8 @@ function PlayPreviewOverlay({
           <div>
             <div className="play-preview-title">{item.name ?? "Untitled"}</div>
             <div className="play-preview-sub">
-              {CATEGORY_LABEL[item.category]} · {item.year}
+              {CATEGORY_LABEL[item.category]}
+              {item.year ? ` · ${item.year}` : ""}
             </div>
             <div className="play-preview-chips" aria-label="Tags">
               {chips.map((chip) => (
@@ -670,7 +671,7 @@ function PlayTileVisual({
         src={videoSrc}
         poster={item.thumbnail}
         className="play-tile-visual"
-        muted
+        muted={!(mode === "preview" && item.sound)}
         autoPlay={mode === "preview" || isHighlight}
         loop
         playsInline

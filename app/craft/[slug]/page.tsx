@@ -35,7 +35,7 @@ export default async function PlayDetailPage({
   return (
     <main className="play-detail">
       <header className="play-detail-hero">
-        <div className="eyebrow">Crafts · {item.year}</div>
+        <div className="eyebrow">Crafts{item.year ? ` · ${item.year}` : ""}</div>
         <h1 className="play-detail-title">{item.name}</h1>
         {item.chips && item.chips.length > 0 && (
           <div className="play-tile-chips play-detail-chips">
@@ -83,7 +83,7 @@ export default async function PlayDetailPage({
 
       <footer className="case-footer">
         <Link href="/craft" className="case-footer-home">
-          ← All craft
+          ← All crafts
         </Link>
         <Link href="/#home" className="case-footer-email">
           → Home
