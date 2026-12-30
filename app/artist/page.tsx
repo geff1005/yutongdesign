@@ -43,18 +43,15 @@ export default function ArtistPage() {
       <div className="artist-intro">
         <ArtStory paragraphs={ART_STORY} />
         <nav aria-label="On this page">
-          <a href="#painting">Painting</a>
-          <a href="#photography">Photography</a>
           <a href="#installations">Installations</a>
           <a href="#exhibitions">Exhibitions</a>
+          <a href="#photography">Photography</a>
+          <a href="#painting">Painting</a>
           <a href={ARTIST_INSTAGRAM} target="_blank" rel="noopener noreferrer">
             Instagram ↗
           </a>
         </nav>
       </div>
-
-      <WorkGrid id="painting" heading="Painting and drawing" works={PAINTINGS} />
-      <WorkGrid id="photography" heading="Photography" works={PHOTOGRAPHS} />
 
       <section className="artist-section" id="installations">
         <h2>Installations</h2>
@@ -76,6 +73,9 @@ export default function ArtistPage() {
           groups={[{ heading: "Selected", entries: EXHIBITIONS, italic: true }, ...ARTIST_RESUME]}
         />
       </section>
+
+      <WorkGrid id="photography" heading="Photography" works={PHOTOGRAPHS} />
+      <WorkGrid id="painting" heading="Painting and drawing" works={PAINTINGS} />
 
       <footer className="case-footer">
         <Link href="/craft" className="case-footer-home">
