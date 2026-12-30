@@ -226,6 +226,17 @@ export default async function WorkDetailPage({
         </section>
       )}
 
+      {cs?.mosaic && (
+        <section className="case-section">
+          <div className="case-mosaic">
+            {cs.mosaic.map((image) => (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img key={image.src} src={image.src} alt={image.alt} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Impact promoted to a top-prominent block (lead with results) */}
       {cs?.impact && (
         <section className="case-section case-impact-hero">

@@ -43,6 +43,8 @@ export type Project = {
       why: string;
       outcome?: string;
     }[];
+    // Five pictures in one block: a tall one, two wide, two narrow.
+    mosaic?: { src: string; alt: string }[];
     media?: {
       section: 'challenge' | 'research' | 'strategy' | 'implementation' | 'results' | 'lessons' | 'nextSteps';
       src: string;
@@ -422,7 +424,7 @@ export const PROJECTS: Project[] = [
     "cardHeadline": "Guiding safe handover from autonomous driving to tired drivers",
     "description": "L4 Safety Human-Vehicle Co-Driving Cockpit for Fatigue Intervention",
     "researchQuestion": "How can AI-driven systems enhance safety in autonomous driving?",
-    "intro": "A speculative L4 cockpit that treats driver fatigue as a design surface. not a single signal to wake someone up, but a graded handover where the vehicle takes more authority as the driver's attention degrades.",
+    "intro": "A speculative L4 cockpit that treats driver fatigue as a design surface, not a single signal to wake someone up, but a graded handover where the vehicle takes more authority as the driver's attention degrades.",
     "type": "HMI · Experience Design · Product Design",
     "year": 2023,
     "tags": [
@@ -440,7 +442,7 @@ export const PROJECTS: Project[] = [
       "role": "Solo design lead · Sichuan Fine Arts BA · Innovation Product Design",
       "timeline": "Spring to Summer 2023 (~12 weeks)",
       "team": "Solo project, faculty supervised. Comparative experiment ran in a simulated cab with an EAGOLAB sensor set (EEG, ECG, EDA, plus a forward-facing CV camera). Stimulus generators tested across tactile, vibration, and olfactory modules.",
-      "impact": "A speculative L4 cockpit that re-frames driver fatigue as a design surface. not a signal to wake the driver up, but a sequence for handing power back and forth between human and vehicle as attention degrades. The fatigue case is one slice of a larger question about how authority should move between humans and machines as their relative competence shifts.",
+      "impact": "A speculative L4 cockpit that re-frames driver fatigue as a design surface, not a signal to wake the driver up, but a sequence for handing power back and forth between human and vehicle as attention degrades. The fatigue case is one slice of a larger question about how authority should move between humans and machines as their relative competence shifts.",
       "challenge": "Fatigue-related crashes account for around 30% of road accidents and a quarter of fatalities, with millions of incidents per year. The in-vehicle systems being shipped today can detect fatigue and beep. they cannot intervene. As autonomous driving moves toward L4, the design question stops being 'how do we wake a driver up?' and becomes 'how do we hand power back and forth between human and vehicle as the driver's attention degrades?'",
       "research": "Two questions framed the inquiry:\n\n- How do existing fatigue-driving interventions work. olfactory, auditory, visual, tactile. and where do they fail?\n- How can drivers and machines collaborate to reach a shared safety goal, instead of one yelling at the other?\n\nThe literature converges on multimodality and on intervention curves keyed to fatigue level. The Karolinska Sleepiness Scale (KSS) anchors the measurement; the gap is in tying KSS bands to graded automation handovers.",
       "strategy": "Three design commitments anchor the build:\n\n- A fatigue state graph as the spine. Awake → Mild fatigue → Deep fatigue maps to intervention layers, not single triggers.\n- Sensors as a stack, not a single source. EEG, EDA, ECG, eye tracking, and a forward-facing CV camera feed a fused fatigue estimate.\n- Handover as a designed sequence. Active → semi-active → passive transition. the system steadily takes more control as the driver's fatigue band rises, ending in vehicle-led parking when 'deep fatigue' is detected.",
@@ -448,6 +450,13 @@ export const PROJECTS: Project[] = [
       "results": "Three design outputs the project carries:\n\n- A fatigue-graded intervention framework. KSS bands as design surfaces.\n- A tactile-first steering wheel with a foldable handover state.\n- An anti-fatigue DIM dashboard with multimodal sensory layers (audio, vibration, light, scent).\n\nSubmitted to industrial design competitions in 2023; the design language was framed as 'L4 sensory symbiosis space', not 'driver-monitoring product'.",
       "lessons": "Two carry-forwards:\n\n- Designing the handover, not the alarm. The hardest design problem wasn't detecting fatigue. sensors do that. it was choreographing the 30-second window where the system is taking over and the driver still feels like an agent, not a passenger.\n- Sensors are vocabulary, not data. EEG, EDA, eye-tracking each speak a different language about attention. The job was translating between them and surfacing only the parts the driver needed to feel.",
       "nextSteps": "Take the handover-as-choreography frame into other co-driving moments. lane-keeping under low confidence, urban-merge negotiations, valet handoff. The fatigue case is one slice of a larger question about how authority should move between humans and machines as their relative competence shifts.",
+      "mosaic": [
+        { "src": "/work/beatrol/mosaic/cabin.jpg", "alt": "Cabin seen from the back seats" },
+        { "src": "/work/beatrol/mosaic/wheel-extended.jpg", "alt": "Steering wheel extended for the driver" },
+        { "src": "/work/beatrol/mosaic/wheel-folded.jpg", "alt": "Steering wheel folded into the dashboard" },
+        { "src": "/work/beatrol/mosaic/car.jpg", "alt": "Car with the driver door open" },
+        { "src": "/work/beatrol/mosaic/wheel.jpg", "alt": "Steering wheel with a perforated, lit surface" }
+      ],
       "media": [
         {
           "section": "challenge",

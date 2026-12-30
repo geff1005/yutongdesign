@@ -110,8 +110,9 @@ Full registry: `docs/_HUB_REGISTRY.md` and `Design hub/_HUB/REGISTRY.md`. Quick 
 - Sync: retired. Case-study copy is maintained directly in `lib/projects.ts`; do not reintroduce the old Notion sync path without an explicit decision.
 - Routes: `/` home, `/work/[slug]` per-project case study (statically pre-generated), `/craft` (was `/play`, which redirects), `/writing` published papers (`lib/writing.ts`), `/artist` artist page with the artist resume, `/researcher` researcher page (`lib/researcher.ts`)
 - Subdomains: artist.julianz.space and research.julianz.space (also researcher.julianz.space) show `/artist` and `/researcher` at their root through host rules in `next.config.ts`; their other pages redirect to julianz.space
-- `/craft` is the former Playground, renamed only. Yutong wants its layout, motion and content kept as they were, with no intro text under the title. Its header is left aligned like Writing, with a small work preview on the right (`components/HeaderPreview.tsx`).
-- `/artist` is titled Art. The former About page is folded into it, and `/about` redirects there. The menu has no Home link: the avatar leads home.
+- `/craft` is the former Playground, titled Crafts (the address stays `/craft`), with no intro text under the title. Only finished, polished work goes in, linked to its project where it has one. Yutong decides what is added. Its header is left aligned like Writing, with a small work preview on the right (`components/HeaderPreview.tsx`).
+- `/artist` is titled Art. `/about` is a separate page (`lib/about.ts`): the avatar in the menu opens it. The arrow at the top left leads home on every other page.
+- `/work` categories and card order live in `lib/project-filters.ts`.
 - `/artist` content lives in `lib/artist.ts`. One identity, one page, following the Notion Profiles database.
 
 # Per-Project README Convention (NEW)
