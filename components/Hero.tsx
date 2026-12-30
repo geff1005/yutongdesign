@@ -20,7 +20,12 @@ export function Hero() {
 
   useEffect(() => {
     let timeout = 0;
+    let width = window.innerWidth;
     const onResize = () => {
+      // Phones fire resize when the address bar hides on scroll. Only a width
+      // change needs a fresh layout, otherwise the headline replays its intro.
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
       window.clearTimeout(timeout);
       timeout = window.setTimeout(() => {
         setLayoutKey((key) => key + 1);
@@ -66,9 +71,19 @@ export function Hero() {
           {SITE.name} designs for human flourishing.
         </h1>
         <p className="hero-role">
-          {articleForRole(ROLES[roleIdx])}&nbsp;
-          <span key={roleIdx} className="hero-role-word animate-role-fade-in">
-            {ROLES[roleIdx]}
+          <span className="hero-role-slot">
+            {/* Hidden copies keep the slot as wide as the longest role. */}
+            {ROLES.map((role) => (
+              <span key={role} className="hero-role-sizer" aria-hidden>
+                {articleForRole(role)} {role}
+              </span>
+            ))}
+            <span>
+              {articleForRole(ROLES[roleIdx])}{" "}
+              <span key={ROLES[roleIdx]} className="hero-role-word animate-role-fade-in">
+                {ROLES[roleIdx]}
+              </span>
+            </span>
           </span>
           <span>based in</span>
           <span
@@ -77,8 +92,10 @@ export function Hero() {
           >
             <span className="hero-time-dot" aria-hidden />
             <span>London</span>
-            {londonDay && <span>{londonDay}</span>}
-            {londonTime && <time dateTime={londonTime}>{londonTime}</time>}
+            <span style={{ visibility: londonDay ? undefined : "hidden" }}>{londonDay || "MON"}</span>
+            <time dateTime={londonTime || undefined} style={{ visibility: londonTime ? undefined : "hidden" }}>
+              {londonTime || "00:00"}
+            </time>
           </span>
           <span aria-hidden>.</span>
         </p>
