@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArtStory } from "@/components/ArtStory";
+import { ABOUT_STORY } from "@/lib/about";
+import { SITE } from "@/lib/site";
+import "./about.css";
+
+export const metadata: Metadata = {
+  title: "About · Julian Yutong Zhu",
+  description: "Julian Yutong Zhu designs products, makes art and does research in London.",
+};
+
+export default function AboutPage() {
+  return (
+    <main className="about">
+      <h1 className="about-title">About</h1>
+      <div className="about-body">
+        <ArtStory paragraphs={ABOUT_STORY} />
+        <aside>
+          <Image
+            src="/avatar/julian-yutong-zhu-web.webp"
+            alt="Julian Yutong Zhu"
+            width={1600}
+            height={1600}
+            sizes="(max-width: 767px) 50vw, 400px"
+            priority
+          />
+          <nav aria-label="More about Julian">
+            <Link href="/work">Projects</Link>
+            <Link href="/artist">Art</Link>
+            <Link href="/researcher">Research</Link>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              Resume ↗
+            </a>
+            <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+            <a href={SITE.socials.email}>{SITE.email}</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+  );
+}

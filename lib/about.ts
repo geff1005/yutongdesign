@@ -1,0 +1,40 @@
+// About page: what I design and do, in the format of the Art page story.
+// Each highlighted phrase opens the picture behind it.
+import type { StoryParagraph } from "@/lib/artist";
+
+export const ABOUT_STORY: StoryParagraph[] = [
+  [
+    "I design products with AI in them. ",
+    { text: "A canteen app", src: "/artist/story/smataste.jpg", width: 751, height: 900, caption: "SmaTaste, with Sodexo", href: "/work/smataste" },
+    " remembers how you like to eat. ",
+    { text: "Six voices", src: "/home/co-cerebral.jpg", width: 870, height: 800, caption: "Co Cerebral", href: "/work/co-cerebral" },
+    " help a group think a question through.",
+  ],
+  [
+    "I design objects. ",
+    { text: "A cockpit", src: "/thumbnails/beatrol.jpg", width: 1600, height: 1130, caption: "BEATROL", href: "/work/beatrol" },
+    " helps a tired driver take back the wheel. ",
+    { text: "A headset", src: "/press/ida.jpg", width: 1200, height: 675, caption: "Synco-E", href: "/work/syncoe" },
+    " reads brain signals while esports players train.",
+  ],
+  [
+    "I make art. ",
+    { text: "Six sculptures", src: "/artist/story/sculptures.jpg", width: 800, height: 513, caption: "Poetic Form", href: "/work/poeticform" },
+    " grew out of classical Chinese poems.",
+  ],
+  [
+    "I do research. In 2025 I presented ",
+    { text: "a paper", src: "/artist/story/gothenburg.jpg", width: 675, height: 900, caption: "HCI International 2025, Gothenburg", href: "/researcher" },
+    " on speculative design and AI in Gothenburg.",
+  ],
+  [
+    "I bring people together. I made ",
+    { text: "the identity", src: "/craft/symposium/poster.jpg", width: 1600, height: 2240, caption: "Design Futures Symposium 2025", href: "/craft/design-futures-symposium" },
+    " for a symposium at the Royal College of Art, and hosted the day.",
+  ],
+  [
+    "In 2026 ",
+    { text: "The Guardian", src: "/press/guardian-enhanced.webp", width: 2560, height: 1600, caption: "How art school creators are adapting to the age of AI", href: "/press/guardian-ai-art-school" },
+    " featured me in a story about artists and AI.",
+  ],
+];

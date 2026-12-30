@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import type { StoryImage, StoryParagraph } from "@/lib/artist";
+import "./art-story.css";
 
 const GAP = 12;
 const EDGE = 16;

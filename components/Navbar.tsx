@@ -24,7 +24,7 @@ const LINKS: NavLink[] = [
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
 
-// On artist.julianz.space and research.julianz.space, the avatar still leads to the main site.
+// On artist.julianz.space and research.julianz.space, the arrow still leads to the main site.
 function useHomeHref() {
   return useSyncExternalStore(
     () => () => {},
@@ -33,6 +33,22 @@ function useHomeHref() {
         ? "https://julianz.space/#home"
         : "/#home",
     () => "/#home"
+  );
+}
+
+function BackArrow({ href }: { href: string }) {
+  return (
+    <Link className="nav-back" href={href} aria-label="Back to home" style={GLASS_STYLE}>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+        <path
+          d="M16 10H4m5-5-5 5 5 5"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </Link>
   );
 }
 
@@ -114,13 +130,14 @@ export function Navbar() {
     <>
       {/* Desktop pill nav — visible >= 768px */}
       <div className="nav-wrap nav-wrap-desktop">
+        {pathname !== "/" && <BackArrow href={homeHref} />}
         <nav
           ref={navRef}
           className={"nav-pill" + (scrolled ? " scrolled" : "")}
           style={GLASS_STYLE}
         >
           <span ref={glassRef} className="nav-glass" aria-hidden />
-          <a className="nav-logo" href={homeHref} aria-label="Julian Zhu, home">
+          <Link className="nav-logo" href="/about" aria-label="About Julian Zhu">
             <span className="nav-logo-ghost nav-logo-ghost-a" aria-hidden>
               <Image
                 src="/avatar/julian-yutong-zhu-about.webp"
@@ -147,7 +164,7 @@ export function Navbar() {
                 priority
               />
             </span>
-          </a>
+          </Link>
           <span className="nav-divider" />
           {LINKS.map((l) =>
             l.external ? (
@@ -183,7 +200,8 @@ export function Navbar() {
           (scrolled ? " nav-wrap-mobile-scrolled" : "")
         }
       >
-        <a className="nav-logo nav-logo-mobile" href={homeHref} aria-label="Julian Zhu, home">
+        {pathname !== "/" && <BackArrow href={homeHref} />}
+        <Link className="nav-logo nav-logo-mobile" href="/about" aria-label="About Julian Zhu">
           <span className="nav-logo-inner">
             <Image
               src="/avatar/julian-yutong-zhu-nav.webp"
@@ -194,7 +212,7 @@ export function Navbar() {
               priority
             />
           </span>
-        </a>
+        </Link>
         <button
           className="nav-hamburger"
           aria-label={open ? "Close menu" : "Open menu"}

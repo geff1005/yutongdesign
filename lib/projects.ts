@@ -1243,7 +1243,7 @@ export const PROJECTS: Project[] = [
   }
 ];
 
-// Featured 8 for the home Selected Works.
+// The first 8 on the Projects page. The home page picks its own 4 in SelectedWorks.
 // AI/product interface leads first, then platform, spatial, and one AI motion proof.
 export const SELECTED_FEATURED = [
   PROJECTS.find((p) => p.slug === "smataste")!,

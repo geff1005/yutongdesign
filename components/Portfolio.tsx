@@ -1,9 +1,8 @@
 import { Hero } from "./Hero";
-import { EvidenceCards } from "./EvidenceCards";
 import { SelectedWorks } from "./SelectedWorks";
+import { Identities } from "./Identities";
 import { Journal } from "./Journal";
 import { Explorations } from "./Explorations";
-import { ArtistTeaser } from "./ArtistTeaser";
 import { Stats } from "./Stats";
 
 /**
@@ -19,11 +18,10 @@ export function Portfolio() {
   return (
     <>
       <Hero />
-      <EvidenceCards />
       <SelectedWorks />
-      <Journal />
+      <Identities />
       <Explorations />
-      <ArtistTeaser />
+      <Journal />
       <Stats />
     </>
   );

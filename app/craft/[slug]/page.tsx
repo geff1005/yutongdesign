@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -43,12 +44,28 @@ export default async function PlayDetailPage({
                 {c}
               </span>
             ))}
+            {item.project && (
+              <Link href={item.project.href} className="play-tile-chip">
+                {item.project.name} ↗
+              </Link>
+            )}
           </div>
         )}
         {item.description && (
           <p className="play-detail-desc">{item.description}</p>
         )}
       </header>
+
+      {item.gallery && (
+        <section className="play-detail-gallery">
+          <Image {...item.gallery.cover} alt={item.gallery.cover.alt} sizes="(max-width: 700px) 100vw, 900px" priority />
+          <div>
+            {item.gallery.rest.map((image) => (
+              <Image key={image.src} {...image} alt={image.alt} sizes="(max-width: 700px) 50vw, 300px" />
+            ))}
+          </div>
+        </section>
+      )}
 
       {item.splineScene && (
         <section className="play-detail-spline">

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { HeroAsciiField } from "@/components/HeroAsciiField";
 import { SITE } from "@/lib/site";
@@ -83,20 +82,6 @@ export function Hero() {
           </span>
           <span aria-hidden>.</span>
         </p>
-        <div className="hero-ctas">
-          <Link className="btn btn-solid" href="/#work">
-            <span className="btn-gradient-ring" />
-            <span className="btn-inner">
-              See Works <span aria-hidden>→</span>
-            </span>
-          </Link>
-          <a className="btn btn-outline" href={SITE.socials.email}>
-            <span className="btn-gradient-ring" />
-            <span className="btn-inner">
-              Reach out <span aria-hidden>↗</span>
-            </span>
-          </a>
-        </div>
       </div>
 
     </section>

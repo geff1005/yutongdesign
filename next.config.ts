@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
         destination: "/craft/spline-playground",
         permanent: true,
       },
-      { source: "/about", destination: "/artist", permanent: false },
       {
         source: "/co-cerebral",
         destination: "/live/co-cerebral/index.html",

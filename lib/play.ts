@@ -76,6 +76,8 @@ export type PlayKind =
   | "external"
   | "embed";
 
+type GalleryImage = { src: string; width: number; height: number; alt: string };
+
 export type PlayItem = {
   slug: string;
   name?: string;
@@ -92,14 +94,42 @@ export type PlayItem = {
   previewEmbedUrl?: string;
   previewAspectRatio?: string;
   externalUrl?: string;
-  projectHref?: string;
+  // The project this work belongs to. Shown as a tag that opens the project.
+  project?: { name: string; href: string };
   splineScene?: string;
   thumbnail?: string;
   hasDetail?: boolean;
+  gallery?: { cover: GalleryImage; rest: GalleryImage[] };
 };
 
 // ===== Manual overrides — live demos with config that the auto-sync can't infer =====
 const MANUAL: PlayItem[] = [
+  {
+    slug: "design-futures-symposium",
+    name: "Design Futures Symposium",
+    year: 2025,
+    kind: "image",
+    category: "graphic-design",
+    aspectRatio: "5/7",
+    chips: ["Visual identity", "Poster", "Social posts", "Royal College of Art"],
+    description:
+      "Between Past, Present and Futures. Royal College of Art, 19 July 2025. I volunteered as brand designer, host and event facilitator.",
+    src: "/craft/symposium/poster.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/symposium/poster.jpg", width: 1600, height: 2240, alt: "Design Futures Symposium 2025 poster" },
+      rest: [
+        { src: "/craft/symposium/post-date.jpg", width: 1012, height: 1350, alt: "Event date" },
+        { src: "/craft/symposium/post-20.jpg", width: 1012, height: 1350, alt: "20 days to go" },
+        { src: "/craft/symposium/post-10.jpg", width: 1012, height: 1350, alt: "10 days to go" },
+        { src: "/craft/symposium/post-5.jpg", width: 1012, height: 1350, alt: "5 days to go" },
+        { src: "/craft/symposium/post-3.jpg", width: 1012, height: 1350, alt: "3 days to go" },
+        { src: "/craft/symposium/post-2.jpg", width: 1012, height: 1350, alt: "2 days to go" },
+        { src: "/craft/symposium/post-1.jpg", width: 1012, height: 1350, alt: "1 day to go" },
+        { src: "/craft/symposium/post-today.jpg", width: 1012, height: 1350, alt: "Today, join now" },
+      ],
+    },
+  },
   {
     slug: "poeticform-aigc-reel",
     name: "Poetic Form AIGC Reel",
@@ -114,7 +144,7 @@ const MANUAL: PlayItem[] = [
     videoSrc: "/play/highlights/poeticform-aigc-reel.mp4",
     previewVideoSrc: "/play/previews/poeticform-aigc-reel-original.mp4",
     thumbnail: "/play/highlights/poeticform-aigc-reel.jpg",
-    projectHref: "/work/poeticform",
+    project: { name: "Poetic Form", href: "/work/poeticform" },
   },
   {
     slug: "poeticform-image-to-3d-probe",
@@ -130,7 +160,7 @@ const MANUAL: PlayItem[] = [
     videoSrc: "/play/highlights/poeticform-image-to-3d-probe.mp4",
     previewVideoSrc: "/play/previews/poeticform-image-to-3d-probe-original.mp4",
     thumbnail: "/play/highlights/poeticform-image-to-3d-probe.jpg",
-    projectHref: "/work/poeticform",
+    project: { name: "Poetic Form", href: "/work/poeticform" },
   },
   {
     slug: "3d-fuzzy-magenta",
@@ -231,6 +261,7 @@ const MANUAL: PlayItem[] = [
     previewVideoSrc: "/play/previews/lantern-festival-genai-original.mp4",
     previewAspectRatio: "16/9",
     thumbnail: "/play/highlights/lantern-festival-genai.jpg",
+    project: { name: "Guizhou Lantern Festival GenAI Promo", href: "/work/lantern-festival" },
   },
   {
     slug: "luna-archive-interface",
@@ -245,6 +276,7 @@ const MANUAL: PlayItem[] = [
     previewEmbedUrl: "https://player.vimeo.com/video/883707048?title=0&byline=0&portrait=0&badge=0&autopause=0",
     previewAspectRatio: "16/9",
     thumbnail: "/play/highlights/archive-interface.jpg",
+    project: { name: "LUNACY", href: "/work/lunacy" },
   },
   {
     slug: "scfa-motion-study",
@@ -273,6 +305,7 @@ const MANUAL: PlayItem[] = [
     previewVideoSrc: "/play/previews/sprayscape-mr-original.mp4",
     previewAspectRatio: "16/9",
     thumbnail: "/play/highlights/sprayscape-mr.jpg",
+    project: { name: "SprayScape", href: "/work/sprayscape" },
   },
   {
     slug: "spline-playground",

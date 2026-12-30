@@ -587,12 +587,15 @@ function PlayPreviewOverlay({
               {chips.map((chip) => (
                 <span key={chip}>{chip}</span>
               ))}
+              {item.project && (
+                <Link href={item.project.href}>{item.project.name} ↗</Link>
+              )}
             </div>
           </div>
           <div className="play-preview-actions">
             {item.hasDetail && (
               <Link href={`/craft/${item.slug}`} className="play-preview-action">
-                Open interactive ↗
+                {item.splineScene ? "Open interactive" : "Open page"} ↗
               </Link>
             )}
             {item.externalUrl && (
@@ -604,11 +607,6 @@ function PlayPreviewOverlay({
               >
                 Open source ↗
               </a>
-            )}
-            {item.projectHref && (
-              <Link href={item.projectHref} className="play-preview-action">
-                View case ↗
-              </Link>
             )}
           </div>
         </div>
