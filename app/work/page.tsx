@@ -26,12 +26,14 @@ const PREVIEWS = ORDER.map((p) => {
   };
 });
 
-// Some covers are posters full of text, or load from another host. Use a picture from here.
+// Some covers are posters full of text, very large, or on another host. Use these instead.
 const COVERS: Record<string, string> = {
   "wildfire-whispers": "/work/wildfire-whispers/results/52-41--eagle-l3qu39so43cab.jpg",
   botanictrum: "/work/botanictrum/results/20221203151041--eagle-lb87ttrswkaex.jpg",
   syncoe: "/press/ida.jpg",
   sprayscape: "/thumbnails/sprayscape.jpg",
+  bytedance: "/thumbnails/bytedance-cover.jpg",
+  greenmove: "/thumbnails/greenmove.jpg",
   lunacy: "/thumbnails/lunacy-cover.jpg",
   "meta-station": "/thumbnails/meta-station.jpg",
 };
