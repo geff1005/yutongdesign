@@ -1,13 +1,13 @@
 @font-face{font-family:Italiana;src:url(fonts/italiana.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light}
+:root{color-scheme:only light}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{--field:#dcf763;--ink:#15170c;--on:#fff;--pane:rgba(255,255,255,.62);--line:rgba(0,0,0,.2);
   background:var(--field);color:var(--ink);font:17px/1.5 "Inter Tight",system-ui,sans-serif;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;transition:background-color .8s,color .4s;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body[data-role=facts]{--field:#dfe2e6;--ink:#17191c}
 body[data-role=empathy]{--field:#ffcdc9;--ink:#2b0f12}
 body[data-role=optimise]{--field:#ffe473;--ink:#2a1e00}
-body[data-role=critic]{--field:#232428;--ink:#f6f6f7;--on:#17181b;--pane:rgba(255,255,255,.1);--line:rgba(255,255,255,.32);color-scheme:dark}
+body[data-role=critic]{--field:#232428;--ink:#f6f6f7;--on:#17181b;--pane:rgba(255,255,255,.1);--line:rgba(255,255,255,.32);color-scheme:only dark}
 body[data-role=conduct]{--field:#97e9ec;--ink:#04262a}
 button,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}

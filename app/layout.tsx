@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistPixelCircle } from "geist/font/pixel";
 import { Fragment_Mono, Geist, Geist_Mono, Inter } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -73,6 +73,10 @@ export const metadata: Metadata = {
       "Creative Technologist based in London. Featured in The Guardian (2026). Awards: Red Dot, IDA, EUPD.",
     images: ["/thumbnails/co-cerebral.jpg"],
   },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "only light",
 };
 
 export default function RootLayout({

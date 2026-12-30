@@ -37,7 +37,7 @@ export const UPDATES: { date: string; text: string; href?: string; src?: string;
     date: "Jul 2025",
     text: "Facilitated an RCA Executive Education short course.",
     src: "/writing/updates/executive-education.jpg",
-    alt: "Julian facilitating a workshop at the short course",
+    alt: "Julian, right, with the RCA Vice-Chancellor and a colleague at the short course",
   },
   {
     date: "Jun 2025",
