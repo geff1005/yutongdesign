@@ -8,6 +8,7 @@ import {
   type PlayCategory,
   type PlayItem,
 } from "@/lib/play";
+import { AgentButton } from "@/components/AgentButton";
 import { HeaderPreview } from "@/components/HeaderPreview";
 
 type PlayGroup = {
@@ -294,15 +295,11 @@ export function PlayGallery({ groups }: Props) {
 
   return (
     <main className="play-index">
-      <button
-        type="button"
-        className={`play-index-fab ${railCollapsed ? "" : "is-open"}`}
+      <AgentButton
+        open={!railCollapsed}
+        label={railCollapsed ? "Show category index" : "Hide category index"}
         onClick={() => setRailChoice(!railCollapsed)}
-        aria-label={railCollapsed ? "Show category index" : "Hide category index"}
-        aria-expanded={!railCollapsed}
-      >
-        <RailToggleArt mode={railCollapsed ? "index" : "close"} />
-      </button>
+      />
 
       <div
         className={`play-dashboard-shell ${
@@ -464,17 +461,6 @@ function PlayArtifactTile({
         <PlayTileVisual item={item} mode="tile" />
       </div>
     </button>
-  );
-}
-
-function RailToggleArt({ mode }: { mode: "index" | "close" }) {
-  return (
-    <span className="play-rail-toggle-art" data-mode={mode} aria-hidden>
-      <span />
-      <span />
-      <span />
-      <span />
-    </span>
   );
 }
 

@@ -13,28 +13,64 @@ import { CATEGORY_LABEL, PLAY_ITEMS, type PlayItem } from "@/lib/play";
  * perspective rather than through clip-path hacks.
  */
 
-const PLAYGROUND_PREVIEW_SLUGS = [
-  "3d-crystals",
-  "3d-fuzzy-magenta",
-  "3d-organic-worm",
-  "demain-day-night",
-  "photo-blue-spotlight",
-  "beginning-of-winter",
-  "craft-paper-collage",
-  "3d-iridescent-wave",
-  "graphic-book-pixel",
-  "graphic-bauhaus-letters",
+// Works that hold up in the portrait card. `at` keeps the subject in frame,
+// `image` replaces the thumbnail, `motion` plays the clip instead of the still.
+const PLAYGROUND_POOL: { slug: string; at?: string; image?: string; motion?: boolean }[] = [
+  { slug: "3d-fuzzy-magenta", motion: true },
+  { slug: "3d-iridescent-wave", motion: true },
+  { slug: "demain-day-night", motion: true },
+  { slug: "beginning-of-winter", at: "18% 50%" },
+  { slug: "scfa-motion-study", at: "100% 50%", motion: true },
+  { slug: "digital-taihu", at: "50% 0%", image: "/craft/digital-taihu/500.jpg" },
+  { slug: "3d-crystals" },
+  { slug: "3d-organic-green", at: "60% 50%" },
+  { slug: "3d-fuzzy-emerald" },
+  { slug: "mercury-records", at: "98% 50%" },
+  { slug: "merry-christmas-mr-lawrence", at: "34% 50%" },
+  { slug: "botanictrum-film", at: "45% 50%" },
+  { slug: "interaction-synth-hands", at: "100% 50%" },
+  { slug: "lantern-festival-genai", at: "8% 50%" },
+  { slug: "healmove-film", at: "60% 50%" },
+  { slug: "design-futures-symposium" },
+  { slug: "graphic-bauhaus-letters", at: "48% 50%" },
+  { slug: "graphic-bauhaus-exhibit", at: "100% 50%" },
+  { slug: "graphic-nms-sp307" },
+  { slug: "white-deer", at: "72% 50%" },
+  { slug: "portrait-red-blue", at: "45% 50%" },
+  { slug: "illustration-pink-figure", at: "45% 50%" },
+  { slug: "illustration-yellow-black-pop" },
+  { slug: "photo-blue-spotlight" },
+  { slug: "photo-light-painting", at: "55% 50%" },
+  { slug: "photo-moon-figure", at: "70% 50%" },
+  { slug: "craft-paper-collage" },
+  { slug: "craft-blank-canvas" },
+  { slug: "installation-eyeballs", at: "50% 100%" },
 ];
+const CARD_COUNT = 10;
+const MOTION_COUNT = 3;
 
-function previewItems(): PlayItem[] {
-  const bySlug = new Map(PLAY_ITEMS.map((item) => [item.slug, item]));
-  return PLAYGROUND_PREVIEW_SLUGS.map((slug) => bySlug.get(slug)).filter(
-    (item): item is PlayItem => Boolean(item?.thumbnail || item?.videoSrc || item?.src),
-  );
+type Pick = { item: PlayItem; at?: string; image: string; motion: boolean };
+
+function shuffle<T>(list: T[]): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
-function previewAsset(item: PlayItem) {
-  return item.thumbnail ?? item.src ?? "";
+function randomPicks(): Pick[] {
+  const pool = shuffle(
+    PLAYGROUND_POOL.flatMap(({ slug, at, image, motion }) => {
+      const item = PLAY_ITEMS.find((entry) => entry.slug === slug);
+      const still = image ?? item?.thumbnail ?? item?.src;
+      return item && still ? [{ item, at, image: still, motion: Boolean(motion) }] : [];
+    }),
+  );
+  const moving = pool.filter((pick) => pick.motion).slice(0, MOTION_COUNT);
+  const still = pool.filter((pick) => !pick.motion).slice(0, CARD_COUNT - moving.length);
+  return shuffle([...moving, ...still]);
 }
 
 function previewHref(item: PlayItem) {
@@ -42,11 +78,17 @@ function previewHref(item: PlayItem) {
 }
 
 export function Explorations() {
-  const items = previewItems();
+  // Chosen in the browser, so every visit shows a different set.
+  const [items, setItems] = useState<Pick[]>([]);
   const [layoutKey, setLayoutKey] = useState(0);
   const headerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setItems(randomPicks()), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (typeof window.addEventListener !== "function") return;
@@ -218,7 +260,7 @@ export function Explorations() {
 
     const mm = gsap.matchMedia();
     mm.add("(min-width: 768px)", () => setupCarousel(2.5));
-    mm.add("(max-width: 767px)", () => setupCarousel(1.25));
+    mm.add("(max-width: 767px)", () => setupCarousel(0.75));
 
     return () => mm.revert();
   }, [items.length, layoutKey]);
@@ -247,9 +289,8 @@ export function Explorations() {
 
         <div className="playground-cylinder-shell" role="list" ref={stageRef}>
           <div className="playground-cylinder-ring" ref={ringRef}>
-          {items.map((item) => {
+          {items.map(({ item, at, image, motion }) => {
             const label = item.name ?? CATEGORY_LABEL[item.category];
-            const thumb = previewAsset(item);
             const href = previewHref(item);
             return (
               <Link
@@ -259,10 +300,11 @@ export function Explorations() {
                 className="playground-cylinder-card"
                 aria-label={label}
               >
-                {item.kind === "video" && item.videoSrc ? (
+                {motion && item.videoSrc ? (
                   <video
                     src={item.videoSrc}
-                    poster={thumb}
+                    poster={image}
+                    style={{ objectPosition: at }}
                     className="playground-cylinder-img playground-cylinder-video"
                     muted
                     autoPlay
@@ -275,8 +317,9 @@ export function Explorations() {
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={thumb}
+                    src={image}
                     alt=""
+                    style={{ objectPosition: at }}
                     className="playground-cylinder-img"
                     loading="eager"
                   />

@@ -2848,45 +2848,40 @@ section { position: relative; }
   z-index: 90;
   display: grid;
   place-items: center;
-  width: clamp(58px, 6vw, 76px);
-  height: clamp(58px, 6vw, 76px);
-  border: 1px solid rgba(255, 255, 255, 0.68);
+  width: clamp(64px, 6vw, 80px);
+  height: clamp(64px, 6vw, 80px);
+  padding: 0;
+  border: 0;
   border-radius: 999px;
-  background:
-    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.92), transparent 34%),
-    linear-gradient(135deg, rgba(32, 32, 30, 0.86), rgba(32, 32, 30, 0.62)),
-    rgba(18, 18, 16, 0.58);
+  background: transparent;
   color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -18px 30px rgba(0, 0, 0, 0.18),
-    0 18px 54px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
   cursor: pointer;
-  transition: transform 240ms var(--ease-apple),
-              box-shadow 240ms var(--ease-apple),
-              background 240ms var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 240ms var(--ease-apple);
 }
-.play-index-fab.is-open {
-  color: hsl(var(--bg));
-  border-color: rgba(255, 255, 255, 0.44);
-  background:
-    linear-gradient(135deg, rgba(34, 34, 32, 0.84), rgba(34, 34, 32, 0.62)),
-    rgba(20, 20, 18, 0.58);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -18px 30px rgba(0, 0, 0, 0.12),
-    0 22px 64px rgba(0, 0, 0, 0.22);
+/* The drop wobbles past the button's edge, so its canvas is a little larger. */
+.play-index-fab canvas {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.26));
 }
-.play-index-fab:hover,
+.play-index-fab.is-flat {
+  background: #20201e;
+}
+.play-index-fab.is-flat canvas {
+  display: none;
+}
+.play-index-fab:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+.play-index-fab:active {
+  transform: scale(0.94);
+}
 .play-index-fab:focus-visible {
-  transform: translateY(-3px) scale(1.015);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -18px 30px rgba(0, 0, 0, 0.2),
-    0 24px 72px rgba(0, 0, 0, 0.28);
-  outline: none;
+  outline: 2px solid hsl(var(--text));
+  outline-offset: 8px;
 }
 
 .play-dashboard-shell {
@@ -4197,7 +4192,8 @@ section { position: relative; }
 
 /* === Visual playground — Bending Spoons 3D card cylinder === */
 .explorations-arc-section {
-  --play-card-w: 48vw;
+  --play-card-w: 80vw;
+  --play-fade-w: 30vw;
   --play-card-radius: 24px;
   position: relative;
   background: #000;
@@ -4212,48 +4208,21 @@ section { position: relative; }
   content: "";
   position: absolute;
   top: 0;
-  width: 10vw;
+  width: var(--play-fade-w);
   height: 110%;
   pointer-events: none;
   z-index: 8;
+  background-color: #000;
+  -webkit-mask-image: linear-gradient(var(--play-fade-to), #000 0%, #000 12%, rgb(0 0 0 / 0.86) 30%, rgb(0 0 0 / 0.58) 50%, rgb(0 0 0 / 0.28) 70%, rgb(0 0 0 / 0.08) 87%, transparent 100%);
+  mask-image: linear-gradient(var(--play-fade-to), #000 0%, #000 12%, rgb(0 0 0 / 0.86) 30%, rgb(0 0 0 / 0.58) 50%, rgb(0 0 0 / 0.28) 70%, rgb(0 0 0 / 0.08) 87%, transparent 100%);
 }
 .explorations-arc-section::before {
+  --play-fade-to: 90deg;
   left: 0;
-  background-image: linear-gradient(
-    90deg,
-    #000 0%,
-    #000000bc 19%,
-    #0000008a 34%,
-    #00000061 47%,
-    #00000047 56.5%,
-    #00000031 65%,
-    #00000020 73%,
-    #00000013 80.2%,
-    #0000000b 86.1%,
-    #00000005 91%,
-    #00000002 95.2%,
-    #00000001 98.2%,
-    transparent 100%
-  );
 }
 .explorations-arc-section::after {
+  --play-fade-to: 270deg;
   right: 0;
-  background-image: linear-gradient(
-    270deg,
-    #000 0%,
-    #000000bc 19%,
-    #0000008a 34%,
-    #00000061 47%,
-    #00000047 56.5%,
-    #00000031 65%,
-    #00000020 73%,
-    #00000013 80.2%,
-    #0000000b 86.1%,
-    #00000005 91%,
-    #00000002 95.2%,
-    #00000001 98.2%,
-    transparent 100%
-  );
 }
 .explorations-arc-inner {
   max-width: none;
@@ -4386,6 +4355,7 @@ section { position: relative; }
 @media (min-width: 768px) {
   .explorations-arc-section {
     --play-card-w: 24vw;
+    --play-fade-w: 18vw;
     --play-card-radius: 32px;
   }
 }
@@ -4396,6 +4366,7 @@ section { position: relative; }
   }
   .playground-cylinder-shell {
     margin-top: -12px;
+    perspective: 560px;
   }
   .explorations-arc-section .section-heading {
     font-size: clamp(3.2rem, 17vw, 5.6rem);

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { AgentButton } from "@/components/AgentButton";
 import { CATEGORIES, inCategory } from "@/lib/project-filters";
 import "./work-browser.css";
 
@@ -80,20 +81,11 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
 
   return (
     <>
-      <button
-        type="button"
-        className={`play-index-fab ${railCollapsed ? "" : "is-open"}`}
+      <AgentButton
+        open={!railCollapsed}
+        label={railCollapsed ? "Show categories" : "Hide categories"}
         onClick={() => setRailChoice(!railCollapsed)}
-        aria-label={railCollapsed ? "Show categories" : "Hide categories"}
-        aria-expanded={!railCollapsed}
-      >
-        <span className="play-rail-toggle-art" data-mode={railCollapsed ? "index" : "close"} aria-hidden>
-          <span />
-          <span />
-          <span />
-          <span />
-        </span>
-      </button>
+      />
 
       <div className={`play-dashboard-shell ${railCollapsed ? "is-rail-collapsed" : ""}`}>
         <aside
