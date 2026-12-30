@@ -71,7 +71,7 @@ export const EXHIBITIONS: ResumeEntry[] = [
     year: "2024",
     title: "Future Realm: Technology and Art",
     detail:
-      "Poetic Form. Fourth joint exhibition of UESTC and Sichuan Fine Arts Institute, Chengdu",
+      "Poetic Form. Chengdu Art Museum. Fourth joint exhibition of UESTC and Sichuan Fine Arts Institute",
     href: "https://mp.weixin.qq.com/s/-LNiUPaiSlw3VmYyU1HcOA",
   },
   {
