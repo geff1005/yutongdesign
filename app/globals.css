@@ -2858,18 +2858,39 @@ section { position: relative; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform 240ms var(--ease-apple);
+  animation: agent-float 3.6s ease-in-out infinite;
 }
-/* The drop wobbles past the button's edge, so its canvas is a little larger. */
+@keyframes agent-float {
+  50% {
+    translate: 0 -5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-index-fab {
+    animation: none;
+  }
+}
+/* Frosts what is behind the glass, just inside its moving edge. */
+.play-index-fab::before {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(7px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(7px) saturate(190%) brightness(1.08);
+}
+/* The canvas is larger than the button: it also holds the coloured shadow. */
 .play-index-fab canvas {
   position: absolute;
-  inset: -15%;
-  width: 130%;
-  height: 130%;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.26));
+  inset: -30%;
+  width: 160%;
+  height: 160%;
+  pointer-events: none;
 }
 .play-index-fab.is-flat {
   background: #20201e;
 }
+.play-index-fab.is-flat::before,
 .play-index-fab.is-flat canvas {
   display: none;
 }
