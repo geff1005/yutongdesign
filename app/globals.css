@@ -3705,7 +3705,7 @@ section { position: relative; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: center;
+  align-self: baseline;
   margin: 0 0.05em;
   padding: 0.46em 0.7em 0.42em;
   font-family: var(--font-mono);
@@ -3713,7 +3713,7 @@ section { position: relative; }
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.08em;
-  transform: translateY(-0.18em);
+  transform: translateY(-0.72em);
   transition:
     background var(--duration-base) var(--ease-apple),
     border-color var(--duration-base) var(--ease-apple),
@@ -3728,7 +3728,7 @@ section { position: relative; }
   border-color: #f4f4f4;
   color: #0d0d0e;
   letter-spacing: 0.16em;
-  transform: translateY(-0.26em) scale(1.04);
+  transform: translateY(-0.8em) scale(1.04);
   outline: none;
 }
 
