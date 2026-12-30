@@ -38,7 +38,9 @@
 .artist-hero::after {
   position: absolute;
   inset: 50% 0 0;
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.5));
+  background: rgb(0 0 0 / 0.5);
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
   content: "";
 }
 .artist-hero .artist-title {

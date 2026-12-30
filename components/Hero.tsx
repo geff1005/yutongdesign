@@ -66,9 +66,16 @@ export function Hero() {
           {SITE.name} designs for human flourishing.
         </h1>
         <p className="hero-role">
-          {articleForRole(ROLES[roleIdx])}&nbsp;
-          <span key={roleIdx} className="hero-role-word animate-role-fade-in">
-            {ROLES[roleIdx]}
+          <span className="hero-role-slot">
+            {ROLES.map((role, i) => (
+              <span
+                key={role}
+                className={i === roleIdx ? "is-on animate-role-fade-in" : undefined}
+                aria-hidden={i !== roleIdx}
+              >
+                {articleForRole(role)} {role}
+              </span>
+            ))}
           </span>
           <span>based in</span>
           <span
