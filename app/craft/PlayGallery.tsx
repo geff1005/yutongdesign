@@ -324,7 +324,7 @@ export function PlayGallery({ groups }: Props) {
         <div className="play-dashboard-main">
           <header className="play-index-hero">
             <h1 className="play-index-title">
-              Craft
+              Crafts
             </h1>
             <Link href="/artist" className="play-index-link">
               Art page →

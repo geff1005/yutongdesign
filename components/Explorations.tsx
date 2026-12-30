@@ -231,7 +231,7 @@ export function Explorations() {
           ref={headerRef}
         >
           <h2 className="section-heading">
-            Craft
+            Crafts
           </h2>
           <Link
             className="view-all-btn explorations-cta"
@@ -240,7 +240,7 @@ export function Explorations() {
           >
             <span className="btn-gradient-ring" />
             <span className="btn-inner">
-              Enter craft <span aria-hidden>→</span>
+              Enter crafts <span aria-hidden>→</span>
             </span>
           </Link>
         </div>

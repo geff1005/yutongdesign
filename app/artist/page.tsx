@@ -79,7 +79,7 @@ export default function ArtistPage() {
 
       <footer className="case-footer">
         <Link href="/craft" className="case-footer-home">
-          ← Craft
+          ← Crafts
         </Link>
         <a href={SITE.socials.email} className="case-footer-email">
           {SITE.email}

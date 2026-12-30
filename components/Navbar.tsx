@@ -19,7 +19,7 @@ const GLASS_STYLE: React.CSSProperties = {
 type NavLink = { label: string; href: string; external?: boolean };
 const LINKS: NavLink[] = [
   { label: "Project", href: "/work" },
-  { label: "Craft", href: "/craft" },
+  { label: "Crafts", href: "/craft" },
   { label: "Writing", href: "/writing" },
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
@@ -71,7 +71,7 @@ export function Navbar() {
   useEffect(() => {
     const syncActive = () => {
       if (pathname.startsWith("/craft")) {
-        setActive("Craft");
+        setActive("Crafts");
       } else if (pathname.startsWith("/work")) {
         setActive("Project");
       } else if (pathname.startsWith("/writing")) {
@@ -79,7 +79,7 @@ export function Navbar() {
       } else if (pathname !== "/") {
         setActive("");
       } else if (window.location.hash === "#play" || window.location.hash === "#explorations") {
-        setActive("Craft");
+        setActive("Crafts");
       } else if (window.location.hash === "#work") {
         setActive("Project");
       } else {

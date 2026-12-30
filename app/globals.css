@@ -1076,9 +1076,10 @@ section { position: relative; }
   background: hsl(var(--stroke));
 }
 .section-heading {
+  font-family: var(--font-pixel-circle);
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   margin: 0 0 20px;
   font-weight: 400;
 }
@@ -1452,11 +1453,11 @@ section { position: relative; }
 }
 .collab-strip-head h2 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-pixel-circle);
   font-size: clamp(44px, 6vw, 92px);
   line-height: 0.96;
-  font-weight: 800;
-  letter-spacing: -0.06em;
+  font-weight: 400;
+  letter-spacing: 0;
   color: hsl(var(--text));
 }
 .logo-marquee-shell {
@@ -3800,11 +3801,11 @@ section { position: relative; }
   pointer-events: none;
 }
 .press-interview-heading {
-  font-family: var(--font-display);
+  font-family: var(--font-pixel-circle);
   font-size: clamp(36px, 5vw, 67px);
   line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-weight: 400;
+  letter-spacing: 0;
   text-align: center;
   margin: 0;
 }
@@ -4251,7 +4252,7 @@ section { position: relative; }
   font-size: clamp(4rem, 9.4vw, 11.6rem);
   line-height: 0.82;
   margin-bottom: clamp(12px, 1.6vw, 22px);
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   text-wrap: balance;
   position: relative;
   z-index: 8;
@@ -4270,6 +4271,8 @@ section { position: relative; }
   margin-top: 24px;
   min-height: 56px;
   padding-inline: 30px;
+  font-family: var(--font-body);
+  font-size: 15px;
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
@@ -4362,7 +4365,6 @@ section { position: relative; }
 
 /* === Type direction override — Shopify scale + Anam mono signal === */
 .hero-name,
-.section-heading,
 .case-hero-title,
 .work-index-title,
 .play-hero-title,
@@ -4370,8 +4372,7 @@ section { position: relative; }
 .loading-word,
 .contact-title,
 .journal-title,
-.site-footer-brand,
-.explorations-arc-section .section-heading {
+.site-footer-brand {
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 800;
@@ -4379,13 +4380,11 @@ section { position: relative; }
 }
 
 .hero-name em,
-.section-heading em,
 .case-hero-title em,
 .work-index-title em,
 .play-hero-title em,
 .contact-title em,
-.journal-title em,
-.explorations-arc-section .section-heading em {
+.journal-title em {
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 800;
@@ -4420,8 +4419,7 @@ section { position: relative; }
 .case-h2,
 .loading-word,
 .loading-counter,
-.site-footer-brand,
-.explorations-arc-section .section-heading {
+.site-footer-brand {
   font-family: var(--font-display);
   letter-spacing: 0;
 }
