@@ -63,7 +63,7 @@ export default async function PlayDetailPage({
           ) : item.previewEmbedUrl ? (
             <iframe src={item.previewEmbedUrl.replace("&autoplay=1", "")} title={item.name} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
           ) : (
-            <video src={item.previewVideoSrc} poster={item.thumbnail} autoPlay muted loop playsInline />
+            <video src={item.previewVideoSrc} poster={item.thumbnail} controls={item.sound} autoPlay={!item.sound} muted={!item.sound} loop={!item.sound} playsInline />
           )}
           <div>
             {item.gallery.rest.map(({ wide, half, poster, ...image }) => {

@@ -2930,10 +2930,8 @@ section { position: relative; }
 .play-category-rail {
   grid-column: 1;
   position: fixed;
-  left: max(
-    clamp(18px, 3vw, 44px),
-    calc((100vw - var(--play-dashboard-max)) / 2)
-  );
+  /* In line with the back arrow. The list adds 2px of its own. */
+  left: calc(clamp(18px, 3vw, 42px) - 2px);
   top: clamp(96px, 12vh, 136px);
   bottom: calc(env(safe-area-inset-bottom, 0px) + 118px);
   width: min(var(--play-rail-open), 28vw);
@@ -3376,7 +3374,7 @@ section { position: relative; }
   }
   .play-category-rail {
     position: fixed;
-    left: clamp(14px, 3vw, 28px);
+    left: clamp(18px, 3vw, 42px);
     right: auto;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
     top: auto;
@@ -3415,7 +3413,7 @@ section { position: relative; }
     width: 100%;
     min-width: 0;
     min-height: 40px;
-    padding: 9px 14px;
+    padding: 9px 14px 9px 17px;
     font-size: 15px;
   }
 }
@@ -3435,7 +3433,7 @@ section { position: relative; }
   }
   .play-category-rail {
     display: flex;
-    left: 14px;
+    left: 16px;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
     width: min(260px, calc(100vw - 110px));
     max-height: min(62vh, 380px);
@@ -3445,7 +3443,7 @@ section { position: relative; }
   }
   .play-category-rail-pill {
     min-height: 36px;
-    padding: 8px 12px;
+    padding: 8px 12px 8px 15px;
     font-size: 14px;
   }
   .play-category-rail-pill span:last-child {
