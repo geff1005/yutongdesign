@@ -1816,6 +1816,16 @@ section { position: relative; }
 @media (max-width: 900px) {
   .case-hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px 32px; }
 }
+.case-hero-text { grid-template-columns: minmax(0, 820px); max-width: 1300px; padding-bottom: 24px; }
+.case-hero-video {
+  display: block;
+  width: min(1220px, calc(100% - 32px));
+  aspect-ratio: 16 / 9;
+  margin: 24px auto 0;
+  border-radius: 20px;
+  object-fit: cover;
+}
+.case-gallery { width: min(1220px, calc(100% - 32px)); margin: 0 auto; padding-top: 0; }
 .case-hero-eyebrow { margin-bottom: 24px; }
 .case-title {
   font-family: var(--font-display);

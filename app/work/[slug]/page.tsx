@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Spline from "@splinetool/react-spline/next";
@@ -116,8 +117,12 @@ export default async function WorkDetailPage({
 
   return (
     <main className="case-study">
+      {project.heroVideo && (
+        <video className="case-hero-video" {...project.heroVideo} autoPlay muted loop playsInline />
+      )}
+
       {/* Hero */}
-      <header className="case-hero">
+      <header className={project.heroVideo ? "case-hero case-hero-text" : "case-hero"}>
         <div className="case-hero-inner">
           {project.award && (
             <div className="case-award-chip">
@@ -148,14 +153,16 @@ export default async function WorkDetailPage({
             </a>
           )}
         </div>
-        <div className="case-hero-image-wrap">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.thumbnail}
-            alt={project.title}
-            className="case-hero-image"
-          />
-        </div>
+        {!project.heroVideo && (
+          <div className="case-hero-image-wrap">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.thumbnail}
+              alt={project.title}
+              className="case-hero-image"
+            />
+          </div>
+        )}
       </header>
 
       {/* Live-demo Spline as hero (when present) — top-prominent */}
@@ -274,6 +281,26 @@ export default async function WorkDetailPage({
               allowFullScreen
               title={`${project.title} video`}
             />
+          </div>
+        </section>
+      )}
+
+      {cs?.film && (
+        <video className="case-hero-video" {...cs.film} controls playsInline preload="none" />
+      )}
+
+      {cs?.gallery && (
+        <section className="play-detail-gallery case-gallery">
+          <div>
+            {cs.gallery.map(({ wide, half, ...image }) => (
+              <Image
+                key={image.src}
+                {...image}
+                alt={image.alt}
+                style={wide ? { gridColumn: "1 / -1" } : half ? { gridColumn: "span 2" } : undefined}
+                sizes={wide ? "(max-width: 1240px) 100vw, 1220px" : half ? "(max-width: 1240px) 100vw, 610px" : "(max-width: 700px) 50vw, 300px"}
+              />
+            ))}
           </div>
         </section>
       )}

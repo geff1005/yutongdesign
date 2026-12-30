@@ -287,9 +287,9 @@ const MANUAL: PlayItem[] = [
     name: "BEATROL Steering Wheel",
     year: 2023,
     kind: "video",
-    category: "product-design",
+    category: "interaction-design",
     aspectRatio: "16/9",
-    chips: ["Industrial design", "Automotive", "Fatigue detection"],
+    chips: ["Product design", "Automotive", "Fatigue detection"],
     description: "A steering wheel that notices a tired driver and answers through touch.",
     videoSrc: "/play/highlights/beatrol-wheel.mp4",
     previewVideoSrc: "/play/previews/beatrol-film.mp4",
@@ -517,9 +517,11 @@ const MANUAL: PlayItem[] = [
     kind: "video",
     category: "motion-and-film",
     aspectRatio: "16/9",
-    chips: ["UI motion", "HarmonyOS theme"],
+    chips: ["UI motion", "Phone theme"],
     description: "The phone theme in motion, from lock screen to icons.",
     videoSrc: "/play/highlights/meta-station-film.mp4",
+    previewVideoSrc: "/play/previews/meta-station-film.mp4",
+    sound: true,
     previewAspectRatio: "16/9",
     thumbnail: "/play/highlights/meta-station-film.jpg",
     project: { name: "Meta Station", href: "/work/meta-station" },
@@ -665,6 +667,24 @@ const MANUAL: PlayItem[] = [
     },
   },
   {
+    slug: "entrance-exam-works",
+    name: "Entrance Exam Works",
+    year: 2019,
+    kind: "image",
+    category: "fine-art-and-crafts",
+    aspectRatio: "7/10",
+    chips: ["Marker", "Painting", "Poster"],
+    src: "/craft/exam-works/doping.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/exam-works/doping.jpg", width: 1400, height: 2000, alt: "Doping, marker poster, August 2019" },
+      rest: [
+        { src: "/craft/exam-works/neighbours.jpg", width: 1400, height: 2000, alt: "Neighbours, marker poster, August 2019", half: true },
+        { src: "/craft/exam-works/fruit-stall.jpg", width: 1200, height: 1600, alt: "Fruit stall, entrance exam study, 2019", half: true },
+      ],
+    },
+  },
+  {
     slug: "fang-lijun-nft",
     name: "Fang Lijun NFT",
     year: 2022,
@@ -786,7 +806,8 @@ const manualSlugs = new Set(MANUAL.map((m) => m.slug));
 const merged = [
   ...MANUAL,
   ...manifestItems.filter((m) => !manualSlugs.has(m.slug)),
-];
+  // Earliest work, so it closes the page.
+].sort((a, b) => Number(a.slug === "entrance-exam-works") - Number(b.slug === "entrance-exam-works"));
 
 export const PLAY_ITEMS: PlayItem[] = merged.filter((item) => !HIDDEN.has(item.slug));
 
