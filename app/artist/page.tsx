@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArtStory } from "@/components/ArtStory";
 import { ResumeGroups } from "@/components/ResumeGroups";
 import {
+  ART_STORY,
   ARTIST_INSTAGRAM,
   ARTIST_REEL,
   ARTIST_RESUME,
@@ -39,7 +41,7 @@ export default function ArtistPage() {
       </header>
 
       <div className="artist-intro">
-        <p>{ARTIST_STATEMENT}</p>
+        <ArtStory paragraphs={ART_STORY} />
         <nav aria-label="On this page">
           <a href="#painting">Painting</a>
           <a href="#photography">Photography</a>

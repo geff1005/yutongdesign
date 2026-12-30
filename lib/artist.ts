@@ -15,9 +15,70 @@ export type ResumeEntry = {
   href?: string;
 };
 
-// TODO: open with "I have studied art since <year>." once Julian confirms the year.
 export const ARTIST_STATEMENT =
   "I paint, take photographs and build installations with computers.";
+
+export type StoryImage = {
+  text: string;
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+  href?: string;
+};
+export type StoryParagraph = (string | StoryImage)[];
+
+// How the work came about, from exam training to London. Each highlighted
+// phrase opens the picture behind it, so only add a phrase that has one.
+export const ART_STORY: StoryParagraph[] = [
+  [
+    "In high school I trained for China's art school entrance exams. I learned to draw in ",
+    { text: "a studio", src: "/artist/story/studio.jpg", width: 800, height: 853, caption: "The studio, July 2019" },
+    " full of easels, and painted ",
+    { text: "fruit stalls", src: "/artist/story/fruit-stall.jpg", width: 675, height: 900, caption: "Fruit stall, entrance exam study, 2019" },
+    ".",
+  ],
+  [
+    "I passed, and went to Sichuan Fine Arts Institute in Chongqing. I painted ",
+    { text: "a lake", src: "/artist/story/lake.jpg", width: 800, height: 507, caption: "Reflections on a lake, painted from life, 2021" },
+    " from life and made ",
+    { text: "a seal", src: "/artist/story/seal.jpg", width: 800, height: 871, caption: "Seal with my name, 2021" },
+    " with my name on it.",
+  ],
+  [
+    "My degree was digital media, so the next tools were software. I wrote ",
+    { text: "code that draws", src: "/artist/story/code.jpg", width: 800, height: 800, caption: "Drawing made with Processing, 2021" },
+    " and built ",
+    { text: "a wire frame", src: "/artist/story/wire-frame.jpg", width: 800, height: 713, caption: "Wire structure, 2021" },
+    " big enough to wear.",
+  ],
+  [
+    "Then I learned design thinking, and the work began to answer people. ",
+    { text: "Projected fire", src: "/artist/story/wildfire.jpg", width: 800, height: 450, caption: "Wildfire Whispers", href: "/work/wildfire-whispers" },
+    " follows a visitor's hand. ",
+    { text: "Living plants", src: "/artist/story/plants.jpg", width: 800, height: 600, caption: "Botanictrum", href: "/work/botanictrum" },
+    " light up a panel.",
+  ],
+  [
+    "In 2023 I spoke at ",
+    { text: "Cumulus", src: "/artist/story/cumulus.jpg", width: 800, height: 533, caption: "Cumulus conference, Chongqing, November 2023", href: "/writing" },
+    ", an international design conference. In 2024 I graduated with ",
+    { text: "six sculptures", src: "/artist/story/sculptures.jpg", width: 800, height: 513, caption: "Poetic Form, graduation exhibition, 2024", href: "/work/poeticform" },
+    " made from classical poems with AI. That summer they went on to ",
+    { text: "Chengdu", src: "/artist/story/museum.jpg", width: 600, height: 900, caption: "Poetic Form, second exhibition, Chengdu, 2024", href: "/work/poeticform" },
+    ".",
+  ],
+  [
+    "Then I moved to London, to study Design Futures at the Royal College of Art. I designed ",
+    { text: "a canteen", src: "/artist/story/smataste.jpg", width: 751, height: 900, caption: "SmaTaste, with Sodexo, 2025", href: "/work/smataste" },
+    " that remembers your taste, asked how AI could help ",
+    { text: "people think", src: "/artist/story/co-cerebral.jpg", width: 675, height: 900, caption: "Co-Cerebral, 2025", href: "/work/co-cerebral" },
+    " together, and presented my research in ",
+    { text: "Gothenburg", src: "/artist/story/gothenburg.jpg", width: 675, height: 900, caption: "HCI International, Gothenburg, June 2025", href: "/writing" },
+    ".",
+  ],
+  ["Art, design and technology are one practice now. " + ARTIST_STATEMENT],
+];
 
 // The first screen: a muted, looping cut of interactive works, paintings, photographs and installations.
 export const ARTIST_REEL = {
