@@ -11,11 +11,21 @@ export type HeaderPreviewItem = {
   href?: string;
 };
 
+export type HeaderPreviewReel = { name: string; src: string; loop: string; film: string };
+
 // Small preview beside an index title. It shows the work under the pointer
-// (any element with data-slug) and steps through the list when nothing is.
-export function HeaderPreview({ items }: { items: HeaderPreviewItem[] }) {
+// (any element with data-slug). When nothing is, it steps through the list, or
+// loops the reel if there is one. The reel opens large, with sound.
+export function HeaderPreview({ items, reel }: { items: HeaderPreviewItem[]; reel?: HeaderPreviewReel }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [slug, setSlug] = useState(items[0]?.slug);
+  const dialog = useRef<HTMLDialogElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const [slug, setSlug] = useState(reel ? "" : items[0]?.slug);
+  const hasReel = Boolean(reel);
+
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+  }, [open]);
 
   useEffect(() => {
     let hovering = false;
@@ -28,8 +38,10 @@ export function HeaderPreview({ items }: { items: HeaderPreviewItem[] }) {
       const hovered = event.target.closest<HTMLElement>("[data-slug]")?.dataset.slug;
       hovering = Boolean(hovered);
       if (hovered && items.some((item) => item.slug === hovered)) setSlug(hovered);
+      else if (hasReel) setSlug("");
     };
     document.addEventListener("pointerover", onPointerOver);
+    if (hasReel) return () => document.removeEventListener("pointerover", onPointerOver);
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setInterval(() => {
@@ -46,9 +58,33 @@ export function HeaderPreview({ items }: { items: HeaderPreviewItem[] }) {
       document.removeEventListener("pointerover", onPointerOver);
       window.clearInterval(timer);
     };
-  }, [items]);
+  }, [items, hasReel]);
 
   const item = items.find((entry) => entry.slug === slug);
+  if (reel && !item) {
+    return (
+      <div ref={ref} className="header-preview">
+        <button type="button" onClick={() => setOpen(true)} aria-label={`Play ${reel.name} with sound`}>
+          <video src={reel.loop} poster={reel.src} muted autoPlay loop playsInline />
+          <span className="header-preview-name">{reel.name}</span>
+        </button>
+        {open && (
+          <dialog
+            ref={dialog}
+            className="header-preview-dialog"
+            aria-label={reel.name}
+            onClose={() => setOpen(false)}
+            onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
+          >
+            <video src={reel.film} poster={reel.src} controls autoPlay playsInline />
+            <button type="button" onClick={() => dialog.current?.close()} aria-label="Close">
+              ×
+            </button>
+          </dialog>
+        )}
+      </div>
+    );
+  }
   if (!item) return null;
 
   const media = (

@@ -27,6 +27,14 @@ const CARDS = ORDER.map((p) => ({
 
 const PREVIEWS = CARDS.map(({ slug, title, src, video, href }) => ({ slug, name: title, src, video, href }));
 
+// What the header preview shows while no project is under the pointer.
+const REEL = {
+  name: "Skills reel",
+  src: "/work/reel/skills-reel.jpg",
+  loop: "/work/reel/skills-reel-loop.mp4",
+  film: "/work/reel/skills-reel.mp4",
+};
+
 export default function WorkIndexPage() {
   return (
     <main className="play-index">
@@ -46,7 +54,7 @@ export default function WorkIndexPage() {
                 systems.
               </p>
             </div>
-            <HeaderPreview items={PREVIEWS} />
+            <HeaderPreview items={PREVIEWS} reel={REEL} />
           </header>
         }
       />
