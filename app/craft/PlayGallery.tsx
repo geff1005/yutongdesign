@@ -222,7 +222,8 @@ export function PlayGallery({ groups }: Props) {
         revealSlugs(enteringSlugs, 0);
         enteringCards.forEach((card) => observer.unobserve(card));
       },
-      { rootMargin: "0px 0px 140% 0px", threshold: 0.01 }
+      // The large top margin also reveals cards that a jump to the end skipped.
+      { rootMargin: "100000px 0px 140% 0px", threshold: 0.01 }
     );
 
     cards.forEach((card) => observer.observe(card));
@@ -428,7 +429,9 @@ function PlayArtifactTile({
           : columnIndex === 1
             ? 0
             : 350;
-  const entryY = isRailOpen ? 120 + rowIndex * 28 : 300 + rowIndex * 100;
+  // Capped: lower rows would otherwise start so far down that they never come into view.
+  const entryRow = Math.min(rowIndex, 3);
+  const entryY = isRailOpen ? 120 + entryRow * 28 : 300 + entryRow * 100;
   const entryScale = isRailOpen ? 1.08 : 1.5;
   const entryDuration = isRailOpen
     ? 760 + ((columnIndex + rowIndex) % 3) * 90
@@ -449,7 +452,7 @@ function PlayArtifactTile({
           "--entry-x": `${entryX}px`,
           "--entry-y": `${entryY}px`,
           "--entry-scale": entryScale,
-          "--entry-delay": `${columnIndex * 32 + rowIndex * 16}ms`,
+          "--entry-delay": `${columnIndex * 32 + entryRow * 16}ms`,
           "--entry-duration": `${entryDuration}ms`,
           "--reveal-delay": `${revealDelay ?? 0}ms`,
           "--play-card-aspect": aspect,
