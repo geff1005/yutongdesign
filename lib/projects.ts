@@ -15,6 +15,7 @@ export type Project = {
   heroVideo?: { src: string; poster: string };
   pdfUrl?: string;
   liveUrl?: string;
+  liveLabel?: string;
   award?: string;
   splineEmbeds?: { url: string; caption?: string; section?: 'research' | 'strategy' | 'implementation' | 'results'; emphasis?: 'live-demo' | 'panoramic' }[];
   figmaEmbeds?: { url: string; caption?: string; viewport: 'mobile' | 'desktop'; audience?: 'diner' | 'kitchen' | 'general' }[];
@@ -48,7 +49,6 @@ export type Project = {
     // Five pictures in one block: a tall one, two wide, two narrow.
     mosaic?: { src: string; alt: string }[];
     film?: { src: string; poster: string };
-    gallery?: { src: string; alt: string; width: number; height: number; wide?: boolean; half?: boolean }[];
     media?: {
       section: 'challenge' | 'research' | 'strategy' | 'implementation' | 'results' | 'lessons' | 'nextSteps';
       src: string;
@@ -920,7 +920,8 @@ export const PROJECTS: Project[] = [
     "title": "HUAWEI Meta Station",
     "cardHeadline": "Turning the lock screen into an interactive social space",
     "description": "A phone theme with a lock screen you can turn, light and dark modes, and one set of icons.",
-    "intro": "Press and hold the lock screen and a small 3D city turns. When it stops, the time appears. The same city carries the wallpapers, the icons and the system screens, by day and after dark. Made in the HUAWEI Cloud Image Studio workshop.",
+    "researchQuestion": "Will the metaverse be the future of online network and remote work?",
+    "intro": "Meta Station is a phone theme that treats the lock screen as a small social place rather than a utility tile. Press and hold the screen and a 3D city turns. Made in the HUAWEI Cloud Image Studio workshop.",
     "type": "Phone Theme",
     "year": 2022,
     "tags": [
@@ -933,22 +934,78 @@ export const PROJECTS: Project[] = [
     "featured": true,
     "thumbnail": "https://framerusercontent.com/images/q1KWuBoFjXN9Sdr3v9JbwL5QQW0.png",
     "heroVideo": { "src": "/play/previews/meta-station-lock-screen.mp4", "poster": "/play/highlights/meta-station-lock-screen.jpg" },
+    "liveUrl": "/live/meta-station-fold/index.html",
+    "liveLabel": "Try it on a foldable iPhone",
     "href": "/work/meta-station",
     "caseStudy": {
       "role": "Co-designer",
       "timeline": "Nov 2021 to May 2022",
-      "team": "Team of two",
+      "team": "Team of two, with Mu Haiyang",
+      "impact": "A theme package that translated the virtual social space brief into a coherent phone surface: a low-poly 3D world, day and night states, press-triggered scene motion, several wallpapers, and matching icon and weather language.",
       "film": { "src": "/play/previews/meta-station-film.mp4", "poster": "/play/previews/meta-station-film.jpg" },
-      "gallery": [
-        { "src": "/craft/meta-station/day.jpg", "width": 1600, "height": 900, "alt": "The Meta Station city by day", "wide": true },
-        { "src": "/craft/meta-station/modes.jpg", "width": 1600, "height": 1131, "alt": "Day and night versions of the theme on two phones", "half": true },
-        { "src": "/craft/meta-station/home.jpg", "width": 1600, "height": 1131, "alt": "Home screen and side screen", "half": true },
-        { "src": "/craft/meta-station/icons.jpg", "width": 1600, "height": 900, "alt": "The 51 icons of the theme", "wide": true },
-        { "src": "/craft/meta-station/tower.jpg", "width": 1000, "height": 1000, "alt": "The tower under its ring of light" },
-        { "src": "/craft/meta-station/beacon.jpg", "width": 1000, "height": 1000, "alt": "Beacon in front of the station" },
-        { "src": "/craft/meta-station/glass.jpg", "width": 1000, "height": 1000, "alt": "Curved glass at the station" },
-        { "src": "/craft/meta-station/dome.jpg", "width": 1000, "height": 1000, "alt": "White tower from above" },
-        { "src": "/craft/meta-station/night.jpg", "width": 1600, "height": 900, "alt": "The Meta Station city at night", "wide": true }
+      "challenge": "During the pandemic, online work and social life became normal, but mobile lock screens still behaved like static skins: glanceable, decorative, and quickly dismissed. The original concept brief framed Meta Station around rising demand for online social spaces and the coming overlap between physical life and virtual worlds.\n\nThe design question became: how can a phone theme make the front door of the phone feel like a small virtual social space, without turning a lightweight lock screen into a heavy app?",
+      "research": "Style direction: bright 3D tones, virtual social life, techno style, and a fusion of flat and 3D effects. Target group: people aged 21 to 26 who pursue new concepts, have a strong interest in virtual reality, and like immersive experience.\n\nThe design philosophy was to use the idea of the metaverse to attract people, give them an immersive view, and focus on fun.",
+      "strategy": "Three commitments shaped the work. The first was treating the lock screen as a front door rather than a doormat: somewhere the user could press to reveal a small anecdote, swipe sideways to look around the scene, and discover hidden eggs in the map.\n\nThe second was making the scene aware of time. The same city shifts colour, light, and mood between morning and night, while keeping its architecture intact, so it reads as one place living through a day rather than two unrelated palettes.\n\nThe third was speaking a single visual language across every surface. City, desktop, weather widgets, and icons all sit inside the same low-poly grammar, so the theme feels like one inhabited world.",
+      "implementation": "The work covered three connected pieces: building the 3D scene, designing the UI theme, and defining the lock screen interaction. Out the other end came the city, several wallpapers, a day and night transition, 51 icons, and a weather icon family that sits inside the same visual world.\n\nThe lock screen interaction reads like a short sequence. When the screen is pressed, a rotating panorama of the city appears. When released, the view returns to the city centre. The user can swipe left or right to move the camera and find hidden eggs in the map.",
+      "results": "One coherent world across the phone. The final package bundles the UI theme, the lock screen interaction, the 3D scene, day and night mode, several wallpapers, the icons, and watch faces.",
+      "lessons": "Two ideas carry forward from this project. The first is that a theme is a tiny game world rather than a skin. Once the lock screen has anecdotes, a swipeable point of view, and hidden details, it stops being decoration and becomes a place users return to between tasks. The second is that time itself can be a design surface. Day and night is not only a palette switch but an opportunity to give the theme a life cycle that maps to the rhythm of the user's day.",
+      "nextSteps": "Bring the same scene-as-place pattern to other screens. The first step is a foldable phone, where opening the hinge turns the city and widens the view. It is a new concept demo from December 2026, and you can try it from the top of this page.",
+      "media": [
+        {
+          "section": "challenge",
+          "src": "/work/meta-station/portfolio/01-overview.jpg",
+          "caption": "Original concept board: the city, the press interaction, day and night mode, wallpapers, and weather icons."
+        },
+        {
+          "section": "strategy",
+          "src": "/craft/meta-station/day.jpg",
+          "caption": "The city by day."
+        },
+        {
+          "section": "strategy",
+          "src": "/craft/meta-station/night.jpg",
+          "caption": "The same city at night."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/meta-station/portfolio/02-screens-and-icons.jpg",
+          "caption": "System screens, watch face, and the 3D icons."
+        },
+        {
+          "section": "implementation",
+          "src": "/craft/meta-station/icons.jpg",
+          "caption": "The 51 icons of the theme."
+        },
+        {
+          "section": "results",
+          "src": "/craft/meta-station/modes.jpg",
+          "caption": "Day and night versions on two phones."
+        },
+        {
+          "section": "results",
+          "src": "/craft/meta-station/home.jpg",
+          "caption": "Home screen and side screen."
+        }
+      ],
+      "designQuestions": [
+        "How might a lock screen become a tiny world instead of a static wallpaper?",
+        "How can day and night states communicate a system mood without adding interaction complexity?"
+      ],
+      "keyDecisions": [
+        {
+          "title": "Build a world, not a wallpaper",
+          "problem": "A static lock screen image can be visually rich, but it does not make the phone feel responsive to time and context.",
+          "decision": "We designed Meta Station as a miniature spatial scene with day and night states.",
+          "why": "A world model gives the interface a sense of continuity while staying lightweight enough for a phone surface.",
+          "outcome": "The concept feels more like an ambient system identity than a decorative background."
+        },
+        {
+          "title": "Use state change as the motion story",
+          "problem": "Extra interactions would make the lock screen concept feel heavy and less realistic for the platform.",
+          "decision": "We focused the motion language on transitions between environmental states.",
+          "why": "Time-based change is understandable, glanceable, and aligned with how people already read a lock screen.",
+          "outcome": "The film and the lock screen demo communicate the concept quickly without needing a full app flow."
+        }
       ]
     }
   },

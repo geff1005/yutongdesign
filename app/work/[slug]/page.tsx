@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Spline from "@splinetool/react-spline/next";
@@ -139,7 +138,7 @@ export default async function WorkDetailPage({
           {project.intro && <p className="case-intro">{project.intro}</p>}
           {project.liveUrl && (
             <a className="case-pdf-link" href={project.liveUrl}>
-              Try the working demo
+              {project.liveLabel ?? "Try the working demo"}
             </a>
           )}
           {project.pdfUrl && (
@@ -287,22 +286,6 @@ export default async function WorkDetailPage({
 
       {cs?.film && (
         <video className="case-hero-video" {...cs.film} controls playsInline preload="none" />
-      )}
-
-      {cs?.gallery && (
-        <section className="play-detail-gallery case-gallery">
-          <div>
-            {cs.gallery.map(({ wide, half, ...image }) => (
-              <Image
-                key={image.src}
-                {...image}
-                alt={image.alt}
-                style={wide ? { gridColumn: "1 / -1" } : half ? { gridColumn: "span 2" } : undefined}
-                sizes={wide ? "(max-width: 1240px) 100vw, 1220px" : half ? "(max-width: 1240px) 100vw, 610px" : "(max-width: 700px) 50vw, 300px"}
-              />
-            ))}
-          </div>
-        </section>
       )}
 
       {cs?.modelProbe && (

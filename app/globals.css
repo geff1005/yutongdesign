@@ -1825,7 +1825,6 @@ section { position: relative; }
   border-radius: 20px;
   object-fit: cover;
 }
-.case-gallery { width: min(1220px, calc(100% - 32px)); margin: 0 auto; padding-top: 0; }
 .case-hero-eyebrow { margin-bottom: 24px; }
 .case-title {
   font-family: var(--font-display);
