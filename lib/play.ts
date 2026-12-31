@@ -322,6 +322,8 @@ const MANUAL: PlayItem[] = [
     sound: true,
     previewAspectRatio: "1080/604",
     thumbnail: "/play/highlights/mercury-records.jpg",
+    hasDetail: true,
+    gallery: { rest: [] },
   },
   {
     slug: "illustration-pink-figure",
