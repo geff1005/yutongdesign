@@ -101,7 +101,7 @@ export function HeaderPreview({ items, reel }: { items: HeaderPreviewItem[]; ree
 
   return (
     <div ref={ref} className="header-preview">
-      {item.href ? <Link href={item.href}>{media}</Link> : media}
+      {item.href ? <Link href={item.href} scroll={false}>{media}</Link> : media}
     </div>
   );
 }
