@@ -170,7 +170,7 @@ async function start() {
     dev.root.position.y = 0.12 * Math.sin(s.t * 0.8) * idle;
     // Keep the phone filling the stage in every pose.
     const w = lerp(lerp(W + 1.4, W * 2, smoothstep(s.fold, 0.1, 1)), H, s.roll) + 1.2, h = lerp(H, W * 2, s.roll) + 1.7;
-    const v = Math.tan(rad(cam.fov / 2)); const need = Math.max(h / 2 / v, w / 2 / v / cam.aspect) + 2;
+    const v = Math.tan(rad(cam.fov / 2)); const need = Math.max(h / 2 / v, w / 2 / v / cam.aspect * (1 + 0.15 * Math.sin(a))) + 2;
     cam.position.set(0, 0, need); cam.lookAt(0, 0, 0);
     shadow.position.y = -h / 2 + 0.75; shadow.scale.set(w * 1.25, 1, 5); shadow.material.opacity = lerp(0.34, 0.5, s.night);
     gl.render(scene, cam);
