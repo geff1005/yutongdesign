@@ -96,6 +96,8 @@ html, body {
   overflow-x: hidden;
 }
 
+/* clip, not hidden: a hidden body would scroll by itself and stop position: sticky. */
+body { overflow-x: clip; }
 body.loading { overflow: hidden; }
 
 img { display: block; max-width: 100%; }
@@ -3047,10 +3049,19 @@ section { position: relative; }
 }
 /* The whole index stays in view: it reaches down to the page margin, and the pills give up height on short windows. */
 @media (min-width: 1181px) {
+  /* It stays beside the works and leaves with them, so it never lies on the footer. */
   .play-category-rail {
-    bottom: clamp(20px, 3vw, 42px);
+    --rail-top: clamp(96px, 12vh, 136px);
+    --page-side: clamp(18px, 3vw, 42px);
+    position: sticky;
+    top: var(--rail-top);
+    bottom: auto;
+    left: auto;
+    margin-top: calc(var(--rail-top) - clamp(86px, 9vw, 124px));
+    margin-left: calc(min(0px, var(--page-side) + var(--play-dashboard-max) / 2 - 50vw) - 2px);
   }
   .play-category-rail-list {
+    max-height: calc(100dvh - var(--rail-top) - var(--page-side));
     padding-bottom: 2px;
   }
   .play-category-rail-pill {
@@ -3058,7 +3069,7 @@ section { position: relative; }
     min-height: 32px;
     padding-block: 0;
     gap: 6px;
-    width: clamp(172px, 14vw, 210px);
+    width: clamp(172px, 14vw, 218px);
   }
 }
 .play-category-rail-pill span:first-child {
