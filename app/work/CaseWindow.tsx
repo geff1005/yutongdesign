@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -11,6 +11,16 @@ export function CaseWindow({ slug, title, children }: { slug: string; title: str
   const router = useRouter();
   const ref = useRef<HTMLDialogElement | null>(null);
   const closing = useRef(false);
+  const cursor = useRef<HTMLDivElement | null>(null);
+
+  // Over the space outside the window, the pointer becomes the same cross as in Crafts.
+  const moveCursor = (event: MouseEvent<HTMLDialogElement>) => {
+    const mark = cursor.current;
+    if (!mark) return;
+    mark.style.setProperty("--cursor-x", `${event.clientX}px`);
+    mark.style.setProperty("--cursor-y", `${event.clientY}px`);
+    mark.dataset.visible = String(event.target === event.currentTarget);
+  };
 
   useEffect(() => {
     const dialog = ref.current;
@@ -63,10 +73,18 @@ export function CaseWindow({ slug, title, children }: { slug: string; title: str
         close();
       }}
       onClick={(event) => event.target === event.currentTarget && close()}
+      onMouseMove={moveCursor}
+      onMouseLeave={() => cursor.current && (cursor.current.dataset.visible = "false")}
     >
       <button type="button" className="case-window-close" onClick={close} aria-label="Close project">
         ×
       </button>
+      <div ref={cursor} className="play-preview-cursor" data-visible="false" aria-hidden>
+        <span>
+          <span />
+          <span />
+        </span>
+      </div>
       <div className="case-study case-window-sheet">{children}</div>
     </dialog>
   );
