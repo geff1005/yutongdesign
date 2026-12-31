@@ -271,7 +271,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "skgplus",
-    "hook": "147 immersive works, made easy to browse.",
+    "hook": "More than 170 immersive works, made easy to browse.",
     "summary": "SKG+ is an immersive entertainment studio in mainland China. I redesigned its website from a page of services into a clear, moving portfolio for an international audience.",
     "facts": ["Web Designer, contract", "2025 to 2026", "With the founder and content lead"],
     "title": "SKG+",
@@ -297,12 +297,12 @@ export const PROJECTS: Project[] = [
       "role": "Web Designer, contract and remote",
       "timeline": "2025 to 2026, shipped client website and ongoing maintenance",
       "team": "Worked with the founder, internal content lead, and principal creators. I owned visual direction, information architecture, category logic, interaction planning, and publishing workflow design.",
-      "impact": "Reframed SKG+ from a service-led studio site into an international-facing immersive portfolio. The work turned a static services grid into a clearer taxonomy, restrained visual language, and motion-led archive for 147 works.",
+      "impact": "Reframed SKG+ from a service-led studio site into an international-facing immersive portfolio. The work turned a static services grid into a clearer taxonomy, restrained visual language, and motion-led archive for more than 170 works.",
       "challenge": "SKG+ had a rich body of projection mapping, exhibitions, cultural heritage, LED, and show work, but the old site made visitors decode the studio through broad service labels and dense visual presentation.\n\nThe design problem was not to make the site louder. It was to make the studio easier to understand internationally while letting the work remain the spectacle.",
       "research": "I compared the works pages of eight immersive studios at the same screen width. Each has to show a large body of light and motion work, and each solves it in a different way.\n\nThree findings shaped SKG+. Most of these studios keep a black frame, so the interface disappears behind the work. Pictures sell the studio, so they should own the row. And a long archive needs a way in: only three of the eight group their works by type or status on this page.\n\nInside the studio, I mapped the content operation with the founder and the content team: who writes a work up, where the films and pictures come from, and what broke each time a page was updated.",
       "strategy": "The strategy is one calm grid that the visitor controls. The works are already bright and full of motion, so the frame stays black, small and consistent, and each part of it solves one problem.",
       "implementation": "I designed the site information architecture, category logic, visual direction, motion cues, and maintainable publishing workflow. The same system then helped the team ship a related mapping contest site under a compressed timeline.\n\nThe key implementation decision was to treat content operations as part of UX: project data, media hosting, filtering, and responsive presentation all had to work for maintainers, not only visitors.\n\nThe old Framer backend was hard to keep in order, so I moved the content into one Google Sheet, CMS Base. Each work is one row and has one number. Films go to Gumlet, pictures go to Bunny, and the row holds the links. The Framer fields carry the same names as the columns, and Make syncs the row into the site.\n\nEach column has its filling rule written above it, so the client team can add a work without opening the page builder. English and Chinese sit side by side in the row, which keeps the two versions of a page together.",
-      "results": "skgplus.cn is live in English and Chinese, with 147 works in one archive. The client team adds a work by filling in a row, without opening the page builder.\n\nThe same grid, header and language switch then carried a second site, the Asia Mapping Art Contest, which was ready in about three weeks.",
+      "results": "skgplus.cn is live in English and Chinese, with 147 of the studio's more than 170 works online so far. The client team adds a work by filling in a row, without opening the page builder.\n\nThe same grid, header and language switch then carried a second site, the Asia Mapping Art Contest, which was ready in about three weeks.",
       "lessons": "Spacing is a rule before it is a taste. The longer language sets the layout. The visitor should choose how much to see at once.\n\nWhen the margin and the gap share one number, a new work lands in the right place without any adjusting.\n\nDesign for the longer language first. Chinese and English titles never have the same length, so the space under each picture has to be planned for both.\n\nGive the visitor the layout decision. A client comparing studios and a curator looking for one work need different grids, and one small switch serves both.\n\nA site lasts only if the team can feed it. The sheet behind the site mattered as much as the page in front.",
       "nextSteps": "The next useful step is measurement: which categories people open, which view they choose, and where they stop scrolling.",
       "media": [
@@ -330,7 +330,7 @@ export const PROJECTS: Project[] = [
           "src": "/work/skgplus/workflow/ia.jpg",
           "title": "Five categories, five sub pages",
           "text": "The old site opened on six company doors. I replaced them with one archive and five sub pages. Each work belongs to one category, so nobody meets it twice, and each category has its own address that can be sent to a client.",
-          "caption": "The information architecture, drawn with all 147 works."
+          "caption": "The information architecture, drawn with the 147 works online so far."
         },
         {
           "section": "strategy",
@@ -415,7 +415,7 @@ export const PROJECTS: Project[] = [
           "problem": "The old site explained SKG+ through broad service doors, but visitors still had to decode what kind of creative work the studio actually made.",
           "decision": "I rebuilt the archive around five categories: Selected Cases, Culture Travel, Immersive Space, Global Award and Event Curation.",
           "why": "Category-first browsing lets international clients scan by experience type, scale, and atmosphere.",
-          "outcome": "the new archive foregrounds project categories and 147 works instead of asking visitors to start from generic service doors."
+          "outcome": "the new archive foregrounds project categories and more than 170 works instead of asking visitors to start from generic service doors."
         },
         {
           "title": "Motion as category language",
