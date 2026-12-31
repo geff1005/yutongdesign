@@ -662,7 +662,7 @@ function PlayTileVisual({
   }
 
   if (item.kind === "video" && videoSrc) {
-    const isHighlight = item.videoSrc?.startsWith("/play/highlights/");
+    const isHighlight = /^\/(play\/highlights|craft\/gems)\//.test(item.videoSrc ?? "");
 
     return (
       <video
