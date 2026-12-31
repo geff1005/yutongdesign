@@ -101,7 +101,8 @@
     position: sticky;
     left: auto;
     height: 0;
-    margin-left: clamp(24px, 3vw, 42px);
+    width: calc((100vw - 960px) / 2 - 40px);
+    margin-left: calc(clamp(18px, 3vw, 42px) + 18px);
   }
 }
 /* Global overflow-x: hidden makes body a scroll box, which stops the side list from sticking. */

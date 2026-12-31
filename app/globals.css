@@ -1837,8 +1837,9 @@ section { position: relative; }
     position: fixed;
     z-index: 2;
     top: 112px;
-    left: 24px;
-    width: calc((100vw - 960px) / 2 - 40px);
+    /* In line with the arrow of the back button, which sits 18px inside its circle. */
+    left: calc(clamp(18px, 3vw, 42px) + 18px);
+    width: calc((100vw - 960px) / 2 - 76px);
     max-width: 180px;
     display: grid;
     gap: 14px;
