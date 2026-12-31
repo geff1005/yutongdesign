@@ -40,7 +40,10 @@ export default async function BlogPostPage({ params }: Props) {
         <p className="post-summary">{post.summary}</p>
       </header>
       <CaseJump
-        sections={post.blocks.flatMap((block) => ("h" in block ? [{ id: toId(block.h), label: block.h }] : []))}
+        sections={[
+          ...post.blocks.flatMap((block) => ("h" in block ? [{ id: toId(block.h), label: block.h }] : [])),
+          { id: "references", label: "References" },
+        ]}
       />
       <article>
         {post.blocks.map((block, index) =>
@@ -77,6 +80,16 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           ),
         )}
+        <h2 id="references">References</h2>
+        <ul className="post-references">
+          {post.references.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ul>
       </article>
       <footer className="case-footer">
         <Link href="/writing" className="case-footer-home">

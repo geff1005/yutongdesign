@@ -59,6 +59,24 @@
 .post article a:hover {
   text-decoration-thickness: 2px;
 }
+.post-references {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post-references li {
+  margin: 0 0 14px;
+  color: hsl(var(--muted));
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.post .post-references a {
+  text-decoration: none;
+}
+.post .post-references a:hover {
+  text-decoration: underline;
+}
 .post figure {
   margin: clamp(40px, 4.4vw, 64px) 0;
   text-align: center;
