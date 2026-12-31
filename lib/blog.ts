@@ -28,7 +28,7 @@ export const BLOG: BlogPost[] = [
       { h: "A body moved" },
       {
         p: [
-          "In the summer of 2021, at the end of my first year at art school in Chongqing, a classmate and I used a Kinect camera to capture movement. A body moved, and the computer followed. That became part of ",
+          "In the summer of 2021, at the end of my first year at art school in Chongqing, a classmate and I used a Kinect camera to capture movement. A body moved, and the picture moved with it. I was excited. It was only a camera and some code, and still it felt as if the body had grown a new part, made of light. That became part of ",
           { text: "X-GENERATE", href: "/craft/graphic-glitch" },
           ", a short film of faces broken into barcodes.",
         ],
@@ -43,6 +43,41 @@ export const BLOG: BlogPost[] = [
           "The idea is older than I am. In 1977 the artist and computer scientist ",
           { text: "Myron Krueger", href: "https://doi.org/10.1145/1499402.1499476" },
           " described responsive environments: spaces that perceive what people do and answer with sound and image. Krueger's argument was that the exchange itself could be composed, as an art form of its own. That is the part I care about. The flames were only half of BURN. The other half was the moment between a hand and its answer.",
+        ],
+      },
+      { h: "Where a body ends" },
+      {
+        p: [
+          "Think about your phone. It keeps the faces of the people you love, the way home, and the thing you meant to say and did not send. When it is lost, it does not feel like losing a tool. In 2014 the ",
+          { text: "United States Supreme Court", href: "https://openbooks.lib.msu.edu/cj275/chapter/riley-v-california-2014/" },
+          " remarked that a visitor from Mars might take the phone for a part of human anatomy.",
+        ],
+      },
+      {
+        p: [
+          { text: "Marshall McLuhan", href: "https://web.mit.edu/21l.015/fall98/classes/mcluhan.html" },
+          " had said it fifty years earlier. Every technology extends some part of us. The wheel extends the foot, and electric media extend the nervous system itself. McLuhan added a warning that is easy to forget: each extension also numbs the part it extends, and people can end up serving the thing they made.",
+        ],
+      },
+      {
+        p: [
+          "Philosophy went further inside. In 1998 ",
+          { text: "Andy Clark and David Chalmers", href: "https://doi.org/10.1093/analys/58.1.7" },
+          " imagined Otto, who has Alzheimer's disease and keeps a notebook. Otto trusts it and looks things up in it as other people consult their memory. If it does the work of a memory, they argue, it is part of the mind. Clark later called all of us ",
+          { text: "natural-born cyborgs", href: "https://edge.org/node/21088" },
+          ", a species that has always finished itself with tools.",
+        ],
+      },
+      {
+        p: [
+          "The word cyborg carries another history too. For ",
+          { text: "Donna Haraway", href: "https://faculty.uca.edu/rnovy/Haraway--A%20Cyborg%20Manifesto.htm" },
+          " it names a creature that is both organism and machine, and a way of thinking without the old borders between the two. Haraway asks for two things at once: pleasure in blurring those borders, and responsibility for how they are drawn.",
+        ],
+      },
+      {
+        p: [
+          "I read BURN differently after this. The fire was not on the wall, waiting for a command. For a few seconds it was the far end of someone's arm.",
         ],
       },
       { h: "A gesture needs a reason" },
@@ -159,14 +194,35 @@ export const BLOG: BlogPost[] = [
           "It began with a machine that followed the body. Four years later there was a flower that moved away from it. The sensors changed each time. What connects these works is emotion.",
         ],
       },
+      { h: "The next controller" },
+      {
+        p: [
+          "Now the machine on the other side is learning too. For most of the history of computing, people learned the language of the machine: the command, the click, the swipe. With AI the learning starts to run the other way. A system can read a hand, a pause, a change in the voice, and make its own guess about what they mean.",
+        ],
+      },
+      {
+        p: [
+          "So picture a room with no screen in it. You come in tired, and the room knows before you say so. The light lowers. Nothing was pressed. It could be the kindest interface ever made, or the most invasive one, and the technology in both rooms would be the same. The difference is whether you were asked, and whether you can say no.",
+        ],
+      },
+      {
+        p: [
+          "McLuhan's warning belongs in that room, and so does Haraway's responsibility. The controller of the future is not an object that we hold. It is warm, it gets tired, and it has a heartbeat. The body is the new controller, and it should stay in control.",
+        ],
+      },
     ],
     references: [
+      { text: "Clark, A. (2000). Natural born cyborgs? Edge.", href: "https://edge.org/node/21088" },
+      { text: "Clark, A. and Chalmers, D. J. (1998). The extended mind. Analysis, 58(1), 7 to 19.", href: "https://doi.org/10.1093/analys/58.1.7" },
       { text: "Fairclough, S. H. (2009). Fundamentals of physiological computing. Interacting with Computers, 21, 133 to 145.", href: "https://doi.org/10.1016/j.intcom.2008.10.011" },
       { text: "Google Design. A new interaction language.", href: "https://design.google/library/a-new-interaction-language/" },
       { text: "Greenberg, S., Marquardt, N., Ballendat, T., Diaz-Marino, R. and Wang, M. (2011). Proxemic interactions: the new ubicomp? interactions, 18(1), 42 to 50.", href: "https://doi.org/10.1145/1897239.1897250" },
+      { text: "Haraway, D. (1985). A cyborg manifesto: science, technology, and socialist-feminism in the late twentieth century. Read in excerpt.", href: "https://faculty.uca.edu/rnovy/Haraway--A%20Cyborg%20Manifesto.htm" },
       { text: "Höök, K. Affective computing. The Encyclopedia of Human-Computer Interaction, 2nd edition. Interaction Design Foundation.", href: "https://ixdf.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed/affective-computing" },
       { text: "Klemmer, S. R., Hartmann, B. and Takayama, L. (2006). How bodies matter: five themes for interaction design. DIS 2006, 140 to 149.", href: "https://doi.org/10.1145/1142405.1142429" },
       { text: "Krueger, M. W. (1977). Responsive environments. AFIPS National Computer Conference, 423.", href: "https://doi.org/10.1145/1499402.1499476" },
+      { text: "McLuhan, M. (1964). Understanding media: the extensions of man. Read in excerpt.", href: "https://web.mit.edu/21l.015/fall98/classes/mcluhan.html" },
+      { text: "Riley v. California, 573 U.S. 373 (2014).", href: "https://openbooks.lib.msu.edu/cj275/chapter/riley-v-california-2014/" },
       { text: "Sundström, P., Ståhl, A. and Höök, K. (2005). eMoto: affectively involving both body and mind. CHI 2005 Extended Abstracts, 2005 to 2008.", href: "https://doi.org/10.1145/1056808.1057078" },
       { text: "Svanæs, D. (2013). Interaction design for and with the lived body. ACM Transactions on Computer-Human Interaction, 20(1).", href: "https://doi.org/10.1145/2442106.2442114" },
     ],
@@ -181,12 +237,23 @@ export const BLOG: BlogPost[] = [
       { h: "A fire in rows" },
       {
         p: [
-          "In August 2022 a wildfire burned on Jinyun Mountain in Chongqing, the city where I was studying. Satellites keep a record of fires like it. Each row is a place, a time and a heat reading.",
+          "Start with one row. It holds a place, a time and a heat reading, taken by a satellite that was passing over. The row does not know the name of the hill. It does not know who was awake that night.",
         ],
       },
       {
         p: [
-          "I took five years of those records, from 2017 to 2021, and began to draw. The first idea came from the film Arrival, where a whole sentence is written as one circle. A fire also has a beginning, a spread and an end, so I gave each one a centre, a peak and an edge that thins out. They became starbursts. That work is ",
+          "In August 2022 a wildfire burned on Jinyun Mountain in Chongqing, the city where I was studying. I went to the public satellite records of fires like it, took five years of them, from 2017 to 2021, and began to draw.",
+        ],
+      },
+      { h: "How to read a fire" },
+      {
+        p: [
+          "The first idea came from the film Arrival, where a whole sentence is written as one circle, with no first word and no last. A fire also has a shape in time. It begins, it spreads and it fades. So here is the legend. The centre is where a fire starts. The rays are its spread, up to a peak. The edge thins out where the fire does.",
+        ],
+      },
+      {
+        p: [
+          "Read one, and it is a single event. Step back, and five years stand together like a forest made of the thing that burns forests. That work is ",
           { text: "Wildfire Whispers", href: "/work/wildfire-whispers" },
           ".",
         ],
@@ -221,6 +288,13 @@ export const BLOG: BlogPost[] = [
       },
       {
         p: [
+          "Memory is on the same side. In ",
+          { text: "a small study of twenty students", href: "https://doi.org/10.1145/1753326.1753716" },
+          ", charts with illustrations were read as accurately as plain ones, and they were remembered better two to three weeks later. The authors warn that a picture can also carry a bias with it. I keep both halves of that finding.",
+        ],
+      },
+      {
+        p: [
           "There are limits, and I want to be honest about them. Researchers who study ",
           { text: "data visceralization", href: "https://doi.org/10.1109/tvcg.2020.3030435" },
           ", data you experience at full scale, found that it works best when one unit of data is one unit of experience. A starburst on a poster is not the size of a fire. Another team tested whether ",
@@ -231,8 +305,27 @@ export const BLOG: BlogPost[] = [
       { h: "What the rows leave out" },
       {
         p: [
-          { text: "Giorgia Lupi", href: "https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold" },
-          ", whose manifesto calls for a more human way of working with data, reminds designers that data is made by people and is never complete. ",
+          "The designer I return to here is Giorgia Lupi, a partner at Pentagram. Lupi's ",
+          { text: "data humanism", href: "https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold" },
+          " begins from a plain fact: data is made by people, so it is partial, and it carries their choices. The answer is not to hide this under a clean chart. It is to let the complexity in, draw slowly, and show what is uncertain.",
+        ],
+      },
+      {
+        p: [
+          "You can see what that means in ",
+          { text: "1,374 Days", href: "https://pentagram.com/work/1-374-days-my-life-with-long-covid/story" },
+          ", Lupi's record of living with long Covid. It began as a private spreadsheet. On the page, days become brushstrokes, and each group of symptoms has its own colour. In ",
+          { text: "another work", href: "https://www.dezeen.com/2025/08/19/dezeen-awards-judge-giorgia-lupi-five-projects/" },
+          " a life is embroidered, one stitch for one day. Nothing in these pieces is there only to be pretty. Each mark stands for something that happened to someone, and the legend is an invitation to stay long enough to find it.",
+        ],
+      },
+      {
+        p: [
+          "That is the taste I am trying to train in my own work. I like a graphic that is quiet from far away and generous up close. I like a legend that reads like a sentence. And I trust a drawing more when it tells me what it could not hold.",
+        ],
+      },
+      {
+        p: [
           { text: "Dietmar Offenhuber", href: "https://doi.org/10.1109/tvcg.2019.2934788" },
           " describes a gap between a data set and the thing it came from. Once a fire is a row, the smoke, the slope and the people on the mountain are gone.",
         ],
@@ -310,11 +403,13 @@ export const BLOG: BlogPost[] = [
       },
       {
         p: [
-          "This is data visualisation, or information visualisation. The data has been a fire, a piece of music and a poem. Each time I gave it a shape.",
+          "This is data visualisation, or information visualisation. The data has been a fire, a piece of music and a poem. Each one began as something that happened, and became a row, a note or a line. My part is the way back: to give it a shape in which someone can find what happened.",
         ],
       },
     ],
     references: [
+      { text: "Bateman, S., Mandryk, R. L., Gutwin, C. and others (2010). Useful junk? The effects of visual embellishment on comprehension and memorability of charts. CHI 2010, 2573 to 2582.", href: "https://doi.org/10.1145/1753326.1753716" },
+      { text: "Dezeen (2025). Data is always a fragment of a story, says information designer Giorgia Lupi.", href: "https://www.dezeen.com/2025/08/19/dezeen-awards-judge-giorgia-lupi-five-projects/" },
       { text: "Dubus, G. and Bresin, R. (2013). A systematic review of mapping strategies for the sonification of physical quantities. PLoS ONE, 8(12).", href: "https://doi.org/10.1371/journal.pone.0082491" },
       { text: "Few, S. Data visualization for human perception. The Encyclopedia of Human-Computer Interaction, 2nd edition. Interaction Design Foundation.", href: "https://ixdf.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed/data-visualization-for-human-perception" },
       { text: "Jansen, Y., Dragicevic, P., Isenberg, P. and others (2015). Opportunities and challenges for data physicalization. CHI 2015, 3227 to 3236.", href: "https://doi.org/10.1145/2702123.2702180" },
@@ -324,6 +419,7 @@ export const BLOG: BlogPost[] = [
       { text: "Lupi, G. (2016). Data humanism: my manifesto for a new data world.", href: "https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold" },
       { text: "Morais, L., Jansen, Y., Andrade, N. and Dragicevic, P. (2021). Can anthropographics promote prosociality? CHI 2021.", href: "https://doi.org/10.1145/3411764.3445637" },
       { text: "Offenhuber, D. (2019). Data by proxy: material traces as autographic visualizations. IEEE Transactions on Visualization and Computer Graphics.", href: "https://doi.org/10.1109/tvcg.2019.2934788" },
+      { text: "Pentagram (2023). 1,374 Days: My Life with Long Covid. The New York Times.", href: "https://pentagram.com/work/1-374-days-my-life-with-long-covid/story" },
     ],
   },
   {
@@ -342,9 +438,52 @@ export const BLOG: BlogPost[] = [
       { h: "The mountain burned" },
       {
         p: [
-          "The next summer Chongqing went through a drought, and in August Jinyun Mountain burned. ",
+          "The next summer the river valley I lived in went short of rain. Across eastern China ",
+          { text: "high temperature warnings", href: "https://doi.org/10.1016/j.xinn.2023.100406" },
+          " stayed in force for 41 days in a row. In Sichuan, the province next door, hydropower fell by half because the rivers were too low. From 17 to 26 August, fire burned in the forests of Chongqing. Jinyun Mountain was one of the places that burned.",
+        ],
+      },
+      {
+        p: [
+          "It is tempting to call that a natural disaster. Climate scientists who studied the August heat and drought in the Yangtze valley put it at about ",
+          { text: "a one in 662 year event", href: "https://doi.org/10.1038/s41612-024-00720-3" },
+          ", and found that human influence had made it more than ten times as likely. Their study is about the heat and the drought, not about how one fire began. But the ground that fire found was partly our work.",
+        ],
+      },
+      { h: "What we have done" },
+      {
+        p: [
+          "The larger record is hard to read calmly. Around ",
+          { text: "one million species", href: "https://www.unep.org/news-and-stories/press-release/natures-dangerous-decline-unprecedented-species-extinction-rates" },
+          " of animals and plants are threatened with extinction. People have significantly altered three quarters of the land and about two thirds of the sea. The first cause on the list is how we use land and sea. The second is how much we take. Climate change comes third.",
+        ],
+      },
+      {
+        p: [
+          "In about 2020, by ",
+          { text: "one estimate in Nature", href: "https://doi.org/10.1038/s41586-020-3010-5" },
+          ", the mass of everything people have made came to outweigh everything alive: more concrete, metal and plastic than forest, animal and human. Every week, on average, for each person on Earth, more than that person's own weight in new material is produced. And between 2003 and 2023 the number of ",
+          { text: "extreme wildfires", href: "https://www.utas.edu.au/about/news-and-stories/articles/2024/extreme-bushfires-increasing-in-number-and-intensity" },
+          " more than doubled.",
+        ],
+      },
+      {
+        p: [
+          "I am a designer. I am trained to add things to that side of the scale, so I do not write this from outside.",
+        ],
+      },
+      {
+        p: [
+          "Most of this damage makes no picture. ",
+          { text: "Rob Nixon", href: "https://law.unimelb.edu.au/__data/assets/pdf_file/0008/3006539/Nixon%2C-Introduction%2C-Slow-Violence-and-the-Environmentalism-of-the-Poor-with-endnotes.pdf" },
+          " calls it slow violence: harm that is gradual, delayed and out of sight, so that it is rarely seen as violence at all. For Nixon part of the difficulty is one of form, how to find images and stories for something so slow. That is a design problem. Nature has been answering us for a long time, in drought, in smoke and in silence. We called it weather.",
+        ],
+      },
+      { h: "Taking the other side" },
+      {
+        p: [
           { text: "Wildfire Whispers", href: "/work/wildfire-whispers" },
-          " came out of that fire. I imagined a world where wildfire has a deep connection with people and animals, and where you can take the side of either one. As a New Human you protect the plants and animals. As an Animal you run from the flames and look for food. It is the same fire, and it means two different things.",
+          " came out of that August. I imagined a world where wildfire has a deep connection with people and animals, and where you can take the side of either one. As a New Human you protect the plants and animals. As an Animal you run from the flames and look for food. It is the same fire, and it means two different things.",
         ],
       },
       {
@@ -454,19 +593,25 @@ export const BLOG: BlogPost[] = [
       },
       {
         p: [
-          "This is biodesign, and more-than-human design. In these works nature is the subject, and it responds to people.",
+          "This is biodesign, and more-than-human design. In these works nature is the subject, and it responds to people. None of them will cool a river or bring back a species. What they can do is smaller, and I think it comes first. They can make a person stop, in front of a fire or a flower, and notice that someone else is in the room.",
         ],
       },
     ],
     references: [
       { text: "Chang, M., Shen, C., Maheshwari, A., Danielescu, A. and Yao, L. (2022). Patterns and opportunities for the design of human-plant interaction. DIS 2022, 925 to 948.", href: "https://doi.org/10.1145/3532106.3533555" },
+      { text: "Chen, D., Qiao, S., Yang, J. and others (2024). Contribution of anthropogenic influence to the 2022-like Yangtze River valley compound heatwave and drought event. npj Climate and Atmospheric Science, 7.", href: "https://doi.org/10.1038/s41612-024-00720-3" },
+      { text: "Elhacham, E., Ben-Uri, L., Grozovski, J. and others (2020). Global human-made mass exceeds all living biomass. Nature, 588, 442 to 444.", href: "https://doi.org/10.1038/s41586-020-3010-5" },
       { text: "Forlano, L. (2017). Posthumanism and design. She Ji, 3(1), 16 to 29.", href: "https://doi.org/10.1016/j.sheji.2017.08.001" },
       { text: "Giaccardi, E. and Redström, J. (2020). Technology and more-than-human design. Design Issues, 36(4), 33 to 44.", href: "https://doi.org/10.1162/desi_a_00612" },
+      { text: "IPBES (2019). Nature's dangerous decline unprecedented, species extinction rates accelerating. UN Environment Programme press release.", href: "https://www.unep.org/news-and-stories/press-release/natures-dangerous-decline-unprecedented-species-extinction-rates" },
       { text: "Karana, E., McQuillan, H., Rognoli, V. and Giaccardi, E. (2023). Living artefacts for regenerative ecologies. Research Directions: Biotechnology Design, 1.", href: "https://doi.org/10.1017/btd.2023.10" },
       { text: "Nicenboim, I., Oogjes, D., Biggs, H. and Nam, S. (2023). Decentering through design: bridging posthuman theory with more-than-human design practices. Human-Computer Interaction.", href: "https://doi.org/10.1080/07370024.2023.2283535" },
+      { text: "Nixon, R. (2011). Slow violence and the environmentalism of the poor. Harvard University Press. Introduction.", href: "https://law.unimelb.edu.au/__data/assets/pdf_file/0008/3006539/Nixon%2C-Introduction%2C-Slow-Violence-and-the-Environmentalism-of-the-Poor-with-endnotes.pdf" },
       { text: "Simpson, S., Shodipo, M. and Erasmus, D. (2023). Calling in our Corals. Experiments with Google.", href: "https://experiments.withgoogle.com/calling-in-our-corals" },
       { text: "Steiner, H., Johns, P., Roseway, A. and others (2017). Project Florence: a plant to human experience. CHI 2017 Extended Abstracts, 1415 to 1420.", href: "https://doi.org/10.1145/3027063.3052550" },
       { text: "Sun, H., Duan, S., Huang, K., Wang, Y. and Zhu, Y. (2024). Dynamic classification framework based on bio-vitality. Cumulus Beijing 2023, 63 to 69.", href: "https://cumulusassociation.org/wp-content/uploads/2025/03/Beijing-2024_Cumulus_proceedings_parallel.pdf" },
+      { text: "University of Tasmania (2024). Extreme bushfires increasing in number and intensity. On Cunningham and colleagues, Nature Ecology and Evolution.", href: "https://www.utas.edu.au/about/news-and-stories/articles/2024/extreme-bushfires-increasing-in-number-and-intensity" },
+      { text: "Yin, Z., Zhou, B., Duan, M., Chen, H. and Wang, H. (2023). Climate extremes become increasingly fierce in China. The Innovation, 4(2).", href: "https://doi.org/10.1016/j.xinn.2023.100406" },
     ],
   },
   {
@@ -527,7 +672,12 @@ export const BLOG: BlogPost[] = [
         p: [
           "In 2024 I chose Song dynasty poems for my graduation work, ",
           { text: "Poetic Form", href: "/work/poeticform" },
-          ". I did not want to illustrate them. I read each poem for its mood, its imagery and its rhythm, wrote that reading down as a structure, and worked with AI to look for a form.",
+          ". I am in awe of them. A few lines hold a season, a room and a person who has just left it, and something in me answers. That feeling is why I wanted to bring them to a computer, and also why I was careful. Science and art could meet here, but the poem had to stay the elder of the two.",
+        ],
+      },
+      {
+        p: [
+          "I did not want to illustrate them. I read each poem for its mood, its imagery and its rhythm, wrote that reading down as a structure, and worked with AI to look for a form.",
         ],
       },
       {
@@ -626,10 +776,37 @@ export const BLOG: BlogPost[] = [
           "In 2023, on a board about graffiti, I left myself a note: the freedom of graffiti, can AI understand it? The relationship between people and AI is a subject I have kept returning to.",
         ],
       },
+      { h: "Clumsy machines" },
+      {
+        p: [
+          "The first model I trained could not write a sentence. Before chatbots were everywhere, I learned StyleGAN beside a senior student in the lab, and fed it pictures of graffiti. It gave back small squares, 256 pixels wide, that had the colours of a wall and none of the reasons for painting one.",
+        ],
+      },
+      {
+        p: [
+          "Also in 2023 I made ",
+          { text: "AISEE", href: "/craft#cat-motion-and-film" },
+          ", an AI film finished in 48 hours. The tools were clumsy, and a lot of what came out was what people now call slop. When I asked a chatbot for project ideas, it was fast. It could fill a page before I had finished a thought. But the ideas were rarely specific. They walked around the point and did not touch it.",
+        ],
+      },
+      {
+        image: {
+          src: "/play/highlights/isee-16x9.jpg",
+          width: 1280,
+          height: 720,
+          alt: "A silhouetted figure facing a burnt orange river landscape, seen through a dark frame",
+          caption: "AISEE, 2023",
+        },
+      },
+      {
+        p: [
+          "I am glad I met AI when it was bad at things. It taught me to look at the output before I looked at the promise.",
+        ],
+      },
       { h: "Which one is faithful" },
       {
         p: [
-          "The next year I worked with AI myself. For ",
+          "The next year I worked with AI on something I loved. For ",
           { text: "Poetic Form", href: "/work/poeticform" },
           ", it gave me one variation of a poem after another. It never told me which one was faithful. That was my part: to read the poem, choose the images, and decide which ones deserved to become sculptures.",
         ],
@@ -657,6 +834,13 @@ export const BLOG: BlogPost[] = [
           " found that AI ideas made individual writers seem more creative, while the stories as a group became more alike. One person gains, and the whole field narrows. Abundance is not the same as range.",
         ],
       },
+      {
+        p: [
+          "The writer ",
+          { text: "Ted Chiang", href: "https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art" },
+          " makes the strongest case against all this. Art, Chiang argues, is made of a great many choices, large and small, and a short prompt makes only a few of them. The machine fills in the rest with an average. I do not think this closes the door, and Chiang leaves it open for artists who work slowly and choose again and again. It does tell me where to stand. The part I hand over is the part I no longer decide.",
+        ],
+      },
       { h: "Where it breaks down" },
       {
         p: [
@@ -672,6 +856,30 @@ export const BLOG: BlogPost[] = [
           " found that the more people trusted the AI, the less critical thinking they reported. The more they trusted themselves, the more they reported. Their effort also moved, from finding information to checking it, and from doing a task to looking after it. In ",
           { text: "a trial by Anthropic", href: "https://www.anthropic.com/research/AI-assistance-coding-skills" },
           ", engineers who learned a new tool with AI help scored lower on a quiz afterwards than those who worked by hand, about 50 percent against 67. How they used it mattered. The ones who kept asking why held on to more than the ones who handed the work over.",
+        ],
+      },
+      { h: "A new material" },
+      {
+        p: [
+          "There is a larger way to see this. In ",
+          { text: "Steam, Steel, and Infinite Minds", href: "https://www.notion.com/blog/steam-steel-and-infinite-minds-ai" },
+          ", Ivan Zhao, who co-founded Notion, calls AI the miracle material of our time, as steel was for an earlier one. The part I keep is the story of the factories. When steam arrived, owners first took out the waterwheel, put an engine in its place, and left everything else as it was. Little changed. The gains came when they redesigned the whole factory around the new power. Zhao thinks we are still at the waterwheel, with chatbots attached to tools that were made for another age.",
+        ],
+      },
+      {
+        p: [
+          "I think design is at the waterwheel too. Asking a model for ten more pictures is an engine in an old mill. The real question is what a studio, a classroom or a conversation looks like when it is drawn again from the ground.",
+        ],
+      },
+      {
+        p: [
+          "I part from the essay in one place. Zhao would rather have people supervise the work from above than stand inside every step of it. For code, which can be tested, I can see it. But nobody can run a test on a poem. Where the result cannot be checked, the person has to stay close, because the checking is the work.",
+        ],
+      },
+      {
+        p: [
+          { text: "Kevin Kelly", href: "https://www.ted.com/ideas/why-we-need-to-create-ais-that-think-in-ways-that-we-cant-even-imagine/" },
+          " helps me with the other half. Kelly suggests that AI could stand for alien intelligence: human thinking is one species among many, and the most valuable machines will be the ones that think differently from us. If that is right, a collaborator that agrees with me is a waste of a stranger.",
         ],
       },
       { h: "A critical ally" },
@@ -743,13 +951,16 @@ export const BLOG: BlogPost[] = [
     ],
     references: [
       { text: "Buçinca, Z., Malaya, M. B. and Gajos, K. Z. (2021). To trust or to think: cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. Proceedings of the ACM on Human-Computer Interaction, 5.", href: "https://doi.org/10.1145/3449287" },
+      { text: "Chiang, T. (2024). Why A.I. isn't going to make art. The New Yorker, 31 August.", href: "https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art" },
       { text: "Doshi, A. R. and Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. Science Advances, 10(28).", href: "https://doi.org/10.1126/sciadv.adn5290" },
       { text: "Google PAIR. People + AI Guidebook: explainability and trust.", href: "https://pair.withgoogle.com/chapter/People%20+%20AI%20Guidebook%20-%20Explainability%20+%20Trust.pdf" },
+      { text: "Kelly, K. (2017). Why we need to create AIs that think in ways that we can't even imagine. TED Ideas, from The Inevitable.", href: "https://www.ted.com/ideas/why-we-need-to-create-ais-that-think-in-ways-that-we-cant-even-imagine/" },
       { text: "Lee, H., Sarkar, A., Tankelevitch, L. and others (2025). The impact of generative AI on critical thinking. CHI 2025.", href: "https://doi.org/10.1145/3706598.3713778" },
       { text: "Sarkar, A. (2024). AI should challenge, not obey. Communications of the ACM, 67(10), 18 to 21.", href: "https://doi.org/10.1145/3649404" },
       { text: "Shen, J. H. and Tamkin, A. (2026). How AI assistance impacts the formation of coding skills. Anthropic.", href: "https://www.anthropic.com/research/AI-assistance-coding-skills" },
       { text: "Tan, J. (2025). Outcomes over output: designing shared cognition. Microsoft Design.", href: "https://microsoft.design/articles/outcomes-over-output-designing-shared-cognition/" },
       { text: "Wadinambiarachchi, S., Kelly, R. M., Pareek, S., Zhou, Q. and Velloso, E. (2024). The effects of generative AI on design fixation and divergent thinking. CHI 2024.", href: "https://doi.org/10.1145/3613904.3642919" },
+      { text: "Zhao, I. (2025). Steam, Steel, and Infinite Minds. Notion.", href: "https://www.notion.com/blog/steam-steel-and-infinite-minds-ai" },
       { text: "Zhu, Y. and Feng, Z. (2026). Speculative design meets AI: exploring creative dynamics through co-speculative workshops. HCI International 2025, LNCS 16346, 91 to 102.", href: "https://doi.org/10.1007/978-3-032-13187-4_7" },
     ],
   },
@@ -852,6 +1063,38 @@ export const BLOG: BlogPost[] = [
           " compares a city's official map of street art with a community archive, and shows that the official map leaves out political graffiti. An archive can forget on purpose.",
         ],
       },
+      { h: "Whose pain" },
+      {
+        p: [
+          "This is where the subject stops being gentle. The Haitian historian Michel-Rolph Trouillot argued that silence enters history at four points: when sources are made, when archives are assembled, when stories are told from them, and when someone decides what mattered. The archivist ",
+          { text: "Jared Davidson", href: "https://overland.org.au/2020/05/silencing-the-past-reflections-on-remembering-and-forgetting" },
+          " follows this through the records of German Samoa. Chinese labourers appear there mostly as a number, or as the word Kuli. The archive kept them, and it did not keep their names.",
+        ],
+      },
+      {
+        p: [
+          { text: "Ariella Aïsha Azoulay", href: "https://hyperallergic.com/547296/connecting-museums-modern-art-colonialism-and-violence/" },
+          " goes further. Many Western museums did not simply receive the objects they hold. Plunder on a huge scale is what brought those museums into being, and a class of experts grew up around the taken things to name them, sort them and explain them. The people who had made them became informants, if they were mentioned at all. The white room and the calm label are part of that history. They look neutral, and that is how they work.",
+        ],
+      },
+      {
+        p: [
+          "It would be easy to stop there, with a finger pointed at someone else. But I was trained in art schools, one of them in London, and I know how the next step goes. A curator or a researcher finds a wound, gives it a title, a wall text and an opening night. The suffering goes in as someone's life and comes out as a theme. It has been narrated so well that nobody has to do anything about it.",
+        ],
+      },
+      {
+        p: [
+          { text: "Eve Tuck and K. Wayne Yang", href: "https://doi.org/10.4135/9781544329611.n12" },
+          " describe this appetite in the academy, which collects stories of pain from communities with less power and calls it knowledge. Their answer is refusal: some stories are not ours to take. ",
+          { text: "Saidiya Hartman", href: "https://www.moma.org/momaorg/shared/pdfs/docs/learn/venus-in-two-acts-cassandra.pdf" },
+          ", writing about enslaved women who survive only in the records of the people who harmed them, asks how to tell such a life without repeating the violence. Hartman imagines what might have been, says openly that it is imagined, and leaves the gaps as gaps.",
+        ],
+      },
+      {
+        p: [
+          "I look at my own work again with this. LUNACY was safe, because a moon cannot be hurt by the way I tell it. Massbot and SprayScape were not. Before I archive anyone, I now want to answer three questions. Who gains from this record? Could the person in it have said no? And what should stay out, and be seen to stay out?",
+        ],
+      },
       { h: "A conversation" },
       {
         p: [
@@ -884,8 +1127,11 @@ export const BLOG: BlogPost[] = [
       },
     ],
     references: [
+      { text: "Azoulay, A. A. (2020). Connecting museums, modern art, colonialism, and violence. Interview by H. Vartanian. Hyperallergic.", href: "https://hyperallergic.com/547296/connecting-museums-modern-art-colonialism-and-violence/" },
       { text: "Blanché, U. (2018). Street art and photography: documentation, representation, interpretation. Nuart Journal, 1(1).", href: "https://nuartjournal.com/issues/space-is-the-place/street-art-and-photography-documentation-representation-interpretation" },
+      { text: "Davidson, J. (2020). Silencing the past: reflections on remembering and forgetting. Overland. On Trouillot, M.-R. (1995), Silencing the Past.", href: "https://overland.org.au/2020/05/silencing-the-past-reflections-on-remembering-and-forgetting" },
       { text: "Dunne, A. and Raby, F. (2013). Speculative Everything: Design, Fiction, and Social Dreaming. MIT Press.", href: "https://muse.jhu.edu/book/28148" },
+      { text: "Hartman, S. (2008). Venus in two acts. Small Axe, 26. Cassandra Press edition, 2021.", href: "https://www.moma.org/momaorg/shared/pdfs/docs/learn/venus-in-two-acts-cassandra.pdf" },
       { text: "Hollanek, T. and Nowaczyk-Basińska, K. (2024). Griefbots, deadbots, postmortem avatars: on responsible applications of generative AI in the digital afterlife industry. Philosophy and Technology, 37.", href: "https://doi.org/10.1007/s13347-024-00744-w" },
       { text: "Kirschner, C. with Dunne and Raby (2019). Archive of Impossible Objects: Globes.", href: "https://carolyn-kirschner.com/Archive-of-Impossible-Objects" },
       { text: "MacDowall, L. (2016). A boneyard of data: graffiti and street art's temporalities. Street Art and Urban Creativity, 2(2).", href: "https://doi.org/10.25765/sauc.v2i2.53" },
@@ -894,6 +1140,7 @@ export const BLOG: BlogPost[] = [
       { text: "Odom, W., Banks, R., Kirk, D. and others (2012). Technology heirlooms? Considerations for passing down and inheriting digital materials. CHI 2012, 337 to 346.", href: "https://doi.org/10.1145/2207676.2207723" },
       { text: "Rogers, A. C. (2024). Theoretical approaches to the collection and appraisal of graffiti ephemera. Archivaria, 97.", href: "https://archivaria.ca/index.php/archivaria/article/view/13961" },
       { text: "Schwartz, O. (2019). Why people demanded privacy to confide in the world's first chatbot. IEEE Spectrum.", href: "https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot" },
+      { text: "Tuck, E. and Yang, K. W. (2014). R-words: refusing research. In Humanizing Research, 223 to 247. SAGE.", href: "https://doi.org/10.4135/9781544329611.n12" },
       { text: "Weizenbaum, J. (1966). ELIZA: a computer program for the study of natural language communication between man and machine. Communications of the ACM, 9(1), 36 to 45.", href: "https://doi.org/10.1145/365153.365168" },
     ],
   },
