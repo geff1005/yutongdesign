@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SKG+: one row in, one bilingual page out</title>
+<meta name="description" content="Follow one light show from a spreadsheet row to a live page in English and Chinese. An interactive walk through the publishing workflow behind skgplus.cn.">
+<meta property="og:title" content="SKG+: one row in, one bilingual page out">
+<meta property="og:description" content="Follow one light show from a spreadsheet row to a live page in English and Chinese.">
+<meta property="og:image" content="https://julianz.space/live/skg-workflow/film.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="skg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img src="skg.png" alt="SKG+" width="60" height="40">
+  <a href="/work/skgplus">Back to the case study</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>One row in, one bilingual page out</h1>
+    <div>
+      <p>SKG+ runs 147 works from a single Google Sheet. Follow one of them, a light show in Berlin, from its folder to the live site.</p>
+      <button class="btn" id="play" type="button">Play the whole run</button>
+    </div>
+  </section>
+
+  <section aria-label="Workflow map" class="map" id="map">
+    <svg id="wires" aria-hidden="true"></svg>
+    <button class="node" type="button" id="n-work" data-step="0"><img class="cover" src="image-01.jpg" alt=""><b>VM198</b><span>The work</span></button>
+    <button class="node" type="button" id="n-gumlet" data-step="1"><img src="gumlet.svg" alt=""><b>Gumlet</b><span>Film library</span></button>
+    <button class="node" type="button" id="n-bunny" data-step="2"><img src="bunny.svg" alt=""><b>Bunny</b><span>Image host</span></button>
+    <button class="node" type="button" id="n-sheet" data-step="3"><img src="gs.svg" alt=""><b>Google Sheets</b><span>CMS Base</span></button>
+    <button class="node" type="button" id="n-cms" data-step="4"><img src="framer.svg" alt=""><b>Framer CMS</b><span>Same field names</span></button>
+    <button class="node site" type="button" id="n-site" data-step="5"><img src="skg.png" alt=""><b>skgplus.cn</b><span>English and 中文</span></button>
+    <span class="sync" id="sync"><img src="make.svg" alt="">Make syncs</span>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="say">
+      <h2 id="say-h"></h2>
+      <p id="say-p"></p>
+      <p class="why" id="say-w"></p>
+      <div class="move">
+        <button type="button" class="btn quiet" id="prev">Back</button>
+        <button type="button" class="btn" id="next">Next step</button>
+      </div>
+    </div>
+    <div class="show" id="show"></div>
+  </section>
+
+  <section class="count">
+    <h2>What the one sheet carries</h2>
+    <dl>
+      <div><dt>147</dt><dd>works, each one a row</dd></div>
+      <div><dt>1,315</dt><dd>links to pictures on the image host</dd></div>
+      <div><dt>147</dt><dd>films streamed from the video library</dd></div>
+      <div><dt>2</dt><dd>languages, written side by side</dd></div>
+    </dl>
+    <p>Counted in the live sheet and CMS on 31 December 2026.</p>
+  </section>
+
+  <section class="real">
+    <h2>The real sheet</h2>
+    <figure><img src="sheet-works.jpg" width="2000" height="1114" loading="lazy" alt="The Works tab of SKG+ CMS Base in Google Sheets, with the row for Donkey, Dog, Cat, Rooster selected"><figcaption>The Works tab. Page address, English title, Chinese title and film number open every row.</figcaption></figure>
+    <figure><img src="sheet-rules.jpg" width="2000" height="557" loading="lazy" alt="The Notes tab, with a filling rule written in Chinese above each column"><figcaption>The Notes tab. The rule for each column is written above it, with the ones that break pages in red.</figcaption></figure>
+  </section>
+</main>
+<footer>Workflow and website by Yutong Zhu for SKG+. Light shows and photographs belong to SKG+.</footer>
+<script src="app.js"></script>
+</body>
+</html>

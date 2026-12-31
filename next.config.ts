@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/skg-workflow",
+        destination: "/live/skg-workflow/index.html",
+        permanent: false,
+      },
+      {
         source: "/smataste",
         destination: "/live/smataste/index.html",
         permanent: false,

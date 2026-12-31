@@ -286,6 +286,8 @@ export const PROJECTS: Project[] = [
     "featured": true,
     "thumbnail": "/thumbnails/skgplus.jpg",
     "href": "/work/skgplus",
+    "liveUrl": "/live/skg-workflow/index.html",
+    "liveLabel": "Try the publishing workflow",
     "caseStudy": {
       "role": "Web Designer, contract and remote",
       "timeline": "2025 to 2026, shipped client website and ongoing maintenance",
@@ -294,10 +296,11 @@ export const PROJECTS: Project[] = [
       "challenge": "SKG+ had a rich body of projection mapping, exhibitions, cultural heritage, LED, and show work, but the old site made visitors decode the studio through broad service labels and dense visual presentation.\n\nThe design problem was not to make the site louder. It was to make the studio easier to understand internationally while letting the work remain the spectacle.",
       "research": "I mapped the content operation with the founder and internal content team, then audited how the archive needed to support media-heavy projects, frequent updates, and different client audiences.\n\nThe hypothesis was that a quieter frame and category-first structure would improve scanning more than another immersive visual layer. The site's job became selection and orientation, not decoration.",
       "strategy": "I organized the archive around project categories and reusable content patterns. Mapping, exhibitions, cultural heritage, LED work, and immersive spaces became browsing logic rather than background copy.\n\nThe visual system stayed restrained because SKG+'s project media is already high-saturation and motion-heavy. The interface should create rhythm, hierarchy, and trust.",
-      "implementation": "I designed the site information architecture, category logic, visual direction, motion cues, and maintainable publishing workflow. The same system then helped the team ship a related mapping contest site under a compressed timeline.\n\nThe key implementation decision was to treat content operations as part of UX: project data, media hosting, filtering, and responsive presentation all had to work for maintainers, not only visitors.",
+      "implementation": "I designed the site information architecture, category logic, visual direction, motion cues, and maintainable publishing workflow. The same system then helped the team ship a related mapping contest site under a compressed timeline.\n\nThe key implementation decision was to treat content operations as part of UX: project data, media hosting, filtering, and responsive presentation all had to work for maintainers, not only visitors.\n\nThe old Framer backend was hard to keep in order, so I moved the content into one Google Sheet, CMS Base. Each work is one row and has one number. Films go to Gumlet, pictures go to Bunny, and the row holds the links. The Framer fields carry the same names as the columns, and Make syncs the row into the site.\n\nEach column has its filling rule written above it, so the client team can add a work without opening the page builder. English and Chinese sit side by side in the row, which keeps the two versions of a page together.",
       "results": "The public evidence is a shipped client website, a scalable archive for more than 170 works, and an adjacent competition site launched quickly from the same system logic. The case shows client delivery, IA, motion direction, and maintainable web design under real constraints.",
       "lessons": "A client site can fail even when it looks impressive if the team cannot maintain it. The strongest design decision was reducing visual noise so the work, taxonomy, and publishing workflow could carry the experience.",
       "nextSteps": "The next useful improvement is stronger public documentation of the publishing workflow, with a clean pipeline diagram and fresh live-site screenshots for desktop and mobile.",
+      "film": { "src": "/work/skgplus/workflow/workflow-film.mp4", "poster": "/work/skgplus/workflow/workflow-film.jpg" },
       "media": [
         {
           "section": "challenge",
@@ -316,8 +319,33 @@ export const PROJECTS: Project[] = [
         },
         {
           "section": "strategy",
+          "src": "/work/skgplus/workflow/filters.jpg",
+          "caption": "One archive, regrouped. Immersive Space, Global Award and Culture Travel each regroup the same works, and the View switch changes how many sit on a row."
+        },
+        {
+          "section": "strategy",
           "src": "/work/skgplus/strategy/function-section-draft-planning.jpg",
           "caption": "Early section planning: translating old service modules into reusable portfolio sections, category entry points, and media-led project views."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/skgplus/workflow/cms-base-works.jpg",
+          "caption": "CMS Base, the sheet that runs the site. 147 works, one row each. The page address, English title, Chinese title and film number open every row."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/skgplus/workflow/cms-base-rules.jpg",
+          "caption": "The filling rules, written above each column in Chinese for the client team. Red marks what would break a page: special characters or a repeated address."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/skgplus/workflow/one-row-two-languages.jpg",
+          "caption": "One row, two pages. The film, number and pictures are shared. Only the words change between English and Chinese."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/skgplus/workflow/phone.jpg",
+          "caption": "On a phone the archive keeps two works per row, and the categories fold into a two column grid."
         },
         {
           "section": "implementation",
@@ -357,6 +385,20 @@ export const PROJECTS: Project[] = [
           "decision": "I paired a restrained international frame with compact icons, hover states, and showreel-like motion cues.",
           "why": "The quiet frame lets the media carry the spectacle while motion explains the temporal nature of the work.",
           "outcome": "restrained framing, compact icons, hover states, and showreel cues let the project media carry spectacle while visitors keep orientation."
+        },
+        {
+          "title": "One sheet in place of a tangled backend",
+          "problem": "The Framer backend I took over was messy, and each new work brought text, films and pictures that had to stay in step.",
+          "decision": "I made a Google Sheet the only place to edit and gave each work one number that links its row, its film and its picture folder.",
+          "why": "A spreadsheet needs no training in the page builder, and a shared number makes a missing part easy to trace.",
+          "outcome": "147 works now sit in one sheet, with 1,315 image links and a film for every work."
+        },
+        {
+          "title": "Two languages in one row",
+          "problem": "The same film had to be set up twice, once for each language, and two versions edited apart can drift.",
+          "decision": "I placed the two titles and the two descriptions side by side, and let both pages share the same film, pictures and number.",
+          "why": "An editor sees at once if a translation is missing, and changes a film or a picture only once.",
+          "outcome": "every work opens in English or Chinese from the same row, with a switch in the site header."
         }
       ]
     }
