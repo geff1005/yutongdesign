@@ -919,10 +919,10 @@ export const PROJECTS: Project[] = [
     "slug": "meta-station",
     "title": "HUAWEI Meta Station",
     "cardHeadline": "Turning the lock screen into an interactive social space",
-    "description": "A phone theme with a lock screen you can turn, light and dark modes, and one set of icons.",
+    "description": "Interactive UI theme for HUAWEI HarmonyOS with lockscreen interaction, a 3D scene, and day and night sensing.",
     "researchQuestion": "Will the metaverse be the future of online network and remote work?",
-    "intro": "Meta Station is a phone theme that treats the lock screen as a small social place rather than a utility tile. Press and hold the screen and a 3D city turns. Made in the HUAWEI Cloud Image Studio workshop.",
-    "type": "Phone Theme",
+    "intro": "As UX Designer intern at HUAWEI in Chengdu (Sep to Dec 2022), I shipped two design systems for phone and watch faces on the Huawei Theme Store. Alongside that, I redesigned 68 first-party icons, adapted 51 third-party icons for HarmonyOS, and launched a new HarmonyOS interaction template. Meta Station is the flagship of the work. a HarmonyOS theme that treats the lock screen as a small social place rather than a utility tile.",
+    "type": "HUAWEI HarmonyOS Theme",
     "year": 2022,
     "tags": [
       "HUAWEI",
@@ -938,23 +938,28 @@ export const PROJECTS: Project[] = [
     "liveLabel": "Try it on a foldable iPhone",
     "href": "/work/meta-station",
     "caseStudy": {
-      "role": "Co-designer",
-      "timeline": "Nov 2021 to May 2022",
-      "team": "Team of two, with Mu Haiyang",
-      "impact": "A theme package that translated the virtual social space brief into a coherent phone surface: a low-poly 3D world, day and night states, press-triggered scene motion, several wallpapers, and matching icon and weather language.",
+      "role": "UX Intern · HUAWEI Co., Ltd · Chengdu, China",
+      "timeline": "2022 (internship)",
+      "team": "UX intern under the HUAWEI Theme Design team. Designed the lockscreen interaction system, the day and night state mode, the 3D scene, and the multi-wallpaper variants for a single theme product.",
+      "impact": "Shipped a HarmonyOS theme package that translated the virtual social space brief into a coherent phone surface: low-poly 3D world, day/night states, press-triggered scene motion, multi-wallpaper variants, and matching icon/weather language.",
       "film": { "src": "/play/previews/meta-station-film.mp4", "poster": "/play/previews/meta-station-film.jpg" },
-      "challenge": "During the pandemic, online work and social life became normal, but mobile lock screens still behaved like static skins: glanceable, decorative, and quickly dismissed. The original concept brief framed Meta Station around rising demand for online social spaces and the coming overlap between physical life and virtual worlds.\n\nThe design question became: how can a phone theme make the front door of the phone feel like a small virtual social space, without turning a lightweight lock screen into a heavy app?",
-      "research": "Style direction: bright 3D tones, virtual social life, techno style, and a fusion of flat and 3D effects. Target group: people aged 21 to 26 who pursue new concepts, have a strong interest in virtual reality, and like immersive experience.\n\nThe design philosophy was to use the idea of the metaverse to attract people, give them an immersive view, and focus on fun.",
-      "strategy": "Three commitments shaped the work. The first was treating the lock screen as a front door rather than a doormat: somewhere the user could press to reveal a small anecdote, swipe sideways to look around the scene, and discover hidden eggs in the map.\n\nThe second was making the scene aware of time. The same city shifts colour, light, and mood between morning and night, while keeping its architecture intact, so it reads as one place living through a day rather than two unrelated palettes.\n\nThe third was speaking a single visual language across every surface. City, desktop, weather widgets, and icons all sit inside the same low-poly grammar, so the theme feels like one inhabited world.",
-      "implementation": "The work covered three connected pieces: building the 3D scene, designing the UI theme, and defining the lock screen interaction. Out the other end came the city, several wallpapers, a day and night transition, 51 icons, and a weather icon family that sits inside the same visual world.\n\nThe lock screen interaction reads like a short sequence. When the screen is pressed, a rotating panorama of the city appears. When released, the view returns to the city centre. The user can swipe left or right to move the camera and find hidden eggs in the map.",
-      "results": "One coherent world across the phone. The final package bundles the UI theme, the lock screen interaction, the 3D scene, day and night mode, several wallpapers, the icons, and watch faces.",
-      "lessons": "Two ideas carry forward from this project. The first is that a theme is a tiny game world rather than a skin. Once the lock screen has anecdotes, a swipeable point of view, and hidden details, it stops being decoration and becomes a place users return to between tasks. The second is that time itself can be a design surface. Day and night is not only a palette switch but an opportunity to give the theme a life cycle that maps to the rhythm of the user's day.",
-      "nextSteps": "Bring the same scene-as-place pattern to other screens. The first step is a foldable phone, where opening the hinge turns the city and widens the view. It is a new concept demo from December 2026, and you can try it from the top of this page.",
+      "challenge": "During the pandemic, online work and social life became normal, but mobile lock screens still behaved like static skins: glanceable, decorative, and quickly dismissed. The original concept brief framed Meta Station around rising demand for online social spaces and the coming overlap between physical life and virtual worlds.\n\nThe design question became: how can a HarmonyOS theme make the phone's front door feel like a small virtual social space, without turning a lightweight lock screen into a heavy app?",
+      "research": "Style direction: 3D bright tone, virtual nostalgic, modernism, fashion style, future-of-the-past 80s to 90s. Target age groups: 21 to 35 year old hot-company employees and content seekers, the same fashion as the world.\n\nDesign philosophy borrowed from one internal note: 'Use the concept of meta-station to allow users to predict scenarios while navigating, creating fun in entertainment.'",
+      "strategy": "Three commitments shaped the work. The first was treating the lock screen as a front door rather than a doormat. somewhere the user could press to reveal a small anecdote, swipe sideways to look around the scene, and discover hidden eggs in the map. The second was making the scene aware of time. The same city shifts colour, light, and mood between morning and night, while keeping its characters and architecture intact, so it reads as one place living through a day rather than two unrelated palettes. The third was speaking a single visual language across every surface. City, desktop, weather widgets, and icons all sit inside the same lowpoly grammar so the theme feels like one inhabited world rather than a folder of loosely related assets.",
+      "implementation": "The work covered three connected pieces. authoring the 3D scene, designing the UI theme, and writing the lockscreen interaction logic. Out the other end came a meta-station city environment, multiple wallpaper variants, a day and night transition, and a weather-icon family that sits inside the same visual world as the rest of the theme.\n\nThe lockscreen interaction itself reads like a short sequence. When the desktop is pressed, a floating panorama of the meta-station appears. When released, the view returns to the city centre. Pressing reveals scene anecdotes, and the user can swipe left or right to move the camera and find hidden eggs in the map.",
+      "results": "A complete HUAWEI Theme product that ships as a single coherent world. It bundles the UI theme, the lockscreen interaction, the 3D scene, day and night mode, multiple wallpaper variants, and a matching weather-icon family. Released on HUAWEI Themes as Meta-Station UI.",
+      "lessons": "Two ideas carry forward from this project. The first is that a theme is a tiny game world rather than a skin. Once the lockscreen has anecdotes, a swipeable point of view, and hidden details, it stops being decoration and becomes a place users return to between tasks. The second is that time itself can be a design surface. Day and night is not only a palette switch but an opportunity to give the theme a life cycle that maps to the rhythm of the user's day.",
+      "nextSteps": "Bring the same scene-as-place pattern into other small-screen surfaces. Apple Watch faces, in-flight entertainment lockscreens, smart-fridge ambient displays. Anywhere a screen sits in a person's life for hours but is treated as a static surface.",
       "media": [
         {
           "section": "challenge",
           "src": "/work/meta-station/portfolio/01-overview.jpg",
-          "caption": "Original concept board: the city, the press interaction, day and night mode, wallpapers, and weather icons."
+          "caption": "Original concept framing. a pandemic-era virtual social space translated into a lightweight HarmonyOS lockscreen theme."
+        },
+        {
+          "section": "implementation",
+          "src": "/work/meta-station/portfolio/02-3d-scenes.jpg",
+          "caption": "3D scene system, lockscreen interaction (anecdote-pressing + swipeable POV), day and night mode, multiple wallpaper variants, and the weather-icon family."
         },
         {
           "section": "strategy",
@@ -965,11 +970,6 @@ export const PROJECTS: Project[] = [
           "section": "strategy",
           "src": "/craft/meta-station/night.jpg",
           "caption": "The same city at night."
-        },
-        {
-          "section": "implementation",
-          "src": "/work/meta-station/portfolio/02-screens-and-icons.jpg",
-          "caption": "System screens, watch face, and the 3D icons."
         },
         {
           "section": "implementation",
@@ -988,23 +988,23 @@ export const PROJECTS: Project[] = [
         }
       ],
       "designQuestions": [
-        "How might a lock screen become a tiny world instead of a static wallpaper?",
+        "How might a HarmonyOS lockscreen become a tiny world instead of a static wallpaper?",
         "How can day and night states communicate a system mood without adding interaction complexity?"
       ],
       "keyDecisions": [
         {
           "title": "Build a world, not a wallpaper",
-          "problem": "A static lock screen image can be visually rich, but it does not make the phone feel responsive to time and context.",
-          "decision": "We designed Meta Station as a miniature spatial scene with day and night states.",
+          "problem": "A static lockscreen image can be visually rich, but it does not make the phone feel responsive to time and context.",
+          "decision": "I designed Meta Station as a miniature spatial scene with day and night states.",
           "why": "A world model gives the interface a sense of continuity while staying lightweight enough for a phone surface.",
           "outcome": "The concept feels more like an ambient system identity than a decorative background."
         },
         {
           "title": "Use state change as the motion story",
-          "problem": "Extra interactions would make the lock screen concept feel heavy and less realistic for the platform.",
-          "decision": "We focused the motion language on transitions between environmental states.",
-          "why": "Time-based change is understandable, glanceable, and aligned with how people already read a lock screen.",
-          "outcome": "The film and the lock screen demo communicate the concept quickly without needing a full app flow."
+          "problem": "Extra interactions would make the lockscreen concept feel heavy and less platform-realistic.",
+          "decision": "I focused the motion language on transitions between environmental states.",
+          "why": "Time-based change is understandable, glanceable, and aligned with how people already read lockscreen context.",
+          "outcome": "The final card and motion assets communicate the concept quickly without needing a full app flow."
         }
       ]
     }
