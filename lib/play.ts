@@ -772,6 +772,27 @@ const MANUAL: PlayItem[] = [
     },
   },
   {
+    slug: "campus-impressions",
+    name: "Campus Impressions",
+    year: 2020,
+    kind: "image",
+    category: "photography",
+    aspectRatio: "1600/1066",
+    chips: ["Photo series", "Campus", "Autumn light"],
+    description: "Sichuan Fine Arts Institute in autumn, photographed in my first term there.",
+    src: "/craft/gems/campus-impressions-lotus.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/gems/campus-impressions-lotus.jpg", width: 1600, height: 1066, alt: "Lotus Pond: withered lotus over green water" },
+      rest: [
+        { src: "/craft/gems/campus-impressions-museum.jpg", width: 1600, height: 1066, alt: "The Art Museum in Morning Light: a wall of painted tiles under a blue sky", half: true },
+        { src: "/craft/gems/campus-impressions-cafe.jpg", width: 1600, height: 1066, alt: "A Moment: orange chairs behind a window with drawings on it", half: true },
+        { src: "/craft/gems/campus-impressions-eighty.jpg", width: 1600, height: 1066, alt: "Celebrating 80: a wall of red and white balloons for the school's anniversary", half: true },
+        { src: "/craft/gems/campus-impressions-after-school.jpg", width: 1600, height: 1066, alt: "After School: students walking behind the trees", half: true },
+      ],
+    },
+  },
+  {
     slug: "selfie-collage",
     name: "Selfie Collage",
     year: 2022,
