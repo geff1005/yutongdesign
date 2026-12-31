@@ -3320,6 +3320,7 @@ section { position: relative; }
 .play-preview-action {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   min-height: 34px;
   padding: 7px 13px;
   border-radius: 999px;

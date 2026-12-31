@@ -8,6 +8,7 @@
 //      iCloud folders as the source of truth; the website re-syncs on demand.
 
 import manifest from "./_play-manifest.json";
+import { COURSES, THEMES } from "./tags";
 
 export type PlayCategory =
   | "3d-art"
@@ -758,7 +759,7 @@ const MANUAL: PlayItem[] = [
     kind: "image",
     category: "photography",
     aspectRatio: "1600/2133",
-    chips: ["Photo series", "Composition", "Formal Language course"],
+    chips: ["Photo series", "Composition"],
     description: "Four sets of six photographs on form, light and colour, from my first year at Sichuan Fine Arts Institute.",
     src: "/craft/gems/yellow-black-pop-main.jpg",
     hasDetail: true,
@@ -1082,7 +1083,13 @@ const merged = [
   // Earliest work, so it closes the page.
 ].sort((a, b) => Number(a.slug === "entrance-exam-works") - Number(b.slug === "entrance-exam-works"));
 
-export const PLAY_ITEMS: PlayItem[] = merged.filter((item) => !HIDDEN.has(item.slug));
+export const PLAY_ITEMS: PlayItem[] = merged
+  .filter((item) => !HIDDEN.has(item.slug))
+  .map((item) => {
+    const tags = [...(THEMES[item.slug] ?? []), ...(COURSES[item.slug] ?? []).map((course) => `Course: ${course}`)];
+    if (tags.length === 0) return item;
+    return { ...item, chips: [...new Set([...(item.chips ?? [CATEGORY_LABEL[item.category]]), ...tags])] };
+  });
 
 export function findPlayItem(slug: string) {
   return PLAY_ITEMS.find((p) => p.slug === slug);

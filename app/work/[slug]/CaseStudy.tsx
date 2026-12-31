@@ -1,3 +1,4 @@
+import { COURSES, THEMES } from "@/lib/tags";
 import { Fragment } from "react";
 import Link from "next/link";
 import Spline from "@splinetool/react-spline/next";
@@ -543,6 +544,8 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
             ["Role", cs?.role],
             ["Timeline", cs?.timeline ?? String(project.year)],
             ["Team", cs?.team],
+            ["Themes", THEMES[project.slug]?.join(", ")],
+            ["Course", COURSES[project.slug]?.join(", ")],
           ].map(
             ([label, value]) =>
               value && (
