@@ -751,6 +751,7 @@ const MANUAL: PlayItem[] = [
   {
     slug: "nike-neon-line-posters",
     name: "NIKE X NEON Line Posters",
+    year: 2021,
     kind: "image",
     category: "graphic-design",
     aspectRatio: "1131/1600",
@@ -773,7 +774,7 @@ const MANUAL: PlayItem[] = [
     kind: "image",
     category: "graphic-design",
     aspectRatio: "1069/1600",
-    chips: ["Poster", "Illustrator"],
+    chips: ["Poster", "Illustrator", "After Effects"],
     description: "A poster pair with tilted checker bowls, chopsticks and flat colour bars.",
     src: "/craft/gems/365-checker-bowls-main.jpg",
     hasDetail: true,
