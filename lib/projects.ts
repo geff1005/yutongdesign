@@ -58,6 +58,9 @@ export type Project = {
       section: 'challenge' | 'research' | 'strategy' | 'implementation' | 'results' | 'lessons' | 'nextSteps';
       src: string;
       kind?: 'image' | 'video';
+      // A heading and a short text above the picture. The section text then comes first.
+      title?: string;
+      text?: string;
       poster?: string;
       caption?: string;
       aspectRatio?: '16/9' | '4/3' | '3/4' | '1/1' | '21/9';
@@ -294,38 +297,79 @@ export const PROJECTS: Project[] = [
       "team": "Worked with the founder, internal content lead, and principal creators. I owned visual direction, information architecture, category logic, interaction planning, and publishing workflow design.",
       "impact": "Reframed SKG+ from a service-led studio site into an international-facing immersive portfolio. The work turned a static services grid into a clearer taxonomy, restrained visual language, and motion-led archive for more than 170 works.",
       "challenge": "SKG+ had a rich body of projection mapping, exhibitions, cultural heritage, LED, and show work, but the old site made visitors decode the studio through broad service labels and dense visual presentation.\n\nThe design problem was not to make the site louder. It was to make the studio easier to understand internationally while letting the work remain the spectacle.",
-      "research": "I mapped the content operation with the founder and internal content team, then audited how the archive needed to support media-heavy projects, frequent updates, and different client audiences.\n\nThe hypothesis was that a quieter frame and category-first structure would improve scanning more than another immersive visual layer. The site's job became selection and orientation, not decoration.",
-      "strategy": "I organized the archive around project categories and reusable content patterns. Mapping, exhibitions, cultural heritage, LED work, and immersive spaces became browsing logic rather than background copy.\n\nThe visual system stayed restrained because SKG+'s project media is already high-saturation and motion-heavy. The interface should create rhythm, hierarchy, and trust.",
+      "research": "I compared the works pages of eight immersive studios at the same screen width. Each has to show a large body of light and motion work, and each solves it in a different way.\n\nThree findings shaped SKG+. Most of these studios keep a black frame, so the interface disappears behind the work. Pictures sell the studio, so they should own the row. And a long archive needs a way in: only three of the eight group their works by type or status on this page.\n\nInside the studio, I mapped the content operation with the founder and the content team: who writes a work up, where the films and pictures come from, and what broke each time a page was updated.",
+      "strategy": "The strategy is one calm grid that the visitor controls. The works are already bright and full of motion, so the frame stays black, small and consistent, and each part of it solves one problem.",
       "implementation": "I designed the site information architecture, category logic, visual direction, motion cues, and maintainable publishing workflow. The same system then helped the team ship a related mapping contest site under a compressed timeline.\n\nThe key implementation decision was to treat content operations as part of UX: project data, media hosting, filtering, and responsive presentation all had to work for maintainers, not only visitors.\n\nThe old Framer backend was hard to keep in order, so I moved the content into one Google Sheet, CMS Base. Each work is one row and has one number. Films go to Gumlet, pictures go to Bunny, and the row holds the links. The Framer fields carry the same names as the columns, and Make syncs the row into the site.\n\nEach column has its filling rule written above it, so the client team can add a work without opening the page builder. English and Chinese sit side by side in the row, which keeps the two versions of a page together.",
-      "results": "The public evidence is a shipped client website, a scalable archive for more than 170 works, and an adjacent competition site launched quickly from the same system logic. The case shows client delivery, IA, motion direction, and maintainable web design under real constraints.",
-      "lessons": "A client site can fail even when it looks impressive if the team cannot maintain it. The strongest design decision was reducing visual noise so the work, taxonomy, and publishing workflow could carry the experience.",
-      "nextSteps": "The next useful improvement is stronger public documentation of the publishing workflow, with a clean pipeline diagram and fresh live-site screenshots for desktop and mobile.",
-      "film": { "src": "/work/skgplus/workflow/workflow-film.mp4", "poster": "/work/skgplus/workflow/workflow-film.jpg" },
+      "results": "skgplus.cn is live in English and Chinese, with 147 works in one archive. The client team adds a work by filling in a row, without opening the page builder.\n\nThe same grid, header and language switch then carried a second site, the Asia Mapping Art Contest, which was ready in about three weeks.",
+      "lessons": "Spacing is a rule before it is a taste. Once the margin and the gap shared one number, new works stopped breaking the page.\n\nDesign for the longer language first. Chinese and English titles never have the same length, so the space under each picture has to be planned for both.\n\nGive the visitor the layout decision. A client comparing studios and a curator looking for one work need different grids, and one small switch serves both.\n\nA site lasts only if the team can feed it. The sheet behind the site mattered as much as the page in front.",
+      "nextSteps": "The next useful step is measurement: which categories people open, which view they choose, and where they stop scrolling.",
       "media": [
         {
           "section": "challenge",
-          "src": "/work/skgplus/research/skgplus-legacy-service-home.png",
-          "caption": "Legacy SKG+ homepage before the redesign: a dark service-led entrance where About, Works, Class, Exhibition, Honor, and Find carried the site's main logic. This became the before-state for reframing the studio as an international-facing portfolio."
+          "src": "/work/skgplus/workflow/before-now.jpg",
+          "caption": "Left, the SKG+ homepage before the redesign, with six doors named after company departments. Right, the live works page in 2026."
         },
         {
           "section": "research",
-          "src": "/work/skgplus/research/skgplus-home-2026.jpg",
-          "caption": "Live skgplus.cn homepage captured in 2026: the final direction keeps the brand stark and quiet so the studio's show imagery can carry the spectacle."
+          "src": "/work/skgplus/workflow/studios.jpg",
+          "title": "Eight studios, side by side",
+          "text": "Six of the eight use a black or near black frame. Moment Factory filters by five dropdowns, teamLab by exhibition status, and fuse* by type. The other five leave visitors to scroll or guess.",
+          "caption": "Works pages captured at 1600 px wide in December 2026."
+        },
+        {
+          "section": "research",
+          "src": "/work/skgplus/workflow/grids.jpg",
+          "title": "What the grids have in common",
+          "text": "I measured margin, gap and columns on each page. The pictures fill between 41 and 93 percent of a row. SKG+ gives them 95 percent. None of the eight pages lets the visitor change how many works sit in a row, so that became the opening for SKG+.",
+          "caption": "Drawn to scale from the pages above. The percentage is the share of the screen width given to pictures."
         },
         {
           "section": "strategy",
-          "src": "/work/skgplus/research/skgplus-works-2026.jpg",
-          "caption": "Works archive on the live site: category filters turn heterogeneous public-space projects into a browsable system for clients and collaborators."
+          "src": "/work/skgplus/workflow/ia.jpg",
+          "title": "Five categories, five sub pages",
+          "text": "The old site opened on six company doors. I replaced them with one archive and five sub pages. Each work belongs to one category, so nobody meets it twice, and each category has its own address that can be sent to a client.",
+          "caption": "The information architecture, drawn with all 147 works."
         },
         {
           "section": "strategy",
-          "src": "/work/skgplus/workflow/filters.jpg",
-          "caption": "One archive, regrouped. Immersive Space, Global Award and Culture Travel each regroup the same works, and the View switch changes how many sit on a row."
+          "src": "/work/skgplus/workflow/category-switch.mp4",
+          "kind": "video",
+          "poster": "/work/skgplus/workflow/category-switch.jpg",
+          "title": "Switching category",
+          "text": "The category bar stays in the same place on every sub page. A white square marks where you are, and only the works below it change.",
+          "caption": "Recorded on the live site."
         },
         {
           "section": "strategy",
-          "src": "/work/skgplus/strategy/function-section-draft-planning.jpg",
-          "caption": "Early section planning: translating old service modules into reusable portfolio sections, category entry points, and media-led project views."
+          "src": "/work/skgplus/workflow/view-switch.mp4",
+          "kind": "video",
+          "poster": "/work/skgplus/workflow/view-switch.jpg",
+          "title": "The View switch",
+          "text": "One layout cannot suit 147 works and every visitor. A small switch at the bottom sets the row: two, three or four works on a desktop, up to three on a tablet, one or two on a phone. Two is for looking closely. Four is for scanning.",
+          "caption": "Recorded on the live site, desktop and phone."
+        },
+        {
+          "section": "strategy",
+          "src": "/work/skgplus/workflow/spacing.jpg",
+          "title": "Spacing from one number",
+          "text": "The page margin and the gap between pictures are always the same: 20 px on wide screens, 15 px on tablet and phone. The space under each picture is fixed too, so every row starts on the same line whatever the title says.",
+          "caption": "The red bars are the same 20 px. The dashed boxes are the caption space."
+        },
+        {
+          "section": "strategy",
+          "src": "/work/skgplus/workflow/bilingual.jpg",
+          "title": "Two languages, one layout",
+          "text": "Chinese and English titles never have the same length. I kept room for two lines under each picture, so changing the language changes the words and nothing else moves. The switch in the header keeps you on the same work.",
+          "caption": "The same rows in English and Chinese. The red lines sit at the same height on both pages."
+        },
+        {
+          "section": "strategy",
+          "src": "/work/skgplus/workflow/workflow-film.mp4",
+          "kind": "video",
+          "poster": "/work/skgplus/workflow/workflow-film.jpg",
+          "title": "The publishing workflow",
+          "text": "A grid only stays tidy if new works arrive in the same shape. I moved the content out of the page builder into one Google Sheet. Films go to Gumlet, pictures to Bunny, and one row publishes both language pages.",
+          "caption": "The workflow from one row to a finished page."
         },
         {
           "section": "implementation",
@@ -343,29 +387,19 @@ export const PROJECTS: Project[] = [
           "caption": "One row, two pages. The film, number and pictures are shared. Only the words change between English and Chinese."
         },
         {
-          "section": "implementation",
+          "section": "results",
+          "src": "/work/skgplus/research/skgplus-home-2026.jpg",
+          "caption": "The live homepage in 2026. The studio's name and one film, on black."
+        },
+        {
+          "section": "results",
           "src": "/work/skgplus/workflow/phone.jpg",
           "caption": "On a phone the archive keeps two works per row, and the categories fold into a two column grid."
         },
         {
-          "section": "implementation",
-          "src": "/work/skgplus/02-shenzhen-yantian.jpg",
-          "caption": "Shenzhen Yantian. A 200-million-pixel LED immersive space shaped the new visual logic: large media first, interface second."
-        },
-        {
           "section": "results",
-          "src": "/work/skgplus/01-berlin-circle.jpg",
-          "caption": "Berlin Festival of Lights. SKG+ CHINA mapped the Brandenburg Gate with the CIRCLE programme, so the rebuilt archive needed to surface international work quickly."
-        },
-        {
-          "section": "results",
-          "src": "/work/skgplus/03-qingdao-beer-festival.jpg",
-          "caption": "Qingdao Beer Festival, 34th edition. A brand-forward mapping show that demonstrates why the site needed fast publishing and strong media hierarchy."
-        },
-        {
-          "section": "results",
-          "src": "/work/skgplus/04-scfai-museum-yuan-su-iv.jpg",
-          "caption": "Sichuan Fine Arts Institute Museum Night, Elements IV. The mapped stage became a high-traffic archive entry, so the template had to support strong cover imagery."
+          "src": "/work/skgplus/workflow/contest-site.jpg",
+          "caption": "amacontest.com, the contest site built from the same system."
         }
       ],
       "designQuestions": [
@@ -375,7 +409,7 @@ export const PROJECTS: Project[] = [
         {
           "title": "Service tiles to portfolio taxonomy",
           "problem": "The old site explained SKG+ through broad service doors, but visitors still had to decode what kind of creative work the studio actually made.",
-          "decision": "I rebuilt the archive around project categories such as mapping, exhibitions, cultural heritage, LED installations, and immersive spaces.",
+          "decision": "I rebuilt the archive around five categories: Selected Cases, Culture Travel, Immersive Space, Global Award and Event Curation.",
           "why": "Category-first browsing lets international clients scan by experience type, scale, and atmosphere.",
           "outcome": "the new archive foregrounds project categories and more than 170 works instead of asking visitors to start from generic service doors."
         },

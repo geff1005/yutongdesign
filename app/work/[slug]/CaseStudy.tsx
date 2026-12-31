@@ -339,7 +339,14 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
           const pictures = sectionMedia.length > 0 && (
                 <div className="case-media-stack">
                   {sectionMedia.map((m, i) => (
-                    <figure key={i} className="case-media-figure">
+                    <Fragment key={i}>
+                    {m.title && (
+                      <div className="case-prose" style={{ marginTop: i ? 32 : 0 }}>
+                        <h3 style={{ fontSize: 20, fontWeight: 500, lineHeight: 1.3, margin: "0 0 8px" }}>{m.title}</h3>
+                        <p className="case-paragraph" style={{ margin: 0 }}>{m.text}</p>
+                      </div>
+                    )}
+                    <figure className="case-media-figure">
                       {m.kind === "video" ? (
                         <video
                           src={m.src}
@@ -353,7 +360,7 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={m.src}
-                          alt={m.caption ?? ""}
+                          alt={m.title ?? m.caption ?? ""}
                           className="case-media-image"
                           loading="lazy"
                         />
@@ -364,21 +371,24 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
                         </figcaption>
                       )}
                     </figure>
+                    </Fragment>
                   ))}
                 </div>
               );
+          const textFirst = sectionMedia.some((m) => m.title);
           const mainSection = (
             <section key={key} id={key} className="case-section">
               <h2 className="case-h2">
                 {title} <em>{emphasis}</em>
               </h2>
-              {key !== "challenge" && pictures}
+              {key !== "challenge" && !textFirst && pictures}
               <div className="case-prose">
                 {key === "results" && !project.summary && cs.impact && (
                   <p className="case-paragraph">{cs.impact}</p>
                 )}
                 <ProseBlock text={text} />
               </div>
+              {textFirst && pictures}
               {(() => {
                 const sectionSplines =
                   project.splineEmbeds?.filter(
