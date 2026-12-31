@@ -752,6 +752,26 @@ const MANUAL: PlayItem[] = [
     },
   },
   {
+    slug: "illustration-yellow-black-pop",
+    name: "Yellow Black Pop",
+    year: 2021,
+    kind: "image",
+    category: "photography",
+    aspectRatio: "1600/2133",
+    chips: ["Photo series", "Composition", "Formal Language course"],
+    description: "Four sets of six photographs on form, light and colour, from my first year at Sichuan Fine Arts Institute.",
+    src: "/craft/gems/yellow-black-pop-main.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/gems/yellow-black-pop-main.jpg", width: 1600, height: 2133, alt: "Six photographs of a patterned jacket in yellow and black" },
+      rest: [
+        { src: "/craft/gems/yellow-black-pop-blue.jpg", width: 1600, height: 2133, alt: "Six photographs of buildings against a deep blue sky" },
+        { src: "/craft/gems/yellow-black-pop-plants.jpg", width: 1600, height: 2133, alt: "Six black and white photographs of leaves and textures" },
+        { src: "/craft/gems/yellow-black-pop-light.jpg", width: 1600, height: 2133, alt: "Six black and white photographs of light in motion" },
+      ],
+    },
+  },
+  {
     slug: "selfie-collage",
     name: "Selfie Collage",
     year: 2022,
