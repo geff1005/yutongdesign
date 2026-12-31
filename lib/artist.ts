@@ -32,25 +32,25 @@ export type StoryParagraph = (string | StoryImage)[];
 // phrase opens the picture behind it, so only add a phrase that has one.
 export const ART_STORY: StoryParagraph[] = [
   [
-    "In high school I trained for China's art school entrance exams. I learned to draw in ",
+    "In high school I joined ",
     { text: "a studio", src: "/artist/story/studio.jpg", width: 800, height: 853, caption: "The studio, July 2019" },
-    " full of easels, and painted ",
-    { text: "fruit stalls", src: "/artist/story/fruit-stall.jpg", width: 675, height: 900, caption: "Fruit stall, entrance exam study, 2019" },
+    " and trained for China's art school entrance exams. I learned to record everyday life, its light and shadow, in ",
+    { text: "watercolour", src: "/artist/story/fruit-stall.jpg", width: 675, height: 900, caption: "Entrance exam study, 2019" },
     ".",
   ],
   [
-    "I passed, and went to Sichuan Fine Arts Institute in Chongqing. I painted ",
-    { text: "a lake", src: "/artist/story/lake.jpg", width: 800, height: 507, caption: "Reflections on a lake, painted from life, 2021" },
-    " from life and made ",
-    { text: "a seal", src: "/artist/story/seal.jpg", width: 800, height: 871, caption: "Seal with my name, 2021" },
-    " with my name on it.",
+    "I went to Sichuan Fine Arts Institute in Chongqing. There I studied drawing, ",
+    { text: "colour", src: "/artist/story/lake.jpg", width: 800, height: 507, caption: "Study from life, 2021" },
+    " and art history, and the traditional Chinese arts of calligraphy and ",
+    { text: "seal carving", src: "/artist/story/seal.jpg", width: 800, height: 871, caption: "Seal study, 2021" },
+    ".",
   ],
   [
-    "My degree was digital media, so the next tools were software. I wrote ",
-    { text: "code that draws", src: "/artist/story/code.jpg", width: 800, height: 800, caption: "Drawing made with Processing, 2021" },
-    " and built ",
-    { text: "a wire frame", src: "/artist/story/wire-frame.jpg", width: 800, height: 713, caption: "Wire structure, 2021" },
-    " big enough to wear.",
+    "My degree was digital media, so the next tools were software. I studied programming and ",
+    { text: "drew with code", src: "/artist/story/code.jpg", width: 800, height: 800, caption: "Drawing made with Processing, 2021" },
+    ", and studied form by building it in ",
+    { text: "wire", src: "/artist/story/wire-frame.jpg", width: 800, height: 713, caption: "Wire structure, 2021" },
+    ".",
   ],
   [
     "Then I learned design thinking, and the work began to answer people. ",
