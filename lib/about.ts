@@ -38,3 +38,27 @@ export const ABOUT_STORY: StoryParagraph[] = [
     " featured me in a story about artists and AI.",
   ],
 ];
+
+// Same skills as the resume. Change both together.
+export const ABOUT_SKILLS = [
+  {
+    title: "Product and UX",
+    items: ["Product design", "UX and UI design", "Interaction design", "Service design", "Web design", "Prototyping", "Design systems"],
+  },
+  {
+    title: "Research",
+    items: ["User research", "User interviews", "User journeys", "Usability testing", "A/B testing", "Workshops"],
+  },
+  {
+    title: "AI",
+    items: ["AI product design", "AI-assisted prototyping", "Claude Code", "Cursor", "ComfyUI"],
+  },
+  {
+    title: "Design and code",
+    items: ["Figma", "Framer", "HTML", "CSS", "Next.js"],
+  },
+  {
+    title: "Visual and motion",
+    items: ["Photoshop", "Illustrator", "InDesign", "After Effects", "Cinema 4D", "TouchDesigner"],
+  },
+];

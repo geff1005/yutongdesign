@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArtStory } from "@/components/ArtStory";
-import { ABOUT_STORY } from "@/lib/about";
+import { ABOUT_SKILLS, ABOUT_STORY } from "@/lib/about";
 import { SITE } from "@/lib/site";
 import "./about.css";
 
@@ -44,6 +44,19 @@ export default function AboutPage() {
           </nav>
         </aside>
       </div>
+      <section className="about-skills" aria-labelledby="about-skills-title">
+        <h2 id="about-skills-title">Skills</h2>
+        {ABOUT_SKILLS.map((group) => (
+          <div className="about-skill-row" key={group.title}>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
     </main>
   );
 }
