@@ -59,7 +59,6 @@
   border: 0;
   background: hsl(var(--bg) / 0.86);
   color: hsl(var(--text));
-  cursor: zoom-out;
   animation: case-window-in 320ms ease-out;
 }
 .case-window::backdrop {
@@ -89,6 +88,16 @@
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
+}
+/* With a mouse, the cross follows the pointer outside the window. The button stays for touch and keyboard. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .case-window {
+    cursor: none;
+  }
+  .case-window-close:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 @keyframes case-window-in {
   from {
