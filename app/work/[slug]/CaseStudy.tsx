@@ -341,7 +341,7 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
                   {sectionMedia.map((m, i) => (
                     <Fragment key={i}>
                     {m.title && (
-                      <div className="case-prose" style={{ marginTop: i ? 32 : 0 }}>
+                      <div className="case-prose" style={{ marginTop: 32 }}>
                         <h3 style={{ fontSize: 20, fontWeight: 500, lineHeight: 1.3, margin: "0 0 8px" }}>{m.title}</h3>
                         <p className="case-paragraph" style={{ margin: 0 }}>{m.text}</p>
                       </div>
@@ -352,7 +352,10 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
                           src={m.src}
                           poster={m.poster}
                           className="case-media-image case-media-video"
-                          controls
+                          controls={!m.loop}
+                          autoPlay={m.loop}
+                          muted={m.loop}
+                          loop={m.loop}
                           playsInline
                           preload="metadata"
                         />

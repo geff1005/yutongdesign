@@ -58,6 +58,8 @@ export type Project = {
       section: 'challenge' | 'research' | 'strategy' | 'implementation' | 'results' | 'lessons' | 'nextSteps';
       src: string;
       kind?: 'image' | 'video';
+      // A short silent recording that plays by itself.
+      loop?: boolean;
       // A heading and a short text above the picture. The section text then comes first.
       title?: string;
       text?: string;
@@ -301,7 +303,7 @@ export const PROJECTS: Project[] = [
       "strategy": "The strategy is one calm grid that the visitor controls. The works are already bright and full of motion, so the frame stays black, small and consistent, and each part of it solves one problem.",
       "implementation": "I designed the site information architecture, category logic, visual direction, motion cues, and maintainable publishing workflow. The same system then helped the team ship a related mapping contest site under a compressed timeline.\n\nThe key implementation decision was to treat content operations as part of UX: project data, media hosting, filtering, and responsive presentation all had to work for maintainers, not only visitors.\n\nThe old Framer backend was hard to keep in order, so I moved the content into one Google Sheet, CMS Base. Each work is one row and has one number. Films go to Gumlet, pictures go to Bunny, and the row holds the links. The Framer fields carry the same names as the columns, and Make syncs the row into the site.\n\nEach column has its filling rule written above it, so the client team can add a work without opening the page builder. English and Chinese sit side by side in the row, which keeps the two versions of a page together.",
       "results": "skgplus.cn is live in English and Chinese, with 147 works in one archive. The client team adds a work by filling in a row, without opening the page builder.\n\nThe same grid, header and language switch then carried a second site, the Asia Mapping Art Contest, which was ready in about three weeks.",
-      "lessons": "Spacing is a rule before it is a taste. Once the margin and the gap shared one number, new works stopped breaking the page.\n\nDesign for the longer language first. Chinese and English titles never have the same length, so the space under each picture has to be planned for both.\n\nGive the visitor the layout decision. A client comparing studios and a curator looking for one work need different grids, and one small switch serves both.\n\nA site lasts only if the team can feed it. The sheet behind the site mattered as much as the page in front.",
+      "lessons": "Spacing is a rule before it is a taste. The longer language sets the layout. The visitor should choose how much to see at once.\n\nWhen the margin and the gap share one number, a new work lands in the right place without any adjusting.\n\nDesign for the longer language first. Chinese and English titles never have the same length, so the space under each picture has to be planned for both.\n\nGive the visitor the layout decision. A client comparing studios and a curator looking for one work need different grids, and one small switch serves both.\n\nA site lasts only if the team can feed it. The sheet behind the site mattered as much as the page in front.",
       "nextSteps": "The next useful step is measurement: which categories people open, which view they choose, and where they stop scrolling.",
       "media": [
         {
@@ -335,6 +337,7 @@ export const PROJECTS: Project[] = [
           "src": "/work/skgplus/workflow/category-switch.mp4",
           "kind": "video",
           "poster": "/work/skgplus/workflow/category-switch.jpg",
+          "loop": true,
           "title": "Switching category",
           "text": "The category bar stays in the same place on every sub page. A white square marks where you are, and only the works below it change.",
           "caption": "Recorded on the live site."
@@ -344,6 +347,7 @@ export const PROJECTS: Project[] = [
           "src": "/work/skgplus/workflow/view-switch.mp4",
           "kind": "video",
           "poster": "/work/skgplus/workflow/view-switch.jpg",
+          "loop": true,
           "title": "The View switch",
           "text": "One layout cannot suit 147 works and every visitor. A small switch at the bottom sets the row: two, three or four works on a desktop, up to three on a tablet, one or two on a phone. Two is for looking closely. Four is for scanning.",
           "caption": "Recorded on the live site, desktop and phone."
