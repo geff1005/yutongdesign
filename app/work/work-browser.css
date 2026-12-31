@@ -47,6 +47,66 @@
   color: hsl(var(--muted));
   font-weight: 400;
 }
+.case-window {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 40px 0 72px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: hsl(var(--bg) / 0.86);
+  color: hsl(var(--text));
+  cursor: zoom-out;
+  animation: case-window-in 320ms ease-out;
+}
+.case-window::backdrop {
+  background: none;
+}
+.case-window-sheet {
+  width: min(1240px, calc(100vw - 160px));
+  min-height: 0;
+  margin: 0 auto;
+  padding: 16px 0 48px;
+  border-radius: 24px;
+  background: hsl(var(--bg));
+  box-shadow: 0 12px 60px rgb(0 0 0 / 0.16);
+  cursor: auto;
+}
+.case-window-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: hsl(var(--text));
+  color: hsl(var(--bg));
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+@keyframes case-window-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  .case-window {
+    padding: 0;
+    background: hsl(var(--bg));
+  }
+  .case-window-sheet {
+    width: 100%;
+    padding-top: 48px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
 ::view-transition-group(*) {
   animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);

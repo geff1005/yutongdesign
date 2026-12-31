@@ -13,6 +13,11 @@ export type Project = {
   videoUrl?: string;
   // Opens the page with this film instead of the still thumbnail.
   heroVideo?: { src: string; poster: string };
+  // First screen of the project page: a hook and one plain paragraph in place of the research
+  // question, intro and impact, and one line of role, time and team. The full versions stay below.
+  hook?: string;
+  summary?: string;
+  facts?: string[];
   pdfUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
@@ -63,6 +68,9 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     "slug": "co-cerebral",
+    "hook": "Six AI roles that show their thinking before you decide.",
+    "summary": "Co Cerebral is a working prototype for learning in a group. Each role speaks from a different angle, so students compare how an answer is formed instead of receiving one polished reply. It grew out of my RCA thesis.",
+    "facts": ["Co-Founder and Designer", "2025 to present", "Solo research and design"],
     "title": "Co Cerebral",
     "cardHeadline": "Making AI reasoning visible before answers",
     "description": "An agentic learning prototype that turns Six Thinking Hats into multi-agent roles for group reasoning, tutor orchestration, and AI literacy.",
@@ -164,6 +172,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "smataste",
+    "hook": "Lunch at work that remembers what you like.",
+    "summary": "SmaTaste is a workplace dining service designed with Sodexo. It explains why it suggests a dish, and it shows the kitchen what people want, so menus, recipes and buying can follow.",
+    "facts": ["Service and Product Designer", "Jan to Jul 2025", "Interdisciplinary studio team"],
     "title": "SmaTaste",
     "cardHeadline": "Making workplace lunch remember personal taste",
     "description": "An AI-enabled workplace dining service that connects personal taste memory with kitchen demand forecasting through one explainable service loop.",
@@ -255,6 +266,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "skgplus",
+    "hook": "More than 170 immersive works, made easy to browse.",
+    "summary": "SKG+ is an immersive entertainment studio in mainland China. I redesigned its website from a page of services into a clear, moving portfolio for an international audience.",
+    "facts": ["Web Designer, contract", "2025 to 2026", "With the founder and content lead"],
     "title": "SKG+",
     "cardHeadline": "International portfolio taxonomy",
     "description": "A real-client website redesign that turned SKG+ from static service tiles into an international portfolio taxonomy, motion system, and maintainable archive.",
@@ -349,6 +363,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "syncoe",
+    "hook": "What if a coach could see mental pressure in real time?",
+    "summary": "Synco-E is a concept brain computer interface for esports training. It makes visible to players and coaches what ordinary training leaves out.",
+    "facts": ["Design lead", "2023 to 2024, about 16 weeks", "Sichuan Fine Arts Institute"],
     "title": "Synco-E",
     "cardHeadline": "BCI training companion",
     "description": "Next generation BCI Device for Esports Training",
@@ -424,6 +441,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "beatrol",
+    "hook": "What should a car do when its driver gets tired?",
+    "summary": "BEATROL is a concept cockpit for highly automated cars. It does more than sound an alarm: the car takes over step by step as attention drops, and hands control back when the driver is ready.",
+    "facts": ["Design lead", "2023, about 12 weeks", "Sichuan Fine Arts Institute"],
     "title": "BEATROL",
     "cardHeadline": "Guiding safe handover from autonomous driving to tired drivers",
     "description": "L4 Safety Human-Vehicle Co-Driving Cockpit for Fatigue Intervention",
@@ -507,6 +527,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "sprayscape",
+    "hook": "Street art disappears, but its wall can be remembered.",
+    "summary": "SprayScape keeps the artist, the place and the time with each piece, and lets people see it again in mixed reality.",
+    "facts": ["Spatial interaction designer", "2024, about 12 weeks", "Solo"],
     "title": "SprayScape",
     "cardHeadline": "Building a street art archive for artists and communities",
     "description": "A spatial service concept for public wall negotiation, street-art authorship, and MR-based context preservation.",
@@ -604,6 +627,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "wildfire-whispers",
+    "hook": "Five years of wildfire, moved by your gestures.",
+    "summary": "An installation, 3 metres by 2 metres, that turns satellite wildfire records into projections that react to the visitor. A poster series shows the same data.",
+    "facts": ["Design lead", "2022 to 2024", "Solo"],
     "title": "Wildfire-Whispers",
     "cardHeadline": "Climate risk as sensory interface",
     "description": "Data-driven immersive installation with embodied gesture design for climate awareness",
@@ -669,6 +695,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "poeticform",
+    "hook": "Song poems, turned into sculptures.",
+    "summary": "I built a repeatable workflow that reads a poem, writes the prompts, makes images in ComfyUI and rebuilds them in 3D, then showed the results in an exhibition.",
+    "facts": ["AI Creative Technologist", "2024", "Solo graduation project"],
     "title": "Poetic Form",
     "cardHeadline": "Visualizing poetic meaning through multimodal AI translation",
     "description": "A Human-AI workflow translating Song poetry into ComfyUI-generated, image-to-3D poem sculptures.",
@@ -817,6 +846,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "lunacy",
+    "hook": "An archive from a future where the moon has died.",
+    "summary": "Visitors browse the myths, images and memories of the moon through web and motion, in a world where science has left it lifeless.",
+    "facts": ["Designer", "2024", "Self initiated"],
     "title": "LUNACY",
     "cardHeadline": "Cinematic lunar archive",
     "description": "Digital Narrative based on Responsive web pages design",
@@ -867,6 +899,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "botanictrum",
+    "hook": "What if a plant could show its pulse?",
+    "summary": "Botanictrum is an interaction prototype that senses signals from plants and shows them as light. Mechanical parts work together with the soil to read the plant.",
+    "facts": ["Designer and prototyper", "2024", "Self initiated"],
     "title": "Botanictrum",
     "cardHeadline": "Plants as signal-bearing interfaces",
     "description": "Sensing Installation",
@@ -917,6 +952,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "meta-station",
+    "facts": ["UX Intern, HUAWEI", "2022", "Chengdu, China"],
     "title": "HUAWEI Meta Station",
     "cardHeadline": "Turning the lock screen into an interactive social space",
     "description": "Interactive UI theme for HUAWEI HarmonyOS with lockscreen interaction, a 3D scene, and day and night sensing.",
@@ -1011,6 +1047,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "neon-nike",
+    "hook": "A sports brand after dark.",
+    "summary": "A motion study of how it could feel at night: fast and urban.",
+    "facts": ["Visual designer", "2024", "Self initiated"],
     "title": "Neon-NIKE",
     "cardHeadline": "Nocturnal performance motion",
     "description": "A concept visual for NIKE",
@@ -1058,6 +1097,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "bytedance",
+    "hook": "An AR effect has a few seconds to make sense.",
+    "summary": "I made three, for beauty, atmosphere and interaction, that read at a glance and stay light on a phone. Two of them shipped on TikTok and TikTok Lite.",
+    "facts": ["Visual Designer", "Oct to Dec 2023", "Solo designer"],
     "title": "TikTok AR Effects",
     "cardHeadline": "Shipping AR effects inside platform constraints",
     "description": "Production-ready AR effect loops for TikTok and TikTok Lite, shaped by trend analysis, instant camera feedback, and platform constraints.",
@@ -1128,6 +1170,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "lantern-festival",
+    "hook": "Still lanterns, set in motion with AI.",
+    "summary": "A short promotional film for a lantern festival in Guizhou. I chose references from the real festival, animated them shot by shot, cleaned up the best takes and edited them into one reel.",
+    "facts": ["AI motion designer", "Apr 2024", "Solo"],
     "title": "Guizhou Lantern Festival GenAI Promo",
     "cardHeadline": "Turning festival references into controllable AI shots",
     "description": "A commercial GenAI motion workflow that turns lantern-festival references into a curated promotional shot bank through AI generation, upscaling, and edit direction.",
@@ -1196,6 +1241,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "greenmove",
+    "hook": "What if a car in 2045 kept you healthy?",
+    "summary": "Healmove is a film about that car. I built the scenario with ChatGPT, made the shots in MidJourney and Runway, and edited them by hand into 1 minute 20 seconds.",
+    "facts": ["AI Creative Technologist", "Sep to Dec 2023", "Solo"],
     "title": "Healmove",
     "cardHeadline": "GenAI future-mobility film",
     "description": "A future-mobility design fiction built through an early GenAI content pipeline, connecting low-carbon travel, micro-fitness, and human-edited AI film craft.",
@@ -1284,6 +1332,9 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "future-gig-work",
+    "hook": "A delivery worker's day, now and in 2040.",
+    "summary": "Our team of three studied food delivery work in London, then made a set of cards that lets people act out that day in 2024 and in 2040.",
+    "facts": ["Design research", "Sep to Oct 2024", "Team of three"],
     "title": "Future Gig Work",
     "cardHeadline": "Playing through the future of food delivery work in London",
     "description": "An RCA course project that uses a set of role-play cards to explore the future of food delivery work in London through participatory scenario planning.",

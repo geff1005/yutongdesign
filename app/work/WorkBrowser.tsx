@@ -36,7 +36,14 @@ const subscribeToAddress = (onChange: () => void) => {
     window.removeEventListener("popstate", onChange);
   };
 };
-const readAddress = () => new URLSearchParams(window.location.search).get("show") ?? "";
+// While a project is open over the list the address is the project's, so the last choice stays.
+let lastChoice = "";
+const readAddress = () => {
+  if (window.location.pathname === "/work") {
+    lastChoice = new URLSearchParams(window.location.search).get("show") ?? "";
+  }
+  return lastChoice;
+};
 
 // Plays only while the card is on screen, and stays a still for reduced motion.
 function CardLoop({ src, poster }: { src: string; poster: string }) {
@@ -117,6 +124,7 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               <Link
                 key={card.slug}
                 href={card.href}
+                scroll={false}
                 className="work-tile"
                 data-slug={card.slug}
                 style={{ viewTransitionName: `work-${card.slug}` }}
