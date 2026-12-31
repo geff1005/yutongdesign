@@ -1,34 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogCards } from "@/components/BlogCards";
 import { SITE } from "@/lib/site";
 import { UPDATES, WRITING } from "@/lib/writing";
 import "./writing.css";
 
 export const metadata: Metadata = {
   title: "Writing · Julian Yutong Zhu",
-  description: "Published papers by Julian Yutong Zhu on design and AI.",
+  description: "Essays and published papers by Julian Yutong Zhu on design, nature and AI.",
 };
 
 export default function WritingPage() {
   return (
     <main className="writing">
       <h1 className="writing-title">Writing</h1>
+      <h2 className="updates-title">Papers</h2>
       <ul className="writing-list">
         {WRITING.map((item) => (
           <li key={item.href}>
             <span className="writing-meta">{item.year}</span>
             <div>
-              <h2>
+              <h3>
                 <a href={item.href} target="_blank" rel="noopener noreferrer">
                   {item.title}
                 </a>
-              </h2>
+              </h3>
               <p>{item.authors}</p>
               <p className="writing-meta">{item.venue}</p>
             </div>
           </li>
         ))}
       </ul>
+      <h2 className="updates-title">Blog</h2>
+      <BlogCards />
       <h2 className="updates-title">Updates</h2>
       <ul className="writing-list updates-list">
         {UPDATES.map((item) => (

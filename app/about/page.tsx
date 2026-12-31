@@ -1,3 +1,4 @@
+import { AboutBlog } from "@/components/AboutBlog";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,10 @@ export default function AboutPage() {
     <main className="about">
       <h1 className="about-title">About</h1>
       <div className="about-body">
-        <ArtStory paragraphs={ABOUT_STORY} />
+        <div>
+          <ArtStory paragraphs={ABOUT_STORY} />
+          <AboutBlog />
+        </div>
         <aside>
           <Image
             src="/avatar/julian-yutong-zhu-web.webp"

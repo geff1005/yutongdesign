@@ -1,0 +1,92 @@
+.post {
+  padding: clamp(120px, 11vw, 168px) 0 80px;
+  color: hsl(var(--text));
+}
+.post header {
+  max-width: 860px;
+  margin: 0 auto clamp(72px, 9vw, 120px);
+  padding: 0 clamp(16px, 3vw, 24px);
+  text-align: center;
+}
+.post header p {
+  margin: 0;
+  color: hsl(var(--muted));
+  font-size: 15px;
+}
+.post h1 {
+  margin: 24px 0 28px;
+  font-family: var(--font-pixel-circle);
+  font-size: clamp(38px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.post header .post-summary {
+  color: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.post article {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 24px);
+  box-sizing: content-box;
+}
+.post h2 {
+  margin: 64px 0 24px;
+  font-size: clamp(26px, 2.3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  scroll-margin-top: 112px;
+}
+.post h2:first-child {
+  margin-top: 0;
+}
+.post article p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.post article a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.post article a:hover {
+  text-decoration-thickness: 2px;
+}
+.post figure {
+  margin: clamp(40px, 4.4vw, 64px) 0;
+  text-align: center;
+}
+.post figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 510px;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+.post figcaption {
+  margin-top: 14px;
+  color: hsl(var(--muted));
+  font-size: 14px;
+}
+/* Sticky, not fixed as on project pages, so that it stops before the dark site footer. */
+@media (min-width: 1280px) {
+  .post .case-jump {
+    position: sticky;
+    left: auto;
+    height: 0;
+    margin-left: clamp(24px, 3vw, 42px);
+  }
+}
+/* Global overflow-x: hidden makes body a scroll box, which stops the side list from sticking. */
+body:has(.post) {
+  overflow-x: clip;
+}
