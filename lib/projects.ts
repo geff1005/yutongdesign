@@ -271,7 +271,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "slug": "skgplus",
-    "hook": "More than 170 immersive works, made easy to browse.",
+    "hook": "147 immersive works, made easy to browse.",
     "summary": "SKG+ is an immersive entertainment studio in mainland China. I redesigned its website from a page of services into a clear, moving portfolio for an international audience.",
     "facts": ["Web Designer, contract", "2025 to 2026", "With the founder and content lead"],
     "title": "SKG+",
@@ -297,7 +297,7 @@ export const PROJECTS: Project[] = [
       "role": "Web Designer, contract and remote",
       "timeline": "2025 to 2026, shipped client website and ongoing maintenance",
       "team": "Worked with the founder, internal content lead, and principal creators. I owned visual direction, information architecture, category logic, interaction planning, and publishing workflow design.",
-      "impact": "Reframed SKG+ from a service-led studio site into an international-facing immersive portfolio. The work turned a static services grid into a clearer taxonomy, restrained visual language, and motion-led archive for more than 170 works.",
+      "impact": "Reframed SKG+ from a service-led studio site into an international-facing immersive portfolio. The work turned a static services grid into a clearer taxonomy, restrained visual language, and motion-led archive for 147 works.",
       "challenge": "SKG+ had a rich body of projection mapping, exhibitions, cultural heritage, LED, and show work, but the old site made visitors decode the studio through broad service labels and dense visual presentation.\n\nThe design problem was not to make the site louder. It was to make the studio easier to understand internationally while letting the work remain the spectacle.",
       "research": "I compared the works pages of eight immersive studios at the same screen width. Each has to show a large body of light and motion work, and each solves it in a different way.\n\nThree findings shaped SKG+. Most of these studios keep a black frame, so the interface disappears behind the work. Pictures sell the studio, so they should own the row. And a long archive needs a way in: only three of the eight group their works by type or status on this page.\n\nInside the studio, I mapped the content operation with the founder and the content team: who writes a work up, where the films and pictures come from, and what broke each time a page was updated.",
       "strategy": "The strategy is one calm grid that the visitor controls. The works are already bright and full of motion, so the frame stays black, small and consistent, and each part of it solves one problem.",
@@ -415,7 +415,7 @@ export const PROJECTS: Project[] = [
           "problem": "The old site explained SKG+ through broad service doors, but visitors still had to decode what kind of creative work the studio actually made.",
           "decision": "I rebuilt the archive around five categories: Selected Cases, Culture Travel, Immersive Space, Global Award and Event Curation.",
           "why": "Category-first browsing lets international clients scan by experience type, scale, and atmosphere.",
-          "outcome": "the new archive foregrounds project categories and more than 170 works instead of asking visitors to start from generic service doors."
+          "outcome": "the new archive foregrounds project categories and 147 works instead of asking visitors to start from generic service doors."
         },
         {
           "title": "Motion as category language",
