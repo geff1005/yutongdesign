@@ -680,7 +680,7 @@ export const PROJECTS: Project[] = [
       "AI Creative Technology",
       "ComfyUI",
       "Human-AI Workflow",
-      "AIGC",
+      "GenAI",
       "Digital Sculpture"
     ],
     "featured": true,

@@ -195,13 +195,13 @@ const MANUAL: PlayItem[] = [
   },
   {
     slug: "poeticform-aigc-reel",
-    name: "Poetic Form AIGC Reel",
+    name: "Poetic Form GenAI Reel",
     year: 2024,
     kind: "video",
     category: "3d-art",
     aspectRatio: "1076/460",
     previewAspectRatio: "1076/460",
-    chips: ["ComfyUI", "AIGC", "3D Motion"],
+    chips: ["ComfyUI", "GenAI", "3D Motion"],
     description:
       "A short reel from the Poetic Form generation loop: generated poem-sculpture states prepared as a motion artifact.",
     videoSrc: "/play/highlights/poeticform-aigc-reel-wide.mp4",
