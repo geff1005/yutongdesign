@@ -4,6 +4,7 @@ import Link from "next/link";
 import Spline from "@splinetool/react-spline/next";
 import { ModelViewer } from "@/components/ModelViewer";
 import { PROJECTS, type Project } from "@/lib/projects";
+import { CaseJump } from "./CaseJump";
 
 function vimeoEmbedUrl(url: string): string | null {
   const match = url.match(/vimeo\.com\/(\d+)/);
@@ -27,7 +28,7 @@ function ProseBlock({ text }: { text: string }) {
       );
     }
     return (
-      <p key={i} className={`case-paragraph ${i === 0 ? "case-paragraph-lead" : "case-paragraph-support"}`}>
+      <p key={i} className="case-paragraph">
         {block}
       </p>
     );
@@ -67,6 +68,9 @@ const SECTION_META: Array<{
   { key: "nextSteps", title: "What's", emphasis: "Next" },
 ];
 
+// Immersive pieces whose film runs wider than the text. Everything else keeps the reading column.
+const WIDE_FILM = ["wildfire-whispers", "lunacy"];
+
 // The whole case, shared by the full page and by the window over the Projects page.
 export function CaseStudy({ project, inWindow = false }: { project: Project; inWindow?: boolean }) {
   const embed = project.videoUrl ? vimeoEmbedUrl(project.videoUrl) : null;
@@ -74,6 +78,13 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
   const otherProjects = PROJECTS.filter(
     (p) => p.slug !== project.slug && p.featured
   ).slice(0, 3);
+  const hasDecisions = Boolean(cs?.designQuestions?.length || cs?.keyDecisions?.length);
+  const sections = SECTION_META.filter(({ key }) => typeof cs?.[key] === "string" && cs[key]).flatMap(
+    ({ key, title, emphasis }) => [
+      { id: key as string, label: `${title} ${emphasis}` },
+      ...(key === "strategy" && hasDecisions ? [{ id: "decisions", label: "Key Decisions" }] : []),
+    ]
+  );
 
   // Demos, films and pictures that follow The Challenge.
   const showcase = (
@@ -159,7 +170,9 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
 
       {/* Video embed if available */}
       {embed && (
-        <section className="case-section case-video-section">
+        <section
+          className={`case-section case-video-section${WIDE_FILM.includes(project.slug) ? " case-section-wide" : ""}`}
+        >
           <div className="case-video-wrap">
             <iframe
               src={embed}
@@ -173,7 +186,7 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
       )}
 
       {cs?.film && (
-        <video className="case-hero-video" {...cs.film} controls playsInline preload="none" />
+        <video className="case-hero-video case-film" {...cs.film} controls playsInline preload="none" />
       )}
 
       {cs?.modelProbe && (
@@ -240,6 +253,7 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
 
   return (
     <>
+      {sections.length > 1 && <CaseJump sections={sections} />}
       {project.heroVideo && (
         <video className="case-hero-video" {...project.heroVideo} autoPlay muted loop playsInline />
       )}
@@ -322,9 +336,6 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
           if (!text || typeof text !== "string") return [];
           const sectionMedia =
             cs.media?.filter((m) => m.section === key) ?? [];
-          const hasDecisionContent =
-            (cs.designQuestions?.length ?? 0) > 0 ||
-            (cs.keyDecisions?.length ?? 0) > 0;
           const pictures = sectionMedia.length > 0 && (
                 <div className="case-media-stack">
                   {sectionMedia.map((m, i) => (
@@ -357,14 +368,14 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
                 </div>
               );
           const mainSection = (
-            <section key={key} className="case-section">
+            <section key={key} id={key} className="case-section">
               <h2 className="case-h2">
                 {title} <em>{emphasis}</em>
               </h2>
               {key !== "challenge" && pictures}
               <div className="case-prose">
                 {key === "results" && !project.summary && cs.impact && (
-                  <p className="case-paragraph case-paragraph-lead">{cs.impact}</p>
+                  <p className="case-paragraph">{cs.impact}</p>
                 )}
                 <ProseBlock text={text} />
               </div>
@@ -429,11 +440,12 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
             </section>
           );
 
-          if (key === "strategy" && hasDecisionContent) {
+          if (key === "strategy" && hasDecisions) {
             return [
               mainSection,
               <section
                 key={`${key}-decisions`}
+                id="decisions"
                 className="case-section case-decision-section"
               >
                 <div className="case-prose">

@@ -63,8 +63,8 @@
 }
 .updates-list p {
   max-width: 44ch;
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.55;
 }
 .updates-list img {
   width: 100%;

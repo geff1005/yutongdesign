@@ -65,7 +65,7 @@
   background: none;
 }
 .case-window-sheet {
-  width: min(1240px, calc(100vw - 160px));
+  width: min(960px, calc(100vw - 160px));
   min-height: 0;
   margin: 0 auto;
   padding: 16px 0 48px;
@@ -125,4 +125,8 @@
   .work-tile-media video {
     transition: none;
   }
+}
+/* The section titles of the open project stand where the category list is. */
+body:has(.case-window[open]) .work-rail {
+  visibility: hidden;
 }
