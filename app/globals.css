@@ -3103,6 +3103,22 @@ section { position: relative; }
               box-shadow 180ms var(--ease-apple),
               transform 180ms var(--ease-apple);
 }
+/* The whole index stays in view: it reaches down to the page margin, and the pills give up height on short windows. */
+@media (min-width: 1181px) {
+  .play-category-rail {
+    bottom: clamp(20px, 3vw, 42px);
+  }
+  .play-category-rail-list {
+    padding-bottom: 2px;
+  }
+  .play-category-rail-pill {
+    flex: 0 1 48px;
+    min-height: 32px;
+    padding-block: 0;
+    gap: 6px;
+    width: clamp(172px, 14vw, 210px);
+  }
+}
 .play-category-rail-pill span:first-child {
   overflow: hidden;
   text-overflow: ellipsis;
