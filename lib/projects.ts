@@ -799,6 +799,7 @@ export const PROJECTS: Project[] = [
     "thumbnail": "/thumbnails/poeticform.jpg",
     "videoUrl": "https://vimeo.com/1079210038",
     "href": "/work/poeticform",
+    "liveUrl": "/live/poetic-form/index.html",
     "heroVideo": { "src": "/work/poeticform/demo.mp4", "poster": "/work/poeticform/demo.jpg" },
     "caseStudy": {
       "filmLast": "nextSteps",
