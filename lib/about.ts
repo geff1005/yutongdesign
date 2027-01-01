@@ -62,3 +62,35 @@ export const ABOUT_SKILLS = [
     items: ["Photoshop", "Illustrator", "InDesign", "After Effects", "Cinema 4D", "TouchDesigner"],
   },
 ];
+
+// Projects (slugs in lib/projects.ts) whose files show the skill in use.
+// A skill missing here has no recorded project yet and stays plain text.
+export const SKILL_PROJECTS: Record<string, string[]> = {
+  "Product design": ["smataste", "co-cerebral", "sprayscape", "syncoe", "beatrol"],
+  "UX and UI design": ["smataste", "co-cerebral", "skgplus", "sprayscape", "syncoe", "meta-station", "lunacy"],
+  "Interaction design": ["co-cerebral", "poeticform", "wildfire-whispers", "beatrol", "meta-station"],
+  "Service design": ["smataste", "sprayscape", "syncoe", "greenmove"],
+  "Web design": ["skgplus", "poeticform", "lunacy"],
+  Prototyping: ["smataste", "co-cerebral", "sprayscape", "syncoe", "botanictrum"],
+  "Design systems": ["smataste", "skgplus", "meta-station"],
+  "User research": ["smataste", "sprayscape"],
+  "User interviews": ["smataste", "sprayscape"],
+  "User journeys": ["sprayscape", "poeticform", "syncoe", "greenmove"],
+  "Usability testing": ["smataste"],
+  "A/B testing": ["smataste"],
+  Workshops: ["co-cerebral", "smataste", "future-gig-work"],
+  "AI product design": ["smataste", "co-cerebral", "sprayscape"],
+  "AI-assisted prototyping": ["smataste"],
+  ComfyUI: ["poeticform"],
+  Figma: ["smataste", "co-cerebral", "skgplus", "sprayscape", "syncoe", "beatrol", "poeticform", "lunacy", "neon-nike", "future-gig-work"],
+  Framer: ["skgplus"],
+  HTML: ["smataste", "poeticform"],
+  CSS: ["smataste", "poeticform"],
+  "Next.js": ["smataste"],
+  Photoshop: ["poeticform", "syncoe", "meta-station", "wildfire-whispers", "beatrol"],
+  Illustrator: ["poeticform", "syncoe", "meta-station", "wildfire-whispers", "neon-nike"],
+  InDesign: ["co-cerebral", "sprayscape"],
+  "After Effects": ["poeticform", "meta-station", "beatrol", "lunacy"],
+  "Cinema 4D": ["meta-station", "bytedance"],
+  TouchDesigner: ["wildfire-whispers"],
+};

@@ -1,0 +1,81 @@
+.about-skill-row .skill-portal {
+  position: relative;
+  padding: 0;
+  border: 0;
+}
+.skill-portal > button {
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: hsl(var(--text) / 0.07);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.skill-portal > button[aria-expanded="true"] {
+  background: hsl(var(--text));
+  color: hsl(var(--bg));
+}
+@media (hover: hover) {
+  .skill-portal > button:hover {
+    background: hsl(var(--text));
+    color: hsl(var(--bg));
+  }
+}
+.skill-portal > button:focus-visible,
+.skill-portal-card a:focus-visible {
+  outline: 2px solid hsl(var(--text));
+  outline-offset: 2px;
+}
+.about-skill-row .skill-portal-card {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 16px;
+  background: hsl(var(--surface));
+  box-shadow: 0 0 0 1px hsl(var(--text) / 0.06), 0 18px 50px hsl(var(--text) / 0.2);
+  animation: skill-portal-in 0.2s ease-out;
+}
+.about-skill-row .skill-portal-card li {
+  padding: 0;
+  border: 0;
+}
+.skill-portal-card a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 10px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+.skill-portal-card a:hover,
+.skill-portal-card a:focus-visible {
+  background: hsl(var(--text) / 0.07);
+}
+.skill-portal-card a:focus-visible {
+  outline-offset: -2px;
+}
+.skill-portal-card img {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+@keyframes skill-portal-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-skill-row .skill-portal-card {
+    animation: none;
+  }
+}

@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArtStory } from "@/components/ArtStory";
-import { ABOUT_SKILLS, ABOUT_STORY } from "@/lib/about";
+import { SkillPortal } from "@/components/SkillPortal";
+import { ABOUT_SKILLS, ABOUT_STORY, SKILL_PROJECTS } from "@/lib/about";
+import { PROJECTS } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 import "./about.css";
 
@@ -50,9 +52,20 @@ export default function AboutPage() {
           <div className="about-skill-row" key={group.title}>
             <h3>{group.title}</h3>
             <ul>
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+              {group.items.map((item) =>
+                SKILL_PROJECTS[item] ? (
+                  <SkillPortal
+                    key={item}
+                    skill={item}
+                    projects={SKILL_PROJECTS[item].map((slug) => ({
+                      slug,
+                      title: PROJECTS.find((project) => project.slug === slug)!.title,
+                    }))}
+                  />
+                ) : (
+                  <li key={item}>{item}</li>
+                ),
+              )}
             </ul>
           </div>
         ))}
