@@ -34,9 +34,7 @@ export const ART_STORY: StoryParagraph[] = [
   [
     "In high school I joined ",
     { text: "a studio", src: "/artist/story/studio.jpg", width: 800, height: 853, caption: "The studio, July 2019" },
-    " and trained for China's art school entrance exams. I learned to record everyday life, its light and shadow, in ",
-    { text: "watercolour", src: "/artist/story/fruit-stall.jpg", width: 675, height: 900, caption: "Entrance exam study, 2019" },
-    ".",
+    " and trained for China's art school entrance exams. I learned to record everyday life, its light and shadow, in watercolour.",
   ],
   [
     "I went to Sichuan Fine Arts Institute in Chongqing. There I studied drawing, ",
@@ -123,7 +121,6 @@ export const INSTALLATIONS = [
 // portrait, two figures and three masks follow references, so label them as studies.
 export const PAINTINGS = [
   { src: "/artist/portrait.jpg", width: 1420, height: 963, title: "Portrait in red and blue", detail: "Study after a still from Farewell My Concubine, 2021" },
-  { src: "/artist/fruit-stall.jpg", width: 1200, height: 1600, title: "Fruit stall", detail: "Entrance exam study, 2019" },
   { src: "/artist/white-deer.jpg", width: 1366, height: 933, title: "White deer", detail: "Sketchbook, 2021" },
   { src: "/artist/two-figures.jpg", width: 1420, height: 942, title: "Two figures in costume", detail: "Study from a reference, 2021" },
   { src: "/artist/lake.jpg", width: 1366, height: 866, title: "Reflections on a lake", detail: "Painted from life, 2021" },

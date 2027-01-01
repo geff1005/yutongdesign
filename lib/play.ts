@@ -720,10 +720,9 @@ const MANUAL: PlayItem[] = [
       cover: { src: "/craft/exam-works/doping.jpg", width: 1400, height: 2000, alt: "Doping, marker poster, August 2019" },
       rest: [
         { src: "/craft/exam-works/neighbours.jpg", width: 1400, height: 2000, alt: "Neighbours, marker poster, August 2019", half: true },
-        { src: "/craft/exam-works/fruit-stall.jpg", width: 1200, height: 1600, alt: "Fruit stall, entrance exam study, 2019", half: true },
         { src: "/craft/exam-works/sunlit-room.jpg", width: 1338, height: 2000, alt: "A room in afternoon light, entrance exam study, 2019", half: true },
         { src: "/craft/exam-works/study-desk.jpg", width: 1336, height: 2000, alt: "Writing desk and bamboo chairs, entrance exam study, 2019", half: true },
-        { src: "/craft/exam-works/dinner-table.jpg", width: 1800, height: 1219, alt: "Dinner table after a meal, entrance exam study, 2019", wide: true },
+        { src: "/craft/exam-works/dinner-table.jpg", width: 1800, height: 1219, alt: "Dinner table after a meal, entrance exam study, 2019", half: true },
       ],
     },
   },
