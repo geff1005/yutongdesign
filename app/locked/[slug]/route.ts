@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { get, issueSignedToken, presignUrl, put } from "@vercel/blob";
 import type { NextRequest } from "next/server";
 import { LOCKED } from "@/lib/locked";
 
@@ -10,6 +10,9 @@ const DAYS = 30;
 const FREE_TRIES = 5;
 const MINUTE = 60_000;
 const STATE = "lock-state.json";
+
+// SHA-256 of the random key that may replace the draft files. The key itself is not in this repository.
+const UPLOAD_KEY = "3f4c17c0365dd7241724df6dac71f6d6baa887da200a0b6cbed69ec0a4e5b2c1";
 
 type State = { secret: string; fails: number; until: number };
 type Context = { params: Promise<{ slug: string }> };
@@ -114,3 +117,19 @@ async function open(request: NextRequest, context: Context, tried: boolean) {
 
 export const GET = (request: NextRequest, context: Context) => open(request, context, false);
 export const POST = (request: NextRequest, context: Context) => open(request, context, true);
+
+// Answers with a short-lived address for sending <slug>.html straight to the private store.
+export async function PUT(request: NextRequest, context: Context) {
+  const { slug } = await context.params;
+  const key = createHash("sha256").update(request.headers.get("x-upload-key") ?? "").digest("hex");
+  if (!same(key, UPLOAD_KEY) || !LOCKED.some((item) => item.slug === slug)) return new Response("Not found", { status: 404 });
+  const rules = {
+    pathname: `${slug}.html`,
+    validUntil: Date.now() + 10 * MINUTE,
+    allowedContentTypes: ["text/html"],
+    maximumSizeInBytes: 25_000_000,
+  };
+  const token = await issueSignedToken({ ...rules, operations: ["put"] });
+  const { presignedUrl } = await presignUrl(token, { ...rules, operation: "put", access: "private", allowOverwrite: true });
+  return Response.json({ url: presignedUrl }, { headers: { "cache-control": "no-store" } });
+}

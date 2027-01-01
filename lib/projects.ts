@@ -800,7 +800,6 @@ export const PROJECTS: Project[] = [
     "videoUrl": "https://vimeo.com/1079210038",
     "href": "/work/poeticform",
     "heroVideo": { "src": "/work/poeticform/demo.mp4", "poster": "/work/poeticform/demo.jpg" },
-    "liveUrl": "/live/poetic-form/index.html",
     "caseStudy": {
       "filmLast": "nextSteps",
       "role": "AI Creative Technologist, Human-AI workflow",
