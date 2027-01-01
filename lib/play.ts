@@ -830,6 +830,33 @@ const MANUAL: PlayItem[] = [
     },
   },
   {
+    slug: "firefighter",
+    name: "FIREFIGHTER",
+    year: 2022,
+    kind: "image",
+    category: "graphic-design",
+    aspectRatio: "1/1",
+    chips: ["Poster", "TouchDesigner", "Apparel"],
+    description: "Four posters of firefighters against generated fire, with mockups of hoodies, shirts and a projection.",
+    src: "/craft/firefighter/poster-1.jpg",
+    hasDetail: true,
+    gallery: {
+      cover: { src: "/craft/firefighter/poster-1.jpg", width: 1600, height: 1600, alt: "FIREFIGHTER poster 1: a firefighter with an axe in purple and pink fire" },
+      rest: [
+        { src: "/craft/firefighter/poster-2.jpg", width: 1600, height: 1600, alt: "Poster 2: a firefighter leaning forward in orange fire", half: true },
+        { src: "/craft/firefighter/poster-3.jpg", width: 1600, height: 1600, alt: "Poster 3: a firefighter pointing into blue and violet smoke", half: true },
+        { src: "/craft/firefighter/poster-4.jpg", width: 1600, height: 1601, alt: "Poster 4: a firefighter in green and purple light", half: true },
+        { src: "/craft/firefighter/projection.jpg", width: 1177, height: 1177, alt: "A person in front of the poster on a curved screen, mockup", half: true },
+        { src: "/craft/firefighter/hoodie-1.jpg", width: 1400, height: 1400, alt: "Black hoodie with poster 1, mockup", half: true },
+        { src: "/craft/firefighter/hoodie-2.jpg", width: 1400, height: 1400, alt: "Black hoodie with poster 2, mockup", half: true },
+        { src: "/craft/firefighter/hoodie-3.jpg", width: 1400, height: 1400, alt: "Black hoodie with poster 3, mockup", half: true },
+        { src: "/craft/firefighter/hoodie-4.jpg", width: 1400, height: 1400, alt: "Black hoodie with poster 4, mockup", half: true },
+        { src: "/craft/firefighter/tshirt.jpg", width: 750, height: 1001, alt: "Black T-shirt with poster 2, mockup", half: true },
+        { src: "/craft/firefighter/sweatshirt.jpg", width: 750, height: 1002, alt: "White sweatshirt with poster 4, mockup", half: true },
+      ],
+    },
+  },
+  {
     slug: "nike-neon-line-posters",
     name: "NIKE X NEON Line Posters",
     kind: "image",
@@ -1080,6 +1107,7 @@ const manifestItems = (manifest as { items: ManifestItem[] }).items.map(
 // These open the page, strongest composition first.
 const LEAD = [
   "year-of-the-tiger-2022",
+  "firefighter",
   "cut-poster",
   "graphic-book-pixel",
   "365-checker-bowls",
