@@ -5,6 +5,7 @@ import Spline from "@splinetool/react-spline/next";
 import { ModelViewer } from "@/components/ModelViewer";
 import { PROJECTS, type Project } from "@/lib/projects";
 import { CaseJump } from "./CaseJump";
+import { NEON_NIKE_SECTIONS, NeonNikeShowcase } from "./showcase/NeonNike";
 
 function vimeoEmbedUrl(url: string): string | null {
   const match = url.match(/vimeo\.com\/(\d+)/);
@@ -86,6 +87,9 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
     ]
   );
 
+  const isNeonNike = project.slug === "neon-nike";
+  if (isNeonNike) sections.splice(1, 0, ...NEON_NIKE_SECTIONS);
+
   // Some cases close on their film instead of opening with it.
   const filmLast = cs?.filmLast;
   const film = embed ? (
@@ -132,6 +136,7 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
   // Demos, films and pictures that follow The Challenge.
   const showcase = (
     <Fragment key="showcase">
+      {isNeonNike && <NeonNikeShowcase />}
       {/* Live-demo Spline as hero (when present) — top-prominent */}
       {(() => {
         const liveDemo = project.splineEmbeds?.find(

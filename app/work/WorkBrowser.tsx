@@ -72,20 +72,22 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
   );
   const [railChoice, setRailChoice] = useState<boolean | null>(null);
   const railCollapsed = railChoice ?? railOverlays;
-  // The unnamed dot under the categories: unfinished works in place of the list, and back.
+  // The unnamed dot under the categories: it adds the unfinished works to the list, and takes them out.
   const [unfinished, setUnfinished] = useState(false);
   const shown = chosen ? cards.filter((card) => inCategory(card.slug, chosen)) : cards;
 
-  const choose = (category: string) => {
+  const choose = (category: string, withUnfinished = false) => {
     const update = () => {
       const url = new URL(window.location.href);
       if (category) url.searchParams.set("show", category);
       else url.searchParams.delete("show");
       window.history.replaceState(null, "", url);
       flushSync(() => {
-        setUnfinished(false);
+        setUnfinished(withUnfinished);
         listeners.forEach((listener) => listener());
       });
+      // They stand at the end of the list, so the page goes to them.
+      if (withUnfinished) document.querySelector(".work-tile-locked")?.scrollIntoView({ block: "center", behavior: "instant" });
     };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still || !document.startViewTransition) update();
@@ -110,8 +112,8 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               <button
                 key={category}
                 type="button"
-                className={`play-category-rail-pill ${!unfinished && chosen === category ? "is-active" : ""}`}
-                aria-pressed={!unfinished && chosen === category}
+                className={`play-category-rail-pill ${chosen === category ? "is-active" : ""}`}
+                aria-pressed={chosen === category}
                 onClick={() => choose(category)}
               >
                 <span>{category || "All"}</span>
@@ -126,9 +128,8 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               aria-label="Works in progress"
               aria-pressed={unfinished}
               onClick={() => {
-                setUnfinished(!unfinished);
+                choose("", !unfinished);
                 if (railOverlays) setRailChoice(true);
-                window.scrollTo({ top: 0 });
               }}
             />
           </div>
@@ -137,7 +138,7 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
         <div className="play-dashboard-main">
           {header}
           <div className="work-grid">
-            {unfinished ? <LockedWorks /> : shown.map((card) => (
+            {shown.map((card) => (
               <Link
                 key={card.slug}
                 href={card.href}
@@ -155,6 +156,7 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
                 <p>{card.line}</p>
               </Link>
             ))}
+            {unfinished && <LockedWorks />}
           </div>
         </div>
       </div>

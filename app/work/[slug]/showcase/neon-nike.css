@@ -1,0 +1,49 @@
+/* Wide boards for the Neon-NIKE identity. */
+.nn-board {
+  display: block;
+  width: calc(100% - 48px);
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.nn-board img { display: block; width: 100%; height: auto; }
+.nn-words.case-section { padding-bottom: 24px; }
+.nn-mark {
+  display: block;
+  width: 100%;
+  background: currentColor;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+.nn-logo { display: grid; place-items: center; padding: 11% 13%; background: #000; color: #31ff0e; }
+.nn-five { display: grid; grid-template-columns: repeat(5, 1fr); color: #000; }
+.nn-five > div { display: grid; place-items: center; aspect-ratio: 1 / 1.25; }
+.nn-five .nn-mark { width: 58%; }
+.nn-bar { display: grid; grid-template-columns: 1fr 1.4fr 5fr; height: 320px; color: #000; font-size: 13px; }
+.nn-bar > div { display: flex; align-items: flex-end; padding: 16px; }
+.nn-stripe { justify-content: space-between; }
+.nn-pattern { display: grid; grid-template-columns: repeat(8, 1fr); gap: 44px 36px; place-items: center; padding: 44px 32px; background: #000; color: #31ff0e; }
+.nn-pattern .nn-mark { width: 84%; }
+.nn-two { display: grid; grid-template-columns: 3fr 2fr; }
+.nn .nn-two img { height: 100%; object-fit: cover; }
+.nn-four { display: grid; grid-template-columns: repeat(4, 1fr); }
+.nn-note { border-radius: 0; color: hsl(var(--muted)); font-size: 14px; }
+@media (min-width: 1280px) {
+  .nn-board { max-width: min(960px, calc(100vw - 500px)); }
+}
+@media (max-width: 640px) {
+  .nn-five { grid-template-columns: repeat(6, 1fr); }
+  .nn-five > div { grid-column: span 2; }
+  .nn-five > div:nth-child(n + 4) { grid-column: span 3; aspect-ratio: 1.5; }
+  .nn-five > div:nth-child(n + 4) .nn-mark { width: 38%; }
+  .nn-bar { grid-template-columns: 1fr 1fr; height: auto; }
+  .nn-bar > div { min-height: 110px; }
+  .nn-stripe { grid-column: 1 / 3; }
+  .nn-stripe span { display: none; }
+  .nn-pattern { grid-template-columns: repeat(4, 1fr); gap: 32px 28px; padding: 32px 24px; }
+  .nn-pattern .nn-mark:nth-child(n + 21) { display: none; }
+  .nn-two { grid-template-columns: 1fr; }
+  .nn-four { grid-template-columns: 1fr 1fr; }
+}

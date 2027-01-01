@@ -31,7 +31,7 @@ export function CaseWindow({ slug, title, children }: { slug: string; title: str
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const card = document.querySelector<HTMLElement>(`.work-tile[data-slug="${slug}"] .work-tile-media`);
-    const media = dialog.querySelector<HTMLElement>(".case-hero-image-wrap");
+    const media = dialog.querySelector<HTMLElement>(".case-hero-image-wrap, .locked-frame");
     const from = card?.getBoundingClientRect();
     const seen = from && from.bottom > 0 && from.top < window.innerHeight;
     if (!still && media && card && from && seen) {
@@ -74,6 +74,7 @@ export function CaseWindow({ slug, title, children }: { slug: string; title: str
       }}
       onClick={(event) => event.target === event.currentTarget && close()}
       onMouseMove={moveCursor}
+      onMouseOver={moveCursor}
       onMouseLeave={() => cursor.current && (cursor.current.dataset.visible = "false")}
     >
       <button type="button" className="case-window-close" onClick={close} aria-label="Close project">
