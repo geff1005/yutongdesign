@@ -48,10 +48,9 @@ export default function WorkIndexPage() {
             <div className="work-index-lead">
               <p>I design human centered AI products and creative workflows.</p>
               <p>
-                I am Julian Yutong Zhu, a product experience designer and future strategist exploring how
-                AI can support more equitable, creative, and human flourishing futures. My practice bridges
-                human AI interaction, multimedia information design, speculative research, and intelligent
-                systems.
+                I am a London-based product designer working on human AI interaction. I designed the SKG+
+                website, made three AR effects in a Douyin workshop, and won third prize with my team in
+                a Sodexo and Royal College of Art challenge.
               </p>
             </div>
             <HeaderPreview items={PREVIEWS} reel={REEL} />
