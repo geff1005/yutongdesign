@@ -37,6 +37,8 @@ export type Project = {
     results?: string;
     lessons?: string;
     nextSteps?: string;
+    /** The film closes the case, after this section. */
+    filmLast?: 'results' | 'nextSteps';
     modelProbe?: {
       title: string;
       src: string;
@@ -791,6 +793,7 @@ export const PROJECTS: Project[] = [
     "videoUrl": "https://vimeo.com/1079210038",
     "href": "/work/poeticform",
     "caseStudy": {
+      "filmLast": "nextSteps",
       "role": "AI Creative Technologist, Human-AI workflow",
       "timeline": "2024, undergraduate graduation project",
       "team": "Solo capstone at Sichuan Fine Arts Institute",
@@ -825,7 +828,7 @@ export const PROJECTS: Project[] = [
         "title": "Image-to-3D Probe",
         "src": "/work/poeticform/models/poeticform-probe.glb",
         "poster": "/work/poeticform/models/poeticform-probe-obj.jpg",
-        "caption": "Early exploration of image-to-3D reconstruction when texture and mesh generation tools were still emerging. The source OBJ was converted into a web-ready GLB and lazy-loaded so the case keeps a light first paint."
+        "caption": "An early reconstruction test from when image-to-3D tools were still emerging. It did not launch."
       },
       "media": [
         {
@@ -844,66 +847,49 @@ export const PROJECTS: Project[] = [
           "caption": "Human-AI relationship diagram: designer, visitor, and AI are given different responsibilities in the creative loop."
         },
         {
-          "section": "strategy",
-          "src": "/work/poeticform/case/workflow-overview.jpg",
-          "caption": "Full workflow overview: poem analysis, prompt engineering, model generation, view inference, and 3D reconstruction."
+          "section": "implementation",
+          "src": "/work/poeticform/case/prompt-engineering.jpg",
+          "caption": "A line of poetry is split into twelve prompt variables, from subject and mood to texture and medium."
         },
         {
           "section": "implementation",
-          "src": "/work/poeticform/case/prompt-engineering.jpg",
-          "caption": "Prompt engineering schema: poetic language is split into subject, action, object, culture, emotion, mood, lighting, setting, perspective, style, texture, and medium."
+          "src": "/work/poeticform/case/model-training.jpg",
+          "caption": "A LoRA is fine-tuned on paired text and image data, so the model learns the forms of Song poetry."
         },
         {
           "section": "implementation",
           "src": "/work/poeticform/case/comfyui-tripo-workflow.jpg",
-          "caption": "ComfyUI backend evidence: a node graph connects image generation, transparent decode, and Tripo-style GLB preview."
-        },
-        {
-          "section": "implementation",
-          "src": "/work/poeticform/case/technical-sd-lora.jpg",
-          "caption": "Text-to-image technical support: prompt variables and LoRA-style model control shape material, voids, and posture."
-        },
-        {
-          "section": "implementation",
-          "src": "/work/poeticform/case/technical-image-to-3d.jpg",
-          "caption": "Image-to-3D technical support: inference creates novel views, then reconstruction turns selected imagery into a 3D model."
-        },
-        {
-          "section": "implementation",
-          "src": "/work/poeticform/case/csm-3d-viewer-ui.jpg",
-          "caption": "CSM 3D Viewer process evidence: original image, segmented image, mesh preview, texture resolution, topology, and OBJ export controls in one platform UI."
-        },
-        {
-          "section": "implementation",
-          "src": "/work/poeticform/case/voxcraft-image-to-3d-grid.mp4",
-          "kind": "video",
-          "poster": "/work/poeticform/case/voxcraft-image-to-3d-grid.jpg",
-          "caption": "VoxCraft image-to-3D references used as process evidence for testing multiple generated forms as spatial objects."
+          "caption": "The ComfyUI graph runs from the generated image to a 3D preview."
         },
         {
           "section": "implementation",
           "src": "/work/poeticform/case/view-3d-reconstruction.jpg",
-          "caption": "View inference and 3D reconstruction: selected generated forms move from image outputs into spatial artifacts."
+          "caption": "Several views are inferred from one image, then rebuilt as a sculpture."
         },
         {
           "section": "results",
-          "src": "/work/poeticform/case/poem-sculpture-collage.jpg",
-          "caption": "Generated and reconstructed poem-sculpture studies: a visual bank for choosing which forms deserved exhibition treatment."
+          "src": "/work/poeticform/process/exhibition-installation.jpg",
+          "caption": "The exhibition: workflow wall, sculptures, screen and digital garden in one room."
         },
         {
           "section": "results",
-          "src": "/work/poeticform/case/exhibition-entry-interface.jpg",
-          "caption": "Digital garden entry interface: visitors enter the poem-sculpture space through a navigable scene."
+          "src": "/work/poeticform/case/workflow-overview.jpg",
+          "caption": "Six lines of poetry and the six sculptures they became."
         },
         {
           "section": "results",
-          "src": "/work/poeticform/case/exhibition-garden-views.jpg",
-          "caption": "Exhibition views from the digital garden, showing poem sculptures as navigable spatial objects."
+          "src": "/work/poeticform/case/exhibition-digital-garden.jpg",
+          "caption": "Three of the sculptures on their plinths, each beside its line."
         },
         {
           "section": "results",
-          "src": "/work/poeticform/case/exhibition-installation-room.jpg",
-          "caption": "Graduation exhibition installation with workflow wall, sculpture plinths, and desktop interface presented as one AI creative system."
+          "src": "/work/poeticform/case/exhibition-showcase-plan.jpg",
+          "caption": "The other three sculptures."
+        },
+        {
+          "section": "results",
+          "src": "/work/poeticform/case/final-artifact-system.jpg",
+          "caption": "The digital garden on screen, a space to walk through the poems."
         },
         {
           "section": "nextSteps",

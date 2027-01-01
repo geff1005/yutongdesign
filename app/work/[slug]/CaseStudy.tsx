@@ -15,7 +15,7 @@ function vimeoEmbedUrl(url: string): string | null {
 /** Render a markdown-lite block: paragraphs split by blank lines,
  *  consecutive `- ` lines become a bullet list. The first block is shown,
  *  the rest opens on demand. */
-function ProseBlock({ text }: { text: string }) {
+function ProseBlock({ text, full = false }: { text: string; full?: boolean }) {
   const blocks = text.split(/\n\s*\n/).map((block, i) => {
     const lines = block.split("\n").filter((l) => l.trim().length > 0);
     if (lines.length > 0 && lines.every((l) => l.trim().startsWith("- "))) {
@@ -34,7 +34,7 @@ function ProseBlock({ text }: { text: string }) {
     );
   });
   // "Three commitments:" needs its list with it.
-  const shown = /:\s*(\n|$)/.test(text.split(/\n\s*\n/)[0]) ? 2 : 1;
+  const shown = full ? blocks.length : /:\s*(\n|$)/.test(text.split(/\n\s*\n/)[0]) ? 2 : 1;
   return (
     <>
       {blocks.slice(0, shown)}
@@ -84,6 +84,49 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
       { id: key as string, label: `${title} ${emphasis}` },
       ...(key === "strategy" && hasDecisions ? [{ id: "decisions", label: "Key Decisions" }] : []),
     ]
+  );
+
+  // Some cases close on their film instead of opening with it.
+  const filmLast = cs?.filmLast;
+  const film = embed ? (
+    <section
+      className={`case-section case-video-section${WIDE_FILM.includes(project.slug) ? " case-section-wide" : ""}`}
+    >
+      <div className="case-video-wrap">
+        <iframe
+          src={embed}
+          className="case-video-frame"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          title={`${project.title} video`}
+        />
+      </div>
+    </section>
+  ) : null;
+
+  const probe = cs?.modelProbe && (
+    <section className="case-section case-model-section">
+      <div className="case-prose">
+        <h2 className="case-h2">
+          Image-to-3D <em>Probe</em>
+        </h2>
+        <p className="case-paragraph case-paragraph-muted">
+          {cs.modelProbe.caption}
+        </p>
+      </div>
+      <figure className="case-model-figure">
+        <div className="case-model-frame">
+          <ModelViewer
+            src={cs.modelProbe.src}
+            poster={cs.modelProbe.poster}
+            title={cs.modelProbe.title}
+          />
+        </div>
+        <figcaption className="case-media-caption">
+          Drag to orbit. Scroll to zoom.
+        </figcaption>
+      </figure>
+    </section>
   );
 
   // Demos, films and pictures that follow The Challenge.
@@ -168,51 +211,13 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
         </section>
       )}
 
-      {/* Video embed if available */}
-      {embed && (
-        <section
-          className={`case-section case-video-section${WIDE_FILM.includes(project.slug) ? " case-section-wide" : ""}`}
-        >
-          <div className="case-video-wrap">
-            <iframe
-              src={embed}
-              className="case-video-frame"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              title={`${project.title} video`}
-            />
-          </div>
-        </section>
-      )}
+      {!filmLast && film}
 
       {cs?.film && (
         <video className="case-hero-video case-film" {...cs.film} controls playsInline preload="none" />
       )}
 
-      {cs?.modelProbe && (
-        <section className="case-section case-model-section">
-          <div className="case-prose">
-            <h2 className="case-h2">
-              Image-to-3D <em>Probe</em>
-            </h2>
-            <p className="case-paragraph case-paragraph-muted">
-              {cs.modelProbe.caption}
-            </p>
-          </div>
-          <figure className="case-model-figure">
-            <div className="case-model-frame">
-              <ModelViewer
-                src={cs.modelProbe.src}
-                poster={cs.modelProbe.poster}
-                title={cs.modelProbe.title}
-              />
-            </div>
-            <figcaption className="case-media-caption">
-              Drag to orbit. Scroll to zoom.
-            </figcaption>
-          </figure>
-        </section>
-      )}
+      {!filmLast && probe}
 
       {/* Standalone Spline scenes (those NOT anchored to a section render here) */}
       {project.splineEmbeds && project.splineEmbeds.filter((s) => !s.section).length > 0 && (
@@ -389,9 +394,9 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
                 {key === "results" && !project.summary && cs.impact && (
                   <p className="case-paragraph">{cs.impact}</p>
                 )}
-                <ProseBlock text={text} />
+                <ProseBlock text={text} full={key === "challenge" && Boolean(filmLast)} />
               </div>
-              {textFirst && pictures}
+              {(textFirst || (key === "challenge" && filmLast)) && pictures}
               {(() => {
                 const sectionSplines =
                   project.splineEmbeds?.filter(
@@ -532,7 +537,13 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
               </section>,
             ];
           }
-          if (key === "challenge") {
+          if (key === "implementation" && filmLast) {
+            return [mainSection, probe && <Fragment key="probe">{probe}</Fragment>];
+          }
+          if (key === filmLast) {
+            return [mainSection, film && <Fragment key="film">{film}</Fragment>];
+          }
+          if (key === "challenge" && !filmLast) {
             return [
               mainSection,
               showcase,
