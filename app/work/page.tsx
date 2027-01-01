@@ -30,9 +30,9 @@ const PREVIEWS = CARDS.map(({ slug, title, src, video, href }) => ({ slug, name:
 // What the header preview shows while no project is under the pointer.
 const REEL = {
   name: "Skills reel",
-  src: "/work/reel/skills-reel.jpg",
-  loop: "/work/reel/skills-reel-loop.mp4",
-  film: "/work/reel/skills-reel.mp4",
+  src: "/work/reel/skills-reel-v3.jpg",
+  loop: "/work/reel/skills-reel-v3-loop.mp4",
+  film: "/work/reel/skills-reel-v3.mp4",
 };
 
 export default function WorkIndexPage() {
