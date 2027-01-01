@@ -284,9 +284,10 @@ export function CaseStudy({ project, inWindow = false }: { project: Project; inW
             </p>
           )}
           {project.facts && <p className="case-facts">{project.facts.join(", ")}</p>}
+          {project.paper && <p className="case-facts case-paper">{project.paper}</p>}
           {project.liveUrl && (
-            <a className="case-pdf-link" href={project.liveUrl}>
-              {project.liveLabel ?? "Try the working demo"}
+            <a className="case-live-link" href={project.liveUrl}>
+              {project.liveLabel ?? "Demo"} <span aria-hidden>↗</span>
             </a>
           )}
           {project.pdfUrl && (

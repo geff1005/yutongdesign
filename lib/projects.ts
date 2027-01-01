@@ -19,6 +19,7 @@ export type Project = {
   summary?: string;
   facts?: string[];
   pdfUrl?: string;
+  paper?: string;
   liveUrl?: string;
   liveLabel?: string;
   award?: string;
@@ -288,7 +289,6 @@ export const PROJECTS: Project[] = [
     "thumbnail": "/thumbnails/skgplus.jpg",
     "href": "/work/skgplus",
     "liveUrl": "/live/skg-workflow/index.html",
-    "liveLabel": "Try the publishing workflow",
     "caseStudy": {
       "role": "Web Designer, contract and remote",
       "timeline": "2025 to 2026, shipped client website and ongoing maintenance",
@@ -606,6 +606,7 @@ export const PROJECTS: Project[] = [
     "hook": "Street art disappears, but its wall can be remembered.",
     "summary": "SprayScape keeps the artist, the place and the time with each piece, and lets people see it again in mixed reality.",
     "facts": ["Spatial interaction designer", "2024, about 12 weeks", "Solo"],
+    "paper": "Research paper in preparation",
     "title": "SprayScape",
     "cardHeadline": "Building a street art archive for artists and communities",
     "description": "A spatial service concept for public wall negotiation, street-art authorship, and MR-based context preservation.",
@@ -624,6 +625,7 @@ export const PROJECTS: Project[] = [
     "videoUrl": "https://vimeo.com/883701939",
     "href": "/work/sprayscape",
     "caseStudy": {
+      "filmLast": "results",
       "role": "Spatial interaction designer, service design and MR archive",
       "timeline": "2024 (~12 weeks)",
       "team": "Solo project. Three case studies across Brooklyn (Graffiti Hall of Fame), Chongqing (UK), and Los Angeles. Site analysis across five style categories (taglines, murals, stickers, bombs, tags).",
@@ -643,13 +645,23 @@ export const PROJECTS: Project[] = [
         },
         {
           "section": "research",
-          "src": "/work/sprayscape/results/local-case-study--eagle-mmbs4nko99lw8.jpg",
-          "caption": "Situated practice. A Huangjueping Graffiti Art Street study maps tagging, murals, and mobility patterns that shape where work appears."
+          "src": "/work/sprayscape/portfolio/01-site-analysis.jpg",
+          "caption": "Huangjueping Graffiti Art Street, mapped by where tags, murals, roads and shops shape the walls."
         },
         {
           "section": "strategy",
-          "src": "/work/sprayscape/portfolio/02-service-design.jpg",
-          "caption": "Service strategy. Artist, buyer, and community perspectives define the touchpoint roadmap from negotiation through publication."
+          "src": "/work/sprayscape/portfolio/02-service-design-1.jpg",
+          "caption": "Artists, tourists, residents and merchants each see the same wall differently."
+        },
+        {
+          "section": "strategy",
+          "src": "/work/sprayscape/portfolio/02-service-design-2.jpg",
+          "caption": "Their needs become one offer: find the wall, credit the artist, match the commission."
+        },
+        {
+          "section": "strategy",
+          "src": "/work/sprayscape/portfolio/02-service-design-3.jpg",
+          "caption": "The journey runs from choosing an artist to sharing the finished wall."
         },
         {
           "section": "implementation",
@@ -673,11 +685,6 @@ export const PROJECTS: Project[] = [
           "section": "results",
           "src": "/work/sprayscape/results/sprayscape-z-1080p-60-09121727---5-00--e.jpg",
           "caption": "On-wall preview, in motion. The phone shows a sanctioned scout overlay; the right frame is a real spray pass on the wall. Leave a trace."
-        },
-        {
-          "section": "results",
-          "src": "/work/sprayscape/results/sprayscape-yutongzhu-1080p-60-09121756--.jpg",
-          "caption": "Real-world context. The SprayScape mark over Chongqing shows the platform at city scale, where graffiti, business, and audience already share the same walls."
         }
       ],
       "designQuestions": [
@@ -792,6 +799,8 @@ export const PROJECTS: Project[] = [
     "thumbnail": "/thumbnails/poeticform.jpg",
     "videoUrl": "https://vimeo.com/1079210038",
     "href": "/work/poeticform",
+    "heroVideo": { "src": "/work/poeticform/demo.mp4", "poster": "/work/poeticform/demo.jpg" },
+    "liveUrl": "/live/poetic-form/index.html",
     "caseStudy": {
       "filmLast": "nextSteps",
       "role": "AI Creative Technologist, Human-AI workflow",
@@ -1031,7 +1040,6 @@ export const PROJECTS: Project[] = [
     "thumbnail": "https://framerusercontent.com/images/q1KWuBoFjXN9Sdr3v9JbwL5QQW0.png",
     "heroVideo": { "src": "/play/previews/meta-station-lock-screen.mp4", "poster": "/play/highlights/meta-station-lock-screen.jpg" },
     "liveUrl": "/live/meta-station-fold/index.html",
-    "liveLabel": "Try it on a foldable iPhone",
     "href": "/work/meta-station",
     "caseStudy": {
       "role": "UX Intern · HUAWEI Co., Ltd · Chengdu, China",

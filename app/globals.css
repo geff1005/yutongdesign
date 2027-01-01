@@ -1971,6 +1971,33 @@ section { position: relative; }
   background: hsl(var(--surface));
   transform: translateY(-1px);
 }
+
+/* The way into a demo or a live site. Fills black on hover, like the category pills. */
+.case-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 12px 0 0;
+  padding: 14px 28px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: hsl(var(--text));
+  background: hsl(var(--surface));
+  border: 1.5px solid hsl(var(--text));
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 200ms ease, color 200ms ease;
+}
+.case-live-link:hover,
+.case-live-link:focus-visible,
+.case-live-link:active {
+  background: hsl(var(--text));
+  color: hsl(var(--bg));
+}
+.case-live-link:focus-visible { outline: 2px solid hsl(var(--text)); outline-offset: 3px; }
+.case-paper { margin-top: 4px; }
+
 .case-hero-image-wrap {
   border-radius: 12px;
   overflow: hidden;
