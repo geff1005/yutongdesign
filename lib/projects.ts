@@ -99,12 +99,6 @@ export const PROJECTS: Project[] = [
         "emphasis": "panoramic",
         "url": "https://prod.spline.design/V18jAhOA0xMr5FXB/scene.splinecode",
         "caption": "Research flow, how a learner moves through the Six Hats rotation, voice-mediated throughout."
-      },
-      {
-        "section": "results",
-        "emphasis": "live-demo",
-        "url": "https://prod.spline.design/pOvUuyOOoI23lcJQ/scene.splinecode",
-        "caption": "Cerebral Learning embodied demo. Drag to inspect each agent's presence while the product orchestrates specialised LLM agents through voice and text affordances."
       }
     ],
     "liveUrl": "/live/co-cerebral/index.html",
