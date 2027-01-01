@@ -1116,12 +1116,12 @@ export const PROJECTS: Project[] = [
     "slug": "neon-nike",
     "hook": "A sports brand after dark.",
     "summary": "A motion study of how it could feel at night: fast and urban. I also drew its logo, shapes, colours and patterns from simple blocks.",
-    "facts": ["Visual designer", "2024", "Self initiated"],
+    "facts": ["Visual designer", "2022", "Self initiated"],
     "title": "Neon-NIKE",
     "cardHeadline": "Nocturnal performance motion",
     "description": "A concept visual for NIKE",
     "type": "Concept Visual",
-    "year": 2024,
+    "year": 2022,
     "tags": [
       "UX UI"
     ],
@@ -1130,7 +1130,7 @@ export const PROJECTS: Project[] = [
     "href": "/work/neon-nike",
     "caseStudy": {
       "role": "Visual designer · motion concept",
-      "timeline": "2024",
+      "timeline": "May 2022",
       "team": "Self-initiated brand atmosphere study",
       "impact": "A self-initiated motion and visual-system concept exploring how a performance brand could feel more nocturnal, kinetic, and urban.",
       "challenge": "The problem was to test how a familiar sports language could shift atmosphere through light, speed, and surface. I started with the letters, shapes and colours.",
