@@ -594,9 +594,9 @@ const MANUAL: PlayItem[] = [
     kind: "image",
     category: "graphic-design",
     aspectRatio: "3/4",
-    chips: ["Visual identity", "Poster", "Social posts", "Manifesto", "Royal College of Art"],
+    chips: ["Visual identity", "Poster", "Social posts", "Manifesto", "Yearbook", "Royal College of Art"],
     description:
-      "Between Past, Present and Futures. Royal College of Art, 19 July 2025. I volunteered as brand designer, host and event facilitator.",
+      "Between Past, Present and Futures. Royal College of Art, 19 July 2025. I volunteered as brand designer, host and event facilitator. I also contributed to the layout of Future Matters, the cohort yearbook edited by Libby Wong and Wael Alkaydi.",
     src: "/craft/symposium/post-date.jpg",
     hasDetail: true,
     gallery: {
@@ -613,6 +613,10 @@ const MANUAL: PlayItem[] = [
         { src: "/craft/symposium/manifesto-title.jpg", width: 1600, height: 900, alt: "The Design Futures Manifesto, title slide" },
         { src: "/craft/symposium/manifesto.jpg", width: 1544, height: 1385, alt: "The Design Futures Manifesto" },
         { src: "/craft/symposium/manifesto-printed.jpg", width: 1400, height: 953, alt: "Julian beside the printed manifesto at the symposium" },
+        { src: "/craft/symposium/yearbook-cover.jpg", width: 1600, height: 1100, alt: "Future Matters, the MDes Design Futures yearbook 2024 to 2025, cover", wide: true },
+        { src: "/craft/symposium/yearbook-co-cerebral.jpg", width: 1600, height: 1100, alt: "Yearbook pages 158 and 159, Co-Cerebral Learning Future", wide: true },
+        { src: "/craft/symposium/yearbook-pulse-smataste.jpg", width: 1600, height: 1100, alt: "Yearbook pages 41 and 57, Pulse and SmaTaste", wide: true },
+        { src: "/craft/symposium/yearbook-minds-in-motion.jpg", width: 1600, height: 1100, alt: "Yearbook pages 22 and 23, Minds in Motion", wide: true },
         { src: "/craft/symposium/canvas-posts.jpg", width: 1540, height: 1046, alt: "Figma canvas with the full set of countdown posts", wide: true },
       ],
     },
