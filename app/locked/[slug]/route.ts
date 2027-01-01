@@ -1,43 +1,20 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { get, issueSignedToken, presignUrl, put } from "@vercel/blob";
+import { createHash } from "node:crypto";
+import { get, issueSignedToken, presignUrl } from "@vercel/blob";
 import type { NextRequest } from "next/server";
+import { COOKIE, isKnown, readState, same, sign, writeState } from "@/lib/lock";
 import { LOCKED } from "@/lib/locked";
+import { PROJECTS } from "@/lib/projects";
 
 // The code is the LOCK_CODE environment variable. Wrong tries are counted for everyone together,
 // in the same private store, because a four digit code is only safe if it cannot be guessed at speed.
-const COOKIE = "works";
 const DAYS = 30;
 const FREE_TRIES = 5;
 const MINUTE = 60_000;
-const STATE = "lock-state.json";
 
 // SHA-256 of the random key that may replace the draft files. The key itself is not in this repository.
 const UPLOAD_KEY = "3f4c17c0365dd7241724df6dac71f6d6baa887da200a0b6cbed69ec0a4e5b2c1";
 
-type State = { secret: string; fails: number; until: number };
 type Context = { params: Promise<{ slug: string }> };
-
-async function readState(): Promise<{ state: State; etag?: string }> {
-  const file = await get(STATE, { access: "private", useCache: false });
-  if (!file?.stream) return { state: { secret: randomBytes(32).toString("hex"), fails: 0, until: 0 } };
-  return { state: await new Response(file.stream).json(), etag: file.blob.etag };
-}
-
-// Fails when someone else wrote first, so parallel guesses cannot share one count.
-const writeState = (state: State, etag?: string) =>
-  put(STATE, JSON.stringify(state), {
-    access: "private",
-    contentType: "application/json",
-    ...(etag ? { allowOverwrite: true, ifMatch: etag } : {}),
-  });
-
-const same = (a: string, b: string) => {
-  const hash = (value: string) => createHash("sha256").update(value).digest();
-  return timingSafeEqual(hash(a), hash(b));
-};
-// A new code signs every device out.
-const sign = (expires: string, secret: string, code: string) =>
-  createHmac("sha256", secret).update(`${expires}.${code}`).digest("hex");
 
 const headers = {
   "content-type": "text/html; charset=utf-8",
@@ -71,24 +48,25 @@ const wait = (until: number) => {
 
 async function open(request: NextRequest, context: Context, tried: boolean) {
   const { slug } = await context.params;
-  const work = LOCKED.find((item) => item.slug === slug);
+  const draft = LOCKED.find((item) => item.slug === slug);
+  const work = draft ?? PROJECTS.find((item) => item.slug === slug);
   if (!work) return new Response("Not found", { status: 404 });
 
   const code = process.env.LOCK_CODE ?? "";
   if (!/^\d{4}$/.test(code)) return page(work.title, "Not open yet.", 503, false);
 
   try {
-    const { state, etag } = await readState();
-
     if (!tried) {
-      const [expires = "", signature = ""] = (request.cookies.get(COOKIE)?.value ?? "").split(".");
-      const known = Boolean(etag) && Number(expires) > Date.now() && same(signature, sign(expires, state.secret, code));
-      if (!known) return page(work.title, "In progress. Enter the four digit code.", 401);
+      if (!(await isKnown(request.cookies.get(COOKIE)?.value)))
+        return page(work.title, "In progress. Enter the four digit code.", 401);
+      if (!draft)
+        return new Response(null, { status: 307, headers: { location: `/locked/view/${work.slug}`, "cache-control": "no-store" } });
       const file = await get(`${work.slug}.html`, { access: "private", useCache: false });
       if (!file?.stream) return page(work.title, "Nothing here yet.", 404, false);
       return new Response(file.stream, { headers });
     }
 
+    const { state, etag } = await readState();
     if (state.until > Date.now()) return page(work.title, wait(state.until), 429);
     const guess = String((await request.formData()).get("code") ?? "");
     const fails = state.fails + 1;

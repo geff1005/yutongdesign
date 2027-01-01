@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { PROJECTS } from "@/lib/projects";
 import { PROJECT_ORDER } from "@/lib/project-filters";
 import { HeaderPreview } from "@/components/HeaderPreview";
+import { hiddenWorks } from "@/lib/lock";
+import { LOCKED } from "@/lib/locked";
 import { WorkBrowser } from "./WorkBrowser";
 
 export const metadata: Metadata = {
@@ -25,8 +27,6 @@ const CARDS = ORDER.map((p) => ({
   href: p.href,
 }));
 
-const PREVIEWS = CARDS.map(({ slug, title, src, video, href }) => ({ slug, name: title, src, video, href }));
-
 // What the header preview shows while no project is under the pointer.
 const REEL = {
   name: "Skills reel",
@@ -35,11 +35,17 @@ const REEL = {
   film: "/work/reel/skills-reel-v3.mp4",
 };
 
-export default function WorkIndexPage() {
+export default async function WorkIndexPage() {
+  const hidden = await hiddenWorks();
+  const cards = CARDS.filter((card) => !hidden.includes(card.slug));
+  const moved = CARDS.filter((card) => hidden.includes(card.slug)).map(({ slug, title, year, line }) => ({ slug, title, year, line }));
+  const previews = cards.map(({ slug, title, src, video, href }) => ({ slug, name: title, src, video, href }));
+
   return (
     <main className="play-index">
       <WorkBrowser
-        cards={CARDS}
+        cards={cards}
+        locked={[...LOCKED, ...moved]}
         header={
           <header key="header" className="work-index-hero">
             <h1 className="work-index-title">
@@ -53,7 +59,7 @@ export default function WorkIndexPage() {
                 a Sodexo and Royal College of Art challenge.
               </p>
             </div>
-            <HeaderPreview items={PREVIEWS} reel={REEL} />
+            <HeaderPreview items={previews} reel={REEL} />
           </header>
         }
       />

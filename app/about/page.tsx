@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArtStory } from "@/components/ArtStory";
 import { SkillPortal } from "@/components/SkillPortal";
+import { hiddenWorks } from "@/lib/lock";
 import { ABOUT_SKILLS, ABOUT_STORY, SKILL_PROJECTS } from "@/lib/about";
 import { PROJECTS } from "@/lib/projects";
 import { SITE } from "@/lib/site";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
   description: "Julian Yutong Zhu designs products, makes art and does research in London.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const hidden = await hiddenWorks();
+  const visible = (skill: string) => (SKILL_PROJECTS[skill] ?? []).filter((slug) => !hidden.includes(slug));
   return (
     <main className="about">
       <h1 className="about-title">About</h1>
@@ -53,11 +56,11 @@ export default function AboutPage() {
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) =>
-                SKILL_PROJECTS[item] ? (
+                visible(item).length > 0 ? (
                   <SkillPortal
                     key={item}
                     skill={item}
-                    projects={SKILL_PROJECTS[item].map((slug) => ({
+                    projects={visible(item).map((slug) => ({
                       slug,
                       title: PROJECTS.find((project) => project.slug === slug)!.title,
                     }))}

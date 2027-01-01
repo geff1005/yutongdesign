@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
-import { LOCKED } from "@/lib/locked";
+import type { LockedWork } from "@/lib/locked";
 import { CaseWindow } from "./CaseWindow";
 
 const ASK = "Enter the four digit code.";
@@ -19,7 +19,7 @@ const settle = (event: SyntheticEvent<HTMLIFrameElement>) => {
 };
 
 // An unfinished work behind frosted glass. The page only leaves the server after the right code.
-function Frosted({ slug }: { slug: string }) {
+export function Frosted({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);
   const [clear, setClear] = useState(false);
   const [code, setCode] = useState("");
@@ -101,7 +101,7 @@ function Frosted({ slug }: { slug: string }) {
 
 // The cards of unfinished works, after the others in the same list. The server checks the code:
 // see app/locked/[slug]/route.ts.
-export function LockedWorks() {
+export function LockedWorks({ works }: { works: LockedWork[] }) {
   const [shown, setShown] = useState("");
 
   // Like any project, the work opens in a window over the list, and the browser's back button closes it.
@@ -115,9 +115,11 @@ export function LockedWorks() {
     return () => window.removeEventListener("popstate", back);
   }, []);
 
+  const opened = works.find((work) => work.slug === shown);
+
   return (
     <>
-      {LOCKED.map((work) => (
+      {works.map((work) => (
         <a
           key={work.slug}
           href={`/locked/${work.slug}`}
@@ -141,8 +143,8 @@ export function LockedWorks() {
           <p>{work.line}</p>
         </a>
       ))}
-      {shown && (
-        <CaseWindow slug={shown} title={LOCKED.find((work) => work.slug === shown)!.title}>
+      {opened && (
+        <CaseWindow slug={shown} title={opened.title}>
           <Frosted key={shown} slug={shown} />
         </CaseWindow>
       )}

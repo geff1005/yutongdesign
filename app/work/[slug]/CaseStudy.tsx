@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import Spline from "@splinetool/react-spline/next";
 import { ModelViewer } from "@/components/ModelViewer";
+import { hiddenWorks } from "@/lib/lock";
 import { PROJECTS, type Project } from "@/lib/projects";
 import { CaseJump } from "./CaseJump";
 import { NEON_NIKE_SECTIONS, NeonNikeShowcase } from "./showcase/NeonNike";
@@ -73,11 +74,12 @@ const SECTION_META: Array<{
 const WIDE_FILM = ["wildfire-whispers", "lunacy"];
 
 // The whole case, shared by the full page and by the window over the Projects page.
-export function CaseStudy({ project, inWindow = false }: { project: Project; inWindow?: boolean }) {
+export async function CaseStudy({ project, inWindow = false }: { project: Project; inWindow?: boolean }) {
   const embed = project.videoUrl ? vimeoEmbedUrl(project.videoUrl) : null;
   const cs = project.caseStudy;
+  const hidden = await hiddenWorks();
   const otherProjects = PROJECTS.filter(
-    (p) => p.slug !== project.slug && p.featured
+    (p) => p.slug !== project.slug && p.featured && !hidden.includes(p.slug)
   ).slice(0, 3);
   const hasDecisions = Boolean(cs?.designQuestions?.length || cs?.keyDecisions?.length);
   const sections = SECTION_META.filter(({ key }) => typeof cs?.[key] === "string" && cs[key]).flatMap(

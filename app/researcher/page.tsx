@@ -7,6 +7,7 @@ import {
   RESEARCH_PROJECTS,
   RESEARCH_SKILLS,
 } from "@/lib/researcher";
+import { hiddenWorks } from "@/lib/lock";
 import { SITE } from "@/lib/site";
 import { WRITING } from "@/lib/writing";
 import "../artist/artist.css";
@@ -34,7 +35,8 @@ const SKILLS = {
   entries: RESEARCH_SKILLS.map((skill) => ({ year: "", title: skill.name, detail: skill.tools })),
 };
 
-export default function ResearcherPage() {
+export default async function ResearcherPage() {
+  const hidden = await hiddenWorks();
   return (
     <main className="artist">
       <header className="artist-header">
@@ -67,7 +69,7 @@ export default function ResearcherPage() {
       <section className="artist-section">
         <h2>Projects</h2>
         <div className="research-projects">
-          {RESEARCH_PROJECTS.map((project) => (
+          {RESEARCH_PROJECTS.filter((project) => !hidden.some((slug) => project.href === `/work/${slug}`)).map((project) => (
             <Link key={project.href} href={project.href} className="research-project">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={project.src} alt="" loading="lazy" />

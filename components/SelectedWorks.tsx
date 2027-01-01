@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { hiddenWorks } from "@/lib/lock";
 import { PROJECTS } from "@/lib/projects";
 import "./home-sections.css";
 
@@ -11,7 +12,8 @@ const SHOWN = [
   { slug: "beatrol", src: "/thumbnails/beatrol.jpg" },
 ];
 
-export function SelectedWorks() {
+export async function SelectedWorks() {
+  const hidden = await hiddenWorks();
   return (
     <section className="home-section" id="work">
       <div className="home-section-header">
@@ -21,7 +23,7 @@ export function SelectedWorks() {
         </Link>
       </div>
       <div className="home-projects">
-        {SHOWN.map(({ slug, src, video }) => {
+        {SHOWN.filter(({ slug }) => !hidden.includes(slug)).map(({ slug, src, video }) => {
           const project = PROJECTS.find((p) => p.slug === slug)!;
           return (
             <Link key={slug} href={project.href}>

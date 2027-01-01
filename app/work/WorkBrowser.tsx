@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { flushSync } from "react-dom";
 import { AgentButton } from "@/components/AgentButton";
 import { CATEGORIES, inCategory } from "@/lib/project-filters";
+import type { LockedWork } from "@/lib/locked";
 import { LockedWorks } from "./LockedWorks";
 import "./work-browser.css";
 
@@ -62,7 +63,7 @@ function CardLoop({ src, poster }: { src: string; poster: string }) {
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden />;
 }
 
-export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: ReactNode }) {
+export function WorkBrowser({ cards, locked, header }: { cards: WorkCard[]; locked: LockedWork[]; header: ReactNode }) {
   const address = useSyncExternalStore(subscribeToAddress, readAddress, () => "");
   const chosen = CATEGORIES.includes(address) ? address : "";
   const railOverlays = useSyncExternalStore(
@@ -75,6 +76,20 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
   // The unnamed dot under the categories: it adds the unfinished works to the list, and takes them out.
   const [unfinished, setUnfinished] = useState(false);
   const shown = chosen ? cards.filter((card) => inCategory(card.slug, chosen)) : cards;
+
+  // After the dot on a project page: show the card where it now is.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const moved = url.searchParams.get("moved");
+    if (!moved) return;
+    url.searchParams.delete("moved");
+    window.history.replaceState(null, "", url);
+    const frame = requestAnimationFrame(() => {
+      if (locked.some((work) => work.slug === moved)) flushSync(() => setUnfinished(true));
+      document.querySelector(`.work-tile[data-slug="${CSS.escape(moved)}"]`)?.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [locked]);
 
   const choose = (category: string, withUnfinished = false) => {
     const update = () => {
@@ -156,7 +171,7 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
                 <p>{card.line}</p>
               </Link>
             ))}
-            {unfinished && <LockedWorks />}
+            {unfinished && <LockedWorks works={locked} />}
           </div>
         </div>
       </div>

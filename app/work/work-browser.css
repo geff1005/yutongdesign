@@ -65,6 +65,7 @@
   background: none;
 }
 .case-window-sheet {
+  position: relative;
   width: min(960px, calc(100vw - 160px));
   min-height: 0;
   margin: 0 auto;

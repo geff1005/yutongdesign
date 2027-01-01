@@ -1,0 +1,54 @@
+/* The unlabelled dot on a project, only for a device that gave the code. */
+.lock-dot {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.lock-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 1.5px solid hsl(var(--text) / 0.45);
+  border-radius: 999px;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.lock-dot:hover::before,
+.lock-dot[aria-pressed="true"]::before {
+  border-color: hsl(var(--text));
+}
+.lock-dot[aria-pressed="true"]::before {
+  background: hsl(var(--text));
+}
+.lock-dot:focus-visible {
+  outline: none;
+}
+.lock-dot:focus-visible::before {
+  outline: 1.5px solid hsl(var(--text));
+  outline-offset: 3px;
+}
+/* On a full page it stands under the menu. */
+main > .lock-dot {
+  top: 62px;
+}
+@media (max-width: 900px) {
+  .lock-dot {
+    top: 6px;
+    right: auto;
+    left: 4px;
+  }
+  main > .lock-dot {
+    top: 58px;
+    right: 24px;
+    left: auto;
+  }
+}
