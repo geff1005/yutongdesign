@@ -53,10 +53,9 @@ export const CATEGORY_LABEL: Record<PlayCategory, string> = {
 
 export const CATEGORY_ORDER: PlayCategory[] = [
   "graphic-design",
-  "illustration",
-  "product-design",
   "sound",
   "interaction-design",
+  "product-design",
   "creative-technology",
   "motion-and-film",
   "animation-and-video",
@@ -67,6 +66,7 @@ export const CATEGORY_ORDER: PlayCategory[] = [
   "advertising",
   "photography",
   "3d-art",
+  "illustration",
   "fine-art-and-crafts",
   "architecture",
   "fashion",
