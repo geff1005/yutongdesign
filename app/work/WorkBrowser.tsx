@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { AgentButton } from "@/components/AgentButton";
-import { LOCKED } from "@/lib/locked";
 import { CATEGORIES, inCategory } from "@/lib/project-filters";
+import { LockedWorks } from "./LockedWorks";
 import "./work-browser.css";
 
 export type WorkCard = {
@@ -72,6 +72,8 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
   );
   const [railChoice, setRailChoice] = useState<boolean | null>(null);
   const railCollapsed = railChoice ?? railOverlays;
+  // The unnamed dot under the categories: unfinished works in place of the list, and back.
+  const [unfinished, setUnfinished] = useState(false);
   const shown = chosen ? cards.filter((card) => inCategory(card.slug, chosen)) : cards;
 
   const choose = (category: string) => {
@@ -80,7 +82,10 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
       if (category) url.searchParams.set("show", category);
       else url.searchParams.delete("show");
       window.history.replaceState(null, "", url);
-      flushSync(() => listeners.forEach((listener) => listener()));
+      flushSync(() => {
+        setUnfinished(false);
+        listeners.forEach((listener) => listener());
+      });
     };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still || !document.startViewTransition) update();
@@ -105,8 +110,8 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               <button
                 key={category}
                 type="button"
-                className={`play-category-rail-pill ${chosen === category ? "is-active" : ""}`}
-                aria-pressed={chosen === category}
+                className={`play-category-rail-pill ${!unfinished && chosen === category ? "is-active" : ""}`}
+                aria-pressed={!unfinished && chosen === category}
                 onClick={() => choose(category)}
               >
                 <span>{category || "All"}</span>
@@ -115,13 +120,24 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
                 </span>
               </button>
             ))}
+            <button
+              type="button"
+              className="work-dot"
+              aria-label="Works in progress"
+              aria-pressed={unfinished}
+              onClick={() => {
+                setUnfinished(!unfinished);
+                if (railOverlays) setRailChoice(true);
+                window.scrollTo({ top: 0 });
+              }}
+            />
           </div>
         </aside>
 
         <div className="play-dashboard-main">
           {header}
           <div className="work-grid">
-            {shown.map((card) => (
+            {unfinished ? <LockedWorks /> : shown.map((card) => (
               <Link
                 key={card.slug}
                 href={card.href}
@@ -140,26 +156,6 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               </Link>
             ))}
           </div>
-          {!chosen && (
-            <section className="work-locked" aria-labelledby="in-progress">
-              <h2 id="in-progress">In progress</h2>
-              <ul>
-                {LOCKED.map((work) => (
-                  <li key={work.slug}>
-                    {/* A plain link: the work is a whole page of its own. */}
-                    <a href={`/locked/${work.slug}`}>
-                      <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Locked">
-                        <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                        <rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor" />
-                      </svg>
-                      <span>{work.title}</span>
-                      <small>{work.line}</small>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       </div>
     </>
