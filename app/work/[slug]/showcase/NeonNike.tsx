@@ -113,6 +113,9 @@ export function NeonNikeShowcase() {
           <img key={name} src={`/craft/gems/nike-neon-line-posters-${name}.jpg`} alt="NIKE X NEON poster" loading="lazy" />
         ))}
       </div>
+      <div className="nn-board nn-logo nn-close" role="img" aria-label="The Nike Neon logo in black on green">
+        <Mark name="logo" />
+      </div>
       <p className="nn-board nn-note">Concept work, not made for Nike. Nike names, marks and product photos belong to Nike.</p>
     </div>
   );
