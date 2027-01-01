@@ -52,8 +52,8 @@ export const CATEGORY_LABEL: Record<PlayCategory, string> = {
 };
 
 export const CATEGORY_ORDER: PlayCategory[] = [
-  "3d-art",
   "graphic-design",
+  "illustration",
   "product-design",
   "sound",
   "interaction-design",
@@ -61,12 +61,12 @@ export const CATEGORY_ORDER: PlayCategory[] = [
   "motion-and-film",
   "animation-and-video",
   "ui-ux",
-  "illustration",
   "logo-design",
   "web-design",
   "game-design",
   "advertising",
   "photography",
+  "3d-art",
   "fine-art-and-crafts",
   "architecture",
   "fashion",
@@ -1078,12 +1078,32 @@ const manifestItems = (manifest as { items: ManifestItem[] }).items.map(
   })
 );
 
+// These open the page, strongest composition first.
+const LEAD = [
+  "year-of-the-tiger-2022",
+  "cut-poster",
+  "graphic-book-pixel",
+  "365-checker-bowls",
+  "nike-neon-line-posters",
+  "contour-faces",
+  "refocus-screening-poster",
+  "digital-creation-poster",
+  "fang-lijun-nft",
+  "graphic-bauhaus-letters",
+  "graphic-glitch",
+];
+const leadRank = (slug: string) => (LEAD.includes(slug) ? LEAD.indexOf(slug) : LEAD.length);
+
 const manualSlugs = new Set(MANUAL.map((m) => m.slug));
 const merged = [
   ...MANUAL,
   ...manifestItems.filter((m) => !manualSlugs.has(m.slug)),
   // Earliest work, so it closes the page.
-].sort((a, b) => Number(a.slug === "entrance-exam-works") - Number(b.slug === "entrance-exam-works"));
+].sort(
+  (a, b) =>
+    leadRank(a.slug) - leadRank(b.slug) ||
+    Number(a.slug === "entrance-exam-works") - Number(b.slug === "entrance-exam-works")
+);
 
 export const PLAY_ITEMS: PlayItem[] = merged
   .filter((item) => !HIDDEN.has(item.slug))
