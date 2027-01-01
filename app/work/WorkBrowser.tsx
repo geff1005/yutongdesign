@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { AgentButton } from "@/components/AgentButton";
-import { LOCKED } from "@/lib/locked";
 import { CATEGORIES, inCategory } from "@/lib/project-filters";
 import "./work-browser.css";
 
@@ -140,26 +139,6 @@ export function WorkBrowser({ cards, header }: { cards: WorkCard[]; header: Reac
               </Link>
             ))}
           </div>
-          {!chosen && (
-            <section className="work-locked" aria-labelledby="in-progress">
-              <h2 id="in-progress">In progress</h2>
-              <ul>
-                {LOCKED.map((work) => (
-                  <li key={work.slug}>
-                    {/* A plain link: the work is a whole page of its own. */}
-                    <a href={`/locked/${work.slug}`}>
-                      <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Locked">
-                        <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                        <rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor" />
-                      </svg>
-                      <span>{work.title}</span>
-                      <small>{work.line}</small>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
       </div>
     </>

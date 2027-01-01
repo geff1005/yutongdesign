@@ -29,7 +29,6 @@
     "@splinetool/react-spline": "^4.1.0",
     "@splinetool/runtime": "^1.12.90",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/blob": "^3.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "framer-motion": "^12.38.0",
     "geist": "^1.7.2",
