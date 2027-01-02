@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { get, issueSignedToken, presignUrl } from "@vercel/blob";
 import type { NextRequest } from "next/server";
+import { BLOG } from "@/lib/blog";
 import { COOKIE, isKnown, readState, same, sign, writeState } from "@/lib/lock";
 import { LOCKED } from "@/lib/locked";
 import { PROJECTS } from "@/lib/projects";
@@ -48,7 +49,11 @@ const wait = (until: number) => {
 
 async function open(request: NextRequest, context: Context, tried: boolean) {
   const { slug } = await context.params;
-  const draft = LOCKED.find((item) => item.slug === slug);
+  const post = BLOG.find((item) => item.slug === slug);
+  // The rest of a blog post is only a part of its page.
+  if (post && !tried && request.headers.get("sec-fetch-dest") === "document")
+    return new Response(null, { status: 307, headers: { location: `/writing/${slug}`, "cache-control": "no-store" } });
+  const draft = post ?? LOCKED.find((item) => item.slug === slug);
   const work = draft ?? PROJECTS.find((item) => item.slug === slug);
   if (!work) return new Response("Not found", { status: 404 });
 
@@ -100,7 +105,7 @@ export const POST = (request: NextRequest, context: Context) => open(request, co
 export async function PUT(request: NextRequest, context: Context) {
   const { slug } = await context.params;
   const key = createHash("sha256").update(request.headers.get("x-upload-key") ?? "").digest("hex");
-  if (!same(key, UPLOAD_KEY) || !LOCKED.some((item) => item.slug === slug)) return new Response("Not found", { status: 404 });
+  if (!same(key, UPLOAD_KEY) || ![...LOCKED, ...BLOG].some((item) => item.slug === slug)) return new Response("Not found", { status: 404 });
   const rules = {
     pathname: `${slug}.html`,
     validUntil: Date.now() + 10 * MINUTE,

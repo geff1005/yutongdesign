@@ -95,6 +95,51 @@
   color: hsl(var(--muted));
   font-size: 14px;
 }
+/* The rest of a post before the code: blurred lines that fade out, under the same arch as a locked project. */
+.post-locked {
+  position: relative;
+  height: 680px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+.post-blur {
+  position: absolute;
+  inset: 0 -24px;
+  padding: 0 24px;
+  overflow: hidden;
+  filter: blur(7px);
+  mask-image: linear-gradient(#000 60%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+/* It floats over the text here, so it closes at the foot. */
+.post .frost-arch {
+  width: min(380px, 100%);
+  height: 460px;
+  padding: 48px 32px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px 999px 32px 32px;
+}
+.post article .frost-arch p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.post-rest {
+  animation: post-clear 800ms ease-out;
+}
+@keyframes post-clear {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-rest {
+    animation: none;
+  }
+}
 /* Sticky, not fixed as on project pages, so that it stops before the dark site footer. */
 @media (min-width: 1280px) {
   .post .case-jump {
